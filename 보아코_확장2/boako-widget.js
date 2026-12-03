@@ -1461,6 +1461,26 @@
     `;
   }
 
+  // 🌟 [버그수정] 사이트 achievements.js displayName/displayDescription과 동일 — 'OO' 자리표시자를 게임 이름으로 치환
+  //    ("OO매니아 (동)" + 아크 노바 → "아크 노바 매니아 (동)")
+  function escAchv(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function achvDisplayName(achievement, meta, seasonNo) {
+    const raw = (achievement && achievement.name) || '업적';
+    const gameName = meta && meta.game_name ? String(meta.game_name).trim() : '';
+    if (raw.includes('OO')) return raw.replace(/OO\s*/g, gameName ? gameName + ' ' : '').trim();
+    if (seasonNo) return `${raw} (시즌 ${seasonNo})`;
+    if (gameName) return `${raw} (${gameName})`;
+    return raw;
+  }
+  function achvDisplayDescription(achievement, meta) {
+    const raw = (achievement && achievement.description) || '';
+    const gameName = meta && meta.game_name ? String(meta.game_name).trim() : '';
+    if (!raw || !gameName) return raw.replace(/OO\s*/g, '');
+    return raw.replace(/특정 게임/g, gameName).replace(/OO\s*/g, gameName + ' ');
+  }
+
   // 🌟 사이트 achievements.js showToast와 동일한 풀스크린 오버레이. 화면 아무데나 클릭하면 닫힘(버튼 없음).
   async function renderAchievementOverlay(achievement, meta, seasonNo) {
     ensureAchievementBadgeStyle();
@@ -1473,8 +1493,9 @@
         <div class="boako-achv-badge-pop" style="display:flex; align-items:center; justify-content:center;">${badgeHtml}</div>
         <div style="font-size:13px; font-weight:900; color:#c4b5fd; letter-spacing:0.12em; text-transform:uppercase;">업적 달성!</div>
         <div style="font-size:26px; font-weight:900; color:#fff; text-shadow:0 4px 14px rgba(0,0,0,0.45); line-height:1.35;">
-          ${achievement.name}${gameName ? `<br><span style="font-size:16px; color:#cbd5e1; font-weight:700;">(${gameName})</span>` : ''}
+          ${escAchv(achvDisplayName(achievement, meta, seasonNo))}
         </div>
+        ${achvDisplayDescription(achievement, meta) ? `<div style="font-size:14px; font-weight:600; color:#cbd5e1; margin-top:-8px;">${escAchv(achvDisplayDescription(achievement, meta))}</div>` : ''}
         <div style="font-size:16px; font-weight:900; color:#fbbf24; background:rgba(0,0,0,0.3); padding:7px 20px; border-radius:999px;">
           +${Number(achievement.point_reward || 0).toLocaleString()} P 획득
         </div>

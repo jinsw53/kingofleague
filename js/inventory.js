@@ -188,9 +188,8 @@ Boako.Inventory = {
                     // 🌟 업적 배지: achv_<code>_<user_achievements.id> — 획득마다 별도 인스턴스
                     const parsed = Boako.Achievements.parseAchievementItemId(row.item_id);
                     const achievement = parsed ? await Boako.Achievements.getAchievementByCode(parsed.code) : null;
-                    let displayName = achievement ? achievement.name : '업적 배지';
-                    if (row.season_no) displayName += ` (시즌 ${row.season_no})`;
-                    else if (row.meta && row.meta.game_name) displayName += ` (${row.meta.game_name})`;
+                    // 🌟 [버그수정] 'OO' 자리표시자를 게임 이름으로 치환 ("OO매니아 (동) (아크 노바)" → "아크 노바 매니아 (동)")
+                    const displayName = achievement ? Boako.Achievements.displayName(achievement, row.meta, row.season_no) : '업적 배지';
 
                     itemData = {
                         inv_id: String(row.id),
@@ -199,6 +198,8 @@ Boako.Inventory = {
                         quantity: row.quantity,
                         isSupporter: false,
                         isAchievement: true,
+                        // 🌟 업적 설명 툴팁 (이름 + 설명)
+                        tip: achievement ? Boako.Achievements.tooltipText(achievement, row.meta, row.season_no) : null,
                         // 🌟 배경 원본 비율 유지(정사각형 강제 X) + 시즌 로고/게임 로고 합성까지 끝난 완성 HTML
                         badgeHtmlSm: await Boako.Achievements.renderBadgeHTML(row.item_id, row.season_no, row.meta, 22),
                         badgeHtmlMd: await Boako.Achievements.renderBadgeHTML(row.item_id, row.season_no, row.meta, 48)
@@ -239,7 +240,7 @@ Boako.Inventory = {
                 badgeHTML += `<p style="color:#cbd5e1; font-size:13px; padding-left:5px;">장착된 배지가 없습니다.</p>`;
             } else {
                 badgeHTML += equippedList.map(b => `
-                    <div onclick="Boako.Inventory.unequip('${b.inv_id}')" 
+                    <div onclick="Boako.Inventory.unequip('${b.inv_id}')" ${b.tip ? `data-achv-tip="${Boako.Util.escapeHtml(b.tip)}"` : ''} 
                          style="background:white; border:2px solid #10b981; border-radius:50px; padding:8px 18px; display:flex; align-items:center; gap:10px; cursor:pointer; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1); transition:transform 0.2s;"
                          onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
                         <div class="badge-zoom-wrap badge-zoom-sm">${b.isSupporter ? this.getUniformBadgeHTML(b, '22px') : (b.isAchievement ? b.badgeHtmlSm : this.getIconHTML(b.icon, '22px'))}</div>
@@ -266,7 +267,7 @@ Boako.Inventory = {
                         : '';
 
                     return `
-                    <div style="background:white; border:1px solid #e2e8f0; border-radius:16px; padding:20px 10px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                    <div ${item.tip ? `data-achv-tip="${Boako.Util.escapeHtml(item.tip)}"` : ''} style="background:white; border:1px solid #e2e8f0; border-radius:16px; padding:20px 10px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
                         <div style="height:60px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; position:relative;">
                             <div class="badge-zoom-wrap badge-zoom-md">${item.isSupporter ? this.getUniformBadgeHTML(item, '48px') : (item.isAchievement ? item.badgeHtmlMd : this.getIconHTML(item.icon, '48px'))}</div>
                             ${item.quantity > 1 ? `
