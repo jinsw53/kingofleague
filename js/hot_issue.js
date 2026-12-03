@@ -157,8 +157,8 @@ Boako.HotIssue = {
                 uas.forEach(u => {
                     let achievementName = u.achievements?.name || '업적';
                     const gameName = u.meta?.game_name;
-                    if (achievementName.includes('OO') && gameName) {
-                        achievementName = achievementName.replace('OO', gameName + ' ');
+                    if (achievementName.includes('OO')) {
+                        achievementName = achievementName.replace(/OO\s*/g, gameName ? gameName + ' ' : '').trim();
                     }
                     items.push({
                         icon: '🏅',

@@ -16,6 +16,11 @@
  * 🌟 [업그레이드] OO매니아 스퀴클 테두리를 2단계 단색 그라데이션에서 4단계 메탈릭 그라데이션으로 교체
  *    (밝은 하이라이트 → 진한 그림자 톤까지, 소식지 카드의 서버 합성 배지와 동일한 컬러값 사용)
  * 🌟 [수정] 오버레이에 업적 이름만 있고 왜 받았는지 안 보여서, 이름 아래에 achievements.description을 추가로 표시
+ * 🌟 [버그수정] achievements.name의 'OO' 자리표시자가 화면에 그대로 나오던 문제("OO매니아 (동)" + 아래 "(아크 노바)") —
+ *    displayName()/displayDescription()으로 게임 이름을 끼워 넣어 "아크 노바 매니아 (동)"으로 표기.
+ *    인벤토리/오버레이/위젯 등 이름을 그리는 곳은 전부 이 함수를 거칠 것.
+ * 🌟 [신규] 업적 설명 툴팁 — renderBadgeHTML이 만드는 모든 배지(인벤토리/프로필 위젯/게시판 등)와
+ *    data-achv-tip 속성이 붙은 요소에 마우스를 올리거나(PC) 탭하면(모바일) 업적 이름 + 설명이 뜸.
  */
 Boako.Achievements = {
     channel: null,
@@ -42,6 +47,104 @@ Boako.Achievements = {
         if (name && name.includes('(은)')) return { bg: 'linear-gradient(135deg,#ffffff,#e8edf2 40%,#b8c4cf 70%,#7c8a97)', ring: '#b8c4cf', label: 'SILVER' };
         if (name && name.includes('(동)')) return { bg: 'linear-gradient(135deg,#ffe8d1,#f0a868 40%,#c2703d 70%,#7a4420)', ring: '#c2703d', label: 'BRONZE' };
         return { bg: 'linear-gradient(135deg,#f0ebff,#b8a4f5 40%,#8b5cf6 70%,#5b3fb0)', ring: '#8b5cf6', label: null };
+    },
+
+    // 🌟 업적 표시 이름: 'OO' 자리표시자를 게임 이름으로 치환. "OO매니아 (동)" + 아크 노바 → "아크 노바 매니아 (동)"
+    //    시즌형은 "(시즌 N)"을 붙이고, OO가 없는데 게임 정보가 있는 업적은 뒤에 "(게임명)"을 붙임.
+    displayName: (achievement, meta, seasonNo) => {
+        const raw = (achievement && achievement.name) || '업적';
+        const gameName = meta && meta.game_name ? String(meta.game_name).trim() : '';
+        if (raw.includes('OO')) {
+            return raw.replace(/OO\s*/g, gameName ? gameName + ' ' : '').trim();
+        }
+        if (seasonNo) return `${raw} (시즌 ${seasonNo})`;
+        if (gameName) return `${raw} (${gameName})`;
+        return raw;
+    },
+
+    // 🌟 업적 설명: 게임 업적이면 "특정 게임"/'OO'를 실제 게임 이름으로 바꿔서 보여줌
+    displayDescription: (achievement, meta) => {
+        const raw = (achievement && achievement.description) || '';
+        const gameName = meta && meta.game_name ? String(meta.game_name).trim() : '';
+        if (!raw || !gameName) return raw.replace(/OO\s*/g, '');
+        return raw.replace(/특정 게임/g, gameName).replace(/OO\s*/g, gameName + ' ');
+    },
+
+    // 🌟 툴팁 문구 (이름 + 줄바꿈 + 설명)
+    tooltipText: (achievement, meta, seasonNo) => {
+        const name = Boako.Achievements.displayName(achievement, meta, seasonNo);
+        const desc = Boako.Achievements.displayDescription(achievement, meta);
+        return desc ? `${name}\n${desc}` : name;
+    },
+
+    // 🌟 업적 툴팁: data-achv-tip 속성이 있는 요소에 hover(PC)/탭(모바일)하면 말풍선 표시.
+    //    문서 전체에 위임 리스너 1회만 등록 — 배지가 나중에 그려져도 자동 적용됨.
+    _tipEl: null,
+    _tipTarget: null,
+    initTooltips: () => {
+        if (Boako.Achievements._tipsReady || typeof document === 'undefined') return;
+        Boako.Achievements._tipsReady = true;
+
+        const getTip = () => {
+            if (Boako.Achievements._tipEl) return Boako.Achievements._tipEl;
+            const el = document.createElement('div');
+            el.id = 'achv-tooltip';
+            el.setAttribute('role', 'tooltip');
+            el.style.cssText = `
+                position:fixed; z-index:100001; max-width:240px; padding:8px 11px; border-radius:10px;
+                background:rgba(15,23,42,0.94); color:#f8fafc; font-size:12px; font-weight:600; line-height:1.5;
+                white-space:pre-line; word-break:keep-all; text-align:left; pointer-events:none;
+                box-shadow:0 6px 18px rgba(0,0,0,0.25); opacity:0; transition:opacity .12s ease; display:none;
+            `;
+            document.body.appendChild(el);
+            Boako.Achievements._tipEl = el;
+            return el;
+        };
+
+        const show = (target) => {
+            const text = target.getAttribute('data-achv-tip');
+            if (!text) return;
+            const el = getTip();
+            const lines = text.split('\n');
+            el.innerHTML = `<div style="font-weight:900; font-size:13px;">${Boako.Util.escapeHtml(lines[0])}</div>` +
+                (lines.length > 1 ? `<div style="color:#cbd5e1; margin-top:2px;">${Boako.Util.escapeHtml(lines.slice(1).join('\n'))}</div>` : '');
+            el.style.display = 'block';
+            const r = target.getBoundingClientRect();
+            const tw = el.offsetWidth, th = el.offsetHeight;
+            let left = r.left + r.width / 2 - tw / 2;
+            left = Math.max(8, Math.min(left, window.innerWidth - tw - 8));
+            let top = r.top - th - 8;
+            if (top < 8) top = r.bottom + 8;
+            el.style.left = left + 'px';
+            el.style.top = top + 'px';
+            el.style.opacity = '1';
+            Boako.Achievements._tipTarget = target;
+        };
+
+        const hide = () => {
+            const el = Boako.Achievements._tipEl;
+            if (el) { el.style.opacity = '0'; el.style.display = 'none'; }
+            Boako.Achievements._tipTarget = null;
+        };
+
+        document.addEventListener('mouseover', (e) => {
+            const t = e.target.closest && e.target.closest('[data-achv-tip]');
+            if (t) show(t);
+        });
+        document.addEventListener('mouseout', (e) => {
+            const t = e.target.closest && e.target.closest('[data-achv-tip]');
+            if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) hide();
+        });
+        // 모바일: 탭하면 표시, 다른 곳 탭하면 닫힘 (클릭 동작 자체는 막지 않음)
+        document.addEventListener('touchstart', (e) => {
+            const t = e.target.closest && e.target.closest('[data-achv-tip]');
+            if (t) {
+                if (Boako.Achievements._tipTarget === t) hide(); else show(t);
+            } else {
+                hide();
+            }
+        }, { passive: true });
+        window.addEventListener('scroll', hide, { passive: true, capture: true });
     },
 
     // 🌟 [리팩토링] 사이트를 여러 탭으로 띄워두면 탭마다 각자 이 채널을 구독해서 Realtime 동시연결
@@ -181,7 +284,8 @@ Boako.Achievements = {
         return new Promise(async (resolve) => {
             Boako.Achievements.injectStyle();
 
-            const gameName = meta && meta.game_name ? meta.game_name : null;
+            const displayName = Boako.Achievements.displayName(achievement, meta, seasonNo);
+            const description = Boako.Achievements.displayDescription(achievement, meta);
 
             // 🌟 시즌 로고/OO매니아 게임 로고까지 합성된 배지 HTML (정사각형 강제 없이 원본 비율 유지)
             const itemId = uaId ? `achv_${achievement.code}_${uaId}` : null;
@@ -209,9 +313,9 @@ Boako.Achievements = {
                     <div class="achv-badge-pop" style="display:flex; align-items:center; justify-content:center;">${badgeHtml}</div>
                     <div style="font-size:13px; font-weight:900; color:#c4b5fd; letter-spacing:0.12em; text-transform:uppercase;">업적 달성!</div>
                     <div style="font-size:26px; font-weight:900; color:#fff; text-shadow:0 4px 14px rgba(0,0,0,0.45); line-height:1.35;">
-                        ${Boako.Util.escapeHtml(achievement.name)}${gameName ? `<br><span style="font-size:16px; color:#cbd5e1; font-weight:700;">(${Boako.Util.escapeHtml(gameName)})</span>` : ''}
+                        ${Boako.Util.escapeHtml(displayName)}
                     </div>
-                    ${achievement.description ? `<div style="font-size:14px; font-weight:600; color:#cbd5e1; margin-top:-8px;">${achievement.description}</div>` : ''}
+                    ${description ? `<div style="font-size:14px; font-weight:600; color:#cbd5e1; margin-top:-8px;">${Boako.Util.escapeHtml(description)}</div>` : ''}
                     <div style="font-size:16px; font-weight:900; color:#fbbf24; background:rgba(0,0,0,0.3); padding:7px 20px; border-radius:999px;">
                         +${Number(achievement.point_reward || 0).toLocaleString()} P 획득
                     </div>
@@ -291,6 +395,9 @@ Boako.Achievements = {
         if (!achievement) return fallbackEmoji;
 
         const gameName = meta && meta.game_name ? meta.game_name : null;
+        // 🌟 업적 설명 툴팁 (hover/탭) — 배지가 그려지는 모든 곳에 자동 적용
+        const tipAttr = `data-achv-tip="${Boako.Util.escapeHtml(Boako.Achievements.tooltipText(achievement, meta, seasonNo))}" aria-label="${Boako.Util.escapeHtml(Boako.Achievements.displayName(achievement, meta, seasonNo))}"`;
+        const tipFallback = fallbackEmoji.replace('<div ', `<div ${tipAttr} `);
 
         // OO매니아: 배경 없이 게임 로고 + 티어(동/은/금) 스퀴클 테두리로 합성
         // 🌟 정사각형 강제 금지: 높이만 고정, 스퀴클 틀은 로고의 실제 비율에 맞춰 폭이 자동으로 늘어남
@@ -300,7 +407,7 @@ Boako.Achievements = {
             const pad = Math.max(2, Math.round(sizePx * 0.08));
             const innerPad = Math.max(2, Math.round(sizePx * 0.06));
             return `
-                <div style="height:${sizePx}px; display:inline-flex; align-items:center; justify-content:center; border-radius:${Math.round(sizePx * 0.22)}px; background:${tier.bg}; padding:${pad}px; box-shadow:0 0 0 1px ${tier.ring}88, 0 3px 8px rgba(0,0,0,0.25); box-sizing:border-box;">
+                <div ${tipAttr} style="height:${sizePx}px; display:inline-flex; align-items:center; justify-content:center; border-radius:${Math.round(sizePx * 0.22)}px; background:${tier.bg}; padding:${pad}px; box-shadow:0 0 0 1px ${tier.ring}88, 0 3px 8px rgba(0,0,0,0.25); box-sizing:border-box;">
                     <div style="height:100%; display:inline-flex; align-items:center; justify-content:center; border-radius:${Math.round(sizePx * 0.18)}px; background:#fff; padding:${innerPad}px; box-sizing:border-box;">
                         ${gameLogo ? `<img src="${Boako.Util.cdn(gameLogo)}" style="height:100%; width:auto; display:block;">` : `<span style="font-size:${Math.round(sizePx * 0.5)}px;">🎲</span>`}
                     </div>
@@ -308,7 +415,7 @@ Boako.Achievements = {
             `;
         }
 
-        if (!achievement.badge_icon_url) return fallbackEmoji;
+        if (!achievement.badge_icon_url) return tipFallback;
 
         // 🌟 시즌형 배지: 배경 위에 그 인스턴스가 획득된 시즌의 로고를 겹쳐 그림
         let overlayHtml = '';
@@ -322,10 +429,16 @@ Boako.Achievements = {
 
         // 🌟 정사각형 강제 금지: 높이만 고정하고 폭은 원본 비율 그대로(auto)
         return `
-            <div style="height:${sizePx}px; position:relative; display:inline-block; vertical-align:middle;">
+            <div ${tipAttr} style="height:${sizePx}px; position:relative; display:inline-block; vertical-align:middle;">
                 <img src="${Boako.Util.cdn(achievement.badge_icon_url)}" style="height:100%; width:auto; display:block;">
                 ${overlayHtml}
             </div>
         `;
     }
 };
+
+// 🌟 업적 툴팁 위임 리스너 등록 (스크립트 로드 시 1회)
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Boako.Achievements.initTooltips());
+    else Boako.Achievements.initTooltips();
+}
