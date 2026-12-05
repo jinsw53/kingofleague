@@ -249,6 +249,26 @@ Boako.TeamList = {
             Boako.Util.toast("❌ 현재 소속된 팀이 있습니다. 이적을 원하시면 먼저 탈퇴해 주세요.");
             return;
         }
+        // 🌟 같은 팀 재가입 30일 제한: 예전엔 신청 쪽지는 그냥 나가고 팀장이 수락할 때서야 막혀서,
+        //    신청자는 왜 안 되는지 모른 채 "가입이 막혔다"고 느꼈음 → 신청 단계에서 바로 안내.
+        try {
+            const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+            const { data: recentLeave } = await Boako.db
+                .from('team_members')
+                .select('left_at')
+                .eq('team_id', teamId)
+                .eq('player_name', Boako.state.user.nickname)
+                .eq('is_active', false)
+                .gt('left_at', since)
+                .order('left_at', { ascending: false })
+                .limit(1);
+            if (recentLeave && recentLeave.length > 0) {
+                const until = new Date(new Date(recentLeave[0].left_at).getTime() + 30 * 24 * 60 * 60 * 1000);
+                Boako.Util.toast(`❌ [${teamName}] 팀은 탈퇴·방출 후 30일이 지나야 다시 가입할 수 있어요. (${until.getMonth() + 1}월 ${until.getDate()}일부터 가능)`);
+                return;
+            }
+        } catch (e) { console.warn('재가입 제한 확인 실패:', e); }
+
         if (!confirm(`[${teamName}] 팀장(${leaderName})님에게 가입 신청 쪽지를 보내시겠습니까?`)) return;
 
         try {

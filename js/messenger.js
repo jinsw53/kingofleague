@@ -1099,7 +1099,7 @@ const metadata = room.isMatch ? { match_type: room.matchType, game_name: room.ga
             if (!confirm(`라이벌 도전을 ${status === 'ACCEPTED' ? '수락' : '거절'}하시겠습니까?`)) return;
             try {
                 const { error } = await Boako.db.rpc('respond_to_rival_match', { p_match_id: matchId, p_action: status });
-                if (error) throw new Error("처리 실패");
+                if (error) throw new Error(error.message || "처리 실패");
                 if (status === 'ACCEPTED' && window.sfx) window.sfx.rosterLock();
                 Boako.Util.toast(`✅ 라이벌 도전을 처리했습니다!`);
 
@@ -1115,7 +1115,7 @@ const metadata = room.isMatch ? { match_type: room.matchType, game_name: room.ga
             if (!confirm(`가입 신청을 ${status === 'ACCEPTED' ? '수락' : '거절'}하시겠습니까?`)) return;
             try {
                 const { error } = await Boako.db.rpc('respond_to_team_join', { p_message_id: messageId, p_action: status });
-                if (error) throw new Error("처리 실패");
+                if (error) throw new Error(error.message || "처리 실패");
                 Boako.Util.toast(`✅ 가입 신청을 처리했습니다!`);
                 await Boako.Messenger.fetchUnreadCount(); if (Boako.Auth && Boako.Auth.renderWidget) Boako.Auth.renderWidget(); await Boako.Messenger.View.refreshRoomList(); Boako.Messenger.View.openRoom(Boako.Messenger.currentRoomId);
             } catch (err) { alert(err.message); }
@@ -1125,7 +1125,7 @@ const metadata = room.isMatch ? { match_type: room.matchType, game_name: room.ga
             if (!confirm(`스카웃 제안을 ${status === 'ACCEPTED' ? '수락' : '거절'}하시겠습니까?`)) return;
             try {
                 const { error } = await Boako.db.rpc('respond_to_team_invite', { p_message_id: messageId, p_action: status });
-                if (error) throw new Error("처리 실패");
+                if (error) throw new Error(error.message || "처리 실패");
                 Boako.Util.toast(`✅ 영입 제안을 처리했습니다!`);
                 await Boako.Messenger.fetchUnreadCount(); if (Boako.Auth && Boako.Auth.renderWidget) Boako.Auth.renderWidget(); await Boako.Messenger.View.refreshRoomList(); Boako.Messenger.View.openRoom(Boako.Messenger.currentRoomId);
             } catch (err) { alert(err.message); }

@@ -672,7 +672,7 @@ Boako.MobileMessenger = {
             Boako.Util.toast('✅ 라이벌 도전을 처리했어요!');
         } catch (e) {
             console.error('라이벌 도전 응답 처리 실패:', e);
-            Boako.Util.toast('❌ 처리 중 오류가 발생했습니다.');
+            Boako.Util.toast('❌ ' + (e?.message || '처리 중 오류가 발생했습니다.'));
         }
         await Boako.MobileMessenger._refreshAfterAction();
     },
@@ -685,7 +685,7 @@ Boako.MobileMessenger = {
             Boako.Util.toast('✅ 가입 신청을 처리했어요!');
         } catch (e) {
             console.error('가입신청 응답 처리 실패:', e);
-            Boako.Util.toast('❌ 처리 중 오류가 발생했습니다.');
+            Boako.Util.toast('❌ ' + (e?.message || '처리 중 오류가 발생했습니다.'));
         }
         await Boako.MobileMessenger._refreshAfterAction();
     },
@@ -698,7 +698,7 @@ Boako.MobileMessenger = {
             Boako.Util.toast('✅ 영입 제안을 처리했어요!');
         } catch (e) {
             console.error('스카웃 응답 처리 실패:', e);
-            Boako.Util.toast('❌ 처리 중 오류가 발생했습니다.');
+            Boako.Util.toast('❌ ' + (e?.message || '처리 중 오류가 발생했습니다.'));
         }
         await Boako.MobileMessenger._refreshAfterAction();
     },
