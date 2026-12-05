@@ -135,8 +135,8 @@ Boako.TeamList = {
 
                 // 🌟 [수정된 로직] 촌스러운 숫자 표기(🔥0명) 삭제하고 깔끔하게 TO만 보여줌
                 const toBadge = isFull 
-                    ? `<span class="bg-slate-100 text-slate-400 px-2.5 py-1 rounded-md text-[11px] font-black tracking-tight border border-slate-200">마감 (${currentTo}/4)</span>`
-                    : `<span class="bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md text-[11px] font-black tracking-tight border border-blue-200 animate-pulse">모집 중 (${currentTo}/4)</span>`;
+                    ? `<span class="absolute top-2.5 right-2.5 z-20 inline-block w-[84px] text-center whitespace-nowrap py-1 rounded-md text-[11px] font-black tracking-tight shadow-sm bg-slate-100 text-slate-500 border border-slate-200">마감 (${currentTo}/4)</span>`
+                    : `<span class="absolute top-2.5 right-2.5 z-20 inline-block w-[84px] text-center whitespace-nowrap py-1 rounded-md text-[11px] font-black tracking-tight shadow-sm bg-blue-50 text-blue-600 border border-blue-200 animate-pulse">모집 중 (${currentTo}/4)</span>`;
 
                 let actionBtn;
                 if (isFull) {
@@ -157,6 +157,7 @@ Boako.TeamList = {
                         <div class="h-32 bg-slate-50 border-b border-slate-100 flex items-center justify-center relative overflow-hidden p-4">
                             <div class="absolute inset-0 opacity-5 bg-center bg-cover blur-sm transition-transform duration-500 group-hover:scale-110" style="background-image: url('${Boako.Util.cdn(logoSrc)}')"></div>
                             <img src="${Boako.Util.cdn(logoSrc)}" class="h-full w-full object-contain relative z-10 drop-shadow-md" onerror="this.src='https://placehold.co/150x150?text=NO+LOGO'">
+                            ${toBadge}
                         </div>
                         <div class="p-5 flex-1 flex flex-col">
                             
@@ -168,16 +169,15 @@ Boako.TeamList = {
                             <p class="text-sm text-blue-500 font-bold italic mb-4 line-clamp-2 leading-relaxed">"${teamMotto}"</p>
                             
                             <div class="mt-auto pt-4 border-t border-slate-100 flex flex-col gap-2">
-                                <div class="flex justify-between items-center">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden border border-slate-300 shadow-sm">
+                                <div class="flex justify-between items-center gap-2">
+                                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                                        <div class="shrink-0 w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden border border-slate-300 shadow-sm">
                                             <img src="${Boako.Util.cdn(leaderAvatar)}" class="w-full h-full object-cover">
                                         </div>
-                                        <span class="text-xs font-black text-slate-600">${Boako.Util.escapeHtml(leaderName)}</span>
+                                        <span class="text-xs font-black text-slate-600 truncate min-w-0" title="${Boako.Util.escapeHtml(leaderName)}">${Boako.Util.escapeHtml(leaderName)}</span>
                                     </div>
-                                    <div class="flex items-center gap-2">
+                                    <div class="flex items-center gap-2 shrink-0">
                                         ${shareBtn}
-                                        ${toBadge}
                                     </div>
                                 </div>
                                 ${actionBtn}
