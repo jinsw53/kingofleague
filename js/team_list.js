@@ -135,8 +135,8 @@ Boako.TeamList = {
 
                 // 🌟 [수정된 로직] 촌스러운 숫자 표기(🔥0명) 삭제하고 깔끔하게 TO만 보여줌
                 const toBadge = isFull 
-                    ? `<span class="absolute top-2.5 right-2.5 z-20 inline-block w-[84px] text-center whitespace-nowrap py-1 rounded-md text-[11px] font-black tracking-tight shadow-sm bg-slate-100 text-slate-500 border border-slate-200">마감 (${currentTo}/4)</span>`
-                    : `<span class="absolute top-2.5 right-2.5 z-20 inline-block w-[84px] text-center whitespace-nowrap py-1 rounded-md text-[11px] font-black tracking-tight shadow-sm bg-blue-50 text-blue-600 border border-blue-200 animate-pulse">모집 중 (${currentTo}/4)</span>`;
+                    ? `<span class="absolute top-[116px] right-4 z-20 inline-block w-[84px] text-center whitespace-nowrap py-1 rounded-md text-[11px] font-black tracking-tight shadow-sm bg-slate-100 text-slate-500 border border-slate-200">마감 (${currentTo}/4)</span>`
+                    : `<span class="absolute top-[116px] right-4 z-20 inline-block w-[84px] text-center whitespace-nowrap py-1 rounded-md text-[11px] font-black tracking-tight shadow-sm bg-blue-50 text-blue-600 border border-blue-200 animate-pulse">모집 중 (${currentTo}/4)</span>`;
 
                 let actionBtn;
                 if (isFull) {
@@ -153,12 +153,12 @@ Boako.TeamList = {
                     : '';
 
                 listHtml += `
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 hover:scale-[1.02] group flex flex-col">
+                    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 hover:scale-[1.02] group flex flex-col">
                         <div class="h-32 bg-slate-50 border-b border-slate-100 flex items-center justify-center relative overflow-hidden p-4">
                             <div class="absolute inset-0 opacity-5 bg-center bg-cover blur-sm transition-transform duration-500 group-hover:scale-110" style="background-image: url('${Boako.Util.cdn(logoSrc)}')"></div>
                             <img src="${Boako.Util.cdn(logoSrc)}" class="h-full w-full object-contain relative z-10 drop-shadow-md" onerror="this.src='https://placehold.co/150x150?text=NO+LOGO'">
-                            ${toBadge}
                         </div>
+                        ${toBadge}
                         <div class="p-5 flex-1 flex flex-col">
                             
                             <div class="flex items-center mb-1">
