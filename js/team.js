@@ -619,10 +619,14 @@ Boako.Team = {
 
             console.log(`▶️ 6. 최종 판독 결과 -> 밴 확정 여부: [${isBanConfirmed}], 표기될 게임: [${leadingGame}], 사유: [${leadingReason}]`);
 
+            // 🌟 밴 투표는 상위 10종목(CANDIDATE)만 대상. 11~14위(RESERVE)는 밴 정산 후
+            // 본선 종목이 4개 미만일 때 순위대로 채워 넣는 예비 종목이라 투표 화면에 띄우지 않는다.
             const { data: games, error } = await Boako.db
                 .from('grandprix_games')
                 .select('id, game_name, game_logo_url')
                 .eq('season_no', seasonNo)
+                .neq('status', 'RESERVE')
+                .lte('selection_rank', 10)
                 .order('selection_rank', { ascending: true });
 
             if (error) throw error;
