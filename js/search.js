@@ -150,12 +150,13 @@ Boako.Search = {
         // id가 아니라 game_name 문자열을 link_id로 넘긴다.
         // (onclick 속성 자체가 큰따옴표라서, 인자는 반드시 작은따옴표로 감싸고 내부 작은따옴표만 이스케이프한다)
         const gamesHtml = games.map(g => `
-            <div class="search-result-item" onclick="Boako.Util.navigateToLink('GAME', '${Boako.Util.escapeJsAttr((g.game_name || ''))}')">
+            <div class="search-result-item" data-game-id="${Boako.Search.escapeHtml(String(g.id))}" onclick="Boako.Util.navigateToLink('GAME', '${Boako.Util.escapeJsAttr((g.game_name || ''))}')">
                 <div class="thumb">${g.image_url ? `<img src="${Boako.Util.cdn(g.image_url)}" style="width:100%; height:100%; object-fit:contain; border-radius:10px; background:#f8fafc;">` : '🎲'}</div>
                 <div>
                     <div class="title">${Boako.Search.escapeHtml(g.game_name)}</div>
                     <div class="desc">게임 · 공략 게시판 보기</div>
                 </div>
+                <span data-rg-slot style="margin-left:auto; flex:none;"></span>
             </div>
         `).join('');
 
@@ -165,6 +166,31 @@ Boako.Search = {
             section('게시글', '📝', posts.length, postsHtml),
             section('게임', '🎲', games.length, gamesHtml),
         ].join('');
+        if (games.length) Boako.Search.addRuleGuideButtons(body, games);
+    },
+
+    // 🌟 [2026-12-20] 게임 결과 중 깃뿔(룰 마스터)에 가이드가 있는 게임에 "📖 룰 가이드" 버튼 — 누르면 창으로 연다. 실패해도 검색 결과는 그대로
+    addRuleGuideButtons: async (body, games) => {
+        try {
+            if (!Boako.RuleGuide) await Boako.Util.loadScript('/js/rule_guide.js?v=20261220');
+            const RG = Boako.RuleGuide;
+            if (!RG || !RG.match) return;
+            const guides = await RG.listGames();
+            if (!guides.length || !body.isConnected) return;
+            body.querySelectorAll('[data-game-id]').forEach(el => {
+                const g = games.find(x => String(x.id) === el.dataset.gameId);
+                const guide = g && RG.match(guides, g.id, g.game_name);
+                const slot = el.querySelector('[data-rg-slot]');
+                if (!guide || !slot || slot.firstChild) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = '📖 룰 가이드';
+                btn.title = '규칙을 그림으로 보고 AI에게 물어보기';
+                btn.style.cssText = 'padding:8px 12px; font-size:12px; font-weight:900; border-radius:8px; border:0; color:#fff; background:#7c3aed; cursor:pointer; white-space:nowrap;';
+                btn.onclick = (e) => { e.stopPropagation(); RG.openModal(guide.id); };
+                slot.appendChild(btn);
+            });
+        } catch (e) { console.warn('룰 가이드 버튼 실패:', e); }
     },
 
     escapeHtml: (str) => {
