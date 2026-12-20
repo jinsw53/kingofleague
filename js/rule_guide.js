@@ -6,7 +6,9 @@
  * - 로그인 회원: rulemaster-proxy 의 wiki_token 으로 받은 회원 토큰을 위젯에 넘겨 위젯 안에서 바로 고친다 (기록엔 가명만).
  *   비로그인: 공개 위젯 키(허용 도메인 boakoarchive.co.kr)로 보기·질문만, 고치기는 로그인 안내(wiki_edit.js)로 간다.
  * - 위젯 파일은 깃뿔 서버(rulemaster-widget)에서 받아 위젯이 바뀌면 저절로 반영된다. 못 받으면 아카이브 사본으로 대신한다.
- * - 게시판 게임 이름과 깃뿔 게임 제목은 띄어쓰기·대소문자를 무시하고 맞춘다.
+ * - 게임 맞추기: 깃뿔에 아카이브 games.id 를 고객사 게임 ID(external_game_id)로 연결해 둔 게임은 그 ID로 맞춘다
+ *   (이름이 달라도 됨, 예: 헤게모니 ↔ "헤게모니: 당신의 사회 계층을…"). 연결 안 된 게임은 띄어쓰기·대소문자를 무시한 이름으로 맞춘다.
+ * - 🌟 [2026-12-20] 게임 목록 화면에서도 "📖 룰 가이드" 버튼 → 창으로 바로 연다 (openModal).
  */
 Boako.RuleGuide = (() => {
     const BASE = 'https://jxunyqtfteynvuweafdy.supabase.co/functions/v1';
@@ -20,12 +22,25 @@ Boako.RuleGuide = (() => {
     let gamesPromise = null;
     const openState = {}; // 게임별 펼침 상태 (이번 방문 동안)
 
-    // 깃뿔에 가이드가 있는 본판 목록 [{id, title}] — 실패하면 빈 목록 (게시판은 그대로 동작)
+    // 깃뿔에 가이드가 있는 본판 목록 [{id, title, archiveId, name}] — 실패하면 빈 목록 (게시판은 그대로 동작)
+    //   archiveId: 연결된 아카이브 games.id, name: 아카이브 게임 이름 (연결 안 됐으면 깃뿔 제목)
     function listGames() {
         if (!gamesPromise) {
             gamesPromise = fetch(API + '/v1/games', { headers: { 'x-widget-key': WIDGET_KEY } })
                 .then((r) => (r.ok ? r.json() : { games: [] }))
-                .then((b) => (b.games || []).filter((g) => !g.parent_game_id && g.game_type !== 'expansion').map((g) => ({ id: g.id, title: g.title })))
+                .then(async (b) => {
+                    const list = (b.games || []).filter((g) => !g.parent_game_id && g.game_type !== 'expansion')
+                        .map((g) => ({ id: g.id, title: g.title, archiveId: g.external_game_id || null, name: g.title }));
+                    const ids = list.map((g) => g.archiveId).filter(Boolean);
+                    if (ids.length) {
+                        try {
+                            const { data } = await Boako.db.from('games').select('id, game_name').in('id', ids);
+                            const byId = Object.fromEntries((data || []).map((r) => [String(r.id), r.game_name]));
+                            list.forEach((g) => { if (g.archiveId && byId[g.archiveId]) g.name = byId[g.archiveId]; });
+                        } catch (e) { /* 이름 못 받으면 깃뿔 제목 그대로 */ }
+                    }
+                    return list;
+                })
                 .catch(() => { gamesPromise = null; return []; });
         }
         return gamesPromise;
@@ -33,7 +48,14 @@ Boako.RuleGuide = (() => {
     async function findByName(name) {
         const n = norm(name);
         if (!n) return null;
-        return (await listGames()).find((g) => norm(g.title) === n) || null;
+        const list = await listGames();
+        return list.find((g) => norm(g.name) === n) || list.find((g) => norm(g.title) === n) || null;
+    }
+    // 아카이브 게임(id·이름)에 맞는 가이드 — 게임 목록 화면용 (listGames 를 먼저 받아 둔 뒤 동기로 부름)
+    function match(list, archiveId, name) {
+        const n = norm(name);
+        return list.find((g) => g.archiveId && g.archiveId === String(archiveId))
+            || list.find((g) => !g.archiveId && n && norm(g.title) === n) || null;
     }
 
     function loadWidget() {
@@ -101,5 +123,26 @@ Boako.RuleGuide = (() => {
         }
     }
 
-    return { listGames, findByName, renderCard };
+    // 게임 목록 화면: 창 하나에 룰 가이드를 펼친 채로 연다
+    async function openModal(gameId) {
+        const game = (await listGames()).find((g) => g.id === gameId);
+        if (!game) return;
+        document.getElementById('rg-modal')?.remove();
+        const wrap = document.createElement('div');
+        wrap.id = 'rg-modal';
+        wrap.style.cssText = 'position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.55); display:flex; align-items:flex-start; justify-content:center; padding:24px 12px; overflow-y:auto;';
+        wrap.innerHTML = `<div style="width:100%; max-width:860px; position:relative;">
+            <button type="button" data-rg-close aria-label="닫기" style="position:absolute; top:-14px; right:-6px; z-index:1; width:34px; height:34px; border-radius:999px; border:0; background:#fff; color:#334155; font-size:20px; font-weight:900; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2);">×</button>
+            <div data-rg-slot></div>
+        </div>`;
+        const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
+        const onKey = (e) => { if (e.key === 'Escape') close(); };
+        wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.closest('[data-rg-close]')) close(); });
+        document.addEventListener('keydown', onKey);
+        document.body.appendChild(wrap);
+        openState[game.id] = true;
+        renderCard(wrap.querySelector('[data-rg-slot]'), game);
+    }
+
+    return { listGames, findByName, match, renderCard, openModal };
 })();

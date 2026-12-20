@@ -517,9 +517,9 @@ Boako.Board = {
         const norm = (x) => String(x || '').replace(/\s+/g, '').toLowerCase();
         const guideSet = new Set();
         guideGames.forEach(g => {
-            const hit = Object.keys(countMap).find(k => norm(k) === norm(g.title));
+            const hit = Object.keys(countMap).find(k => norm(k) === norm(g.name)) || Object.keys(countMap).find(k => norm(k) === norm(g.title));
             if (hit) guideSet.add(hit);
-            else { countMap[g.title] = 0; guideSet.add(g.title); }
+            else { countMap[g.name] = 0; guideSet.add(g.name); }
         });
 
         if (Object.keys(countMap).length === 0) {

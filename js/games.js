@@ -101,6 +101,7 @@ Boako.Games = {
             S.rows = data || [];
             S.total = count || 0;
             Boako.Games.renderList();
+            Boako.Games.addRuleGuideButtons();
         } catch (err) {
             console.error('게임 목록 로드 에러:', err);
             if (listEl) listEl.innerHTML = `<div style="text-align:center; padding:40px 0; color:#f87171; font-weight:700;">게임 목록을 불러오지 못했습니다.</div>`;
@@ -136,7 +137,7 @@ Boako.Games = {
                 const edit = S.isAdmin
                     ? `<button onclick="Boako.Games.openEdit('${esc(String(g.id))}')" style="padding:8px 12px; font-size:12px; font-weight:900; border-radius:8px; border:1px solid #e2e8f0; color:#475569; background:#fff; cursor:pointer;">✏️ 수정</button>` : '';
                 return `
-                    <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #f1f5f9;">
+                    <div data-game-row="${esc(String(g.id))}" style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #f1f5f9;">
                         ${thumb}
                         <div style="min-width:0; flex:1;">
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -146,12 +147,37 @@ Boako.Games = {
                                 ⚖️ 웨이트 ${w}${g.is_weight_unknown ? ' <span style="color:#d97706;">(미확정)</span>' : ''} · 👥 ${players} · ⏱ ${g.playtime ? g.playtime + '분' : '-'}
                             </div>
                         </div>
-                        ${bga}${edit}
+                        <span data-rg-slot></span>${bga}${edit}
                     </div>`;
             }).join('');
         }
         Boako.Games.renderPager();
         if (window.lucide) lucide.createIcons();
+    },
+
+    // 🌟 [2026-12-20] 깃뿔(룰 마스터)에 가이드가 있는 게임 줄에 "📖 룰 가이드" 버튼 — 누르면 창으로 연다. 실패해도 목록은 그대로
+    addRuleGuideButtons: async function() {
+        try {
+            if (!Boako.RuleGuide) await Boako.Util.loadScript('/js/rule_guide.js');
+            const RG = Boako.RuleGuide;
+            if (!RG) return;
+            const guides = await RG.listGames();
+            if (!guides.length) return;
+            const rows = Boako.Games.State.rows;
+            document.querySelectorAll('#games-list [data-game-row]').forEach(el => {
+                const g = rows.find(r => String(r.id) === el.dataset.gameRow);
+                const guide = g && RG.match(guides, g.id, g.game_name);
+                const slot = el.querySelector('[data-rg-slot]');
+                if (!guide || !slot || slot.firstChild) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = '📖 룰 가이드';
+                btn.title = '규칙을 그림으로 보고 AI에게 물어보기';
+                btn.style.cssText = 'padding:8px 12px; font-size:12px; font-weight:900; border-radius:8px; border:0; color:#fff; background:#7c3aed; cursor:pointer; white-space:nowrap;';
+                btn.onclick = () => RG.openModal(guide.id);
+                slot.appendChild(btn);
+            });
+        } catch (e) { console.warn('룰 가이드 버튼 실패:', e); }
     },
 
     renderPager: function() {
