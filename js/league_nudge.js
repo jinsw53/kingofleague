@@ -227,6 +227,7 @@ Boako.LeagueNudge = {
         }
         N.renderStrip();
         N._renderTabPills();
+        Boako.Match?.renderVoteCta?.();
     },
 
     renderStrip: () => {

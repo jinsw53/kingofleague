@@ -345,34 +345,17 @@ Boako.Match = {
 
         let html = '';
         
-        if (!isFinalized) {
-            html += `
-                <div class="mb-6 bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex justify-between items-center shadow-sm w-full">
-                    <div>
-                        <h4 class="text-indigo-700 font-black text-sm">⏳ 현재 밴(Ban) 투표가 치열하게 진행 중입니다!</h4>
-                        <p class="text-indigo-500 text-xs font-bold mt-1">투표하러 가기 버튼을 클릭하여 우리 팀 투표소로 이동하세요.</p>
-                    </div>
-                    <span class="text-2xl animate-pulse">🗳️</span>
-                </div>
-            `;
-        }
-
         html += `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 w-full">`;
         
         games.forEach(game => {
             const isBanned = isFinalized && game.status !== 'FINAL';
-            const isCandidate = !isFinalized;
 
             let cardClass = isBanned 
                 ? 'bg-slate-100 border-2 border-red-500/50 shadow-none' 
-                : 'bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-lg hover:-translate-y-1';
+                : 'bg-white border border-slate-200';
 
             const textClass = isBanned ? 'text-slate-400 line-through decoration-red-500/50' : 'text-slate-800';
             const imgClass = isBanned ? 'grayscale opacity-30' : 'drop-shadow-sm';
-
-            const clickEvent = isCandidate 
-                ? `onclick="Boako.View.render('team').then(() => setTimeout(() => Boako.View.switchTeamTab('record'), 100))"` 
-                : '';
 
             html += `
                 <div class="rounded-2xl p-5 flex flex-col items-center justify-between text-center transition-all duration-200 relative ${cardClass}">
@@ -388,26 +371,45 @@ Boako.Match = {
                         }
                     </div>
                     
-                    <h4 class="font-black text-sm break-keep mb-3 ${textClass}">${Boako.Util.escapeHtml(game.game_name)}</h4>
+                    <h4 class="font-black text-sm break-keep ${isFinalized ? 'mb-3' : ''} ${textClass}">${Boako.Util.escapeHtml(game.game_name)}</h4>
                     
                     ${isBanned ? `
                         <div class="text-[11px] font-bold text-red-500 bg-red-50 px-2 py-1.5 rounded-lg w-full truncate border border-red-100">
                             밴 확정 종목
                         </div>
-                    ` : isCandidate ? `
-                        <button ${clickEvent} class="text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-2 py-1.5 rounded-lg w-full shadow-sm transition-colors cursor-pointer active:scale-95">
-                            👉 투표하러 가기
-                        </button>
-                    ` : `
+                    ` : isFinalized ? `
                         <div class="text-[11px] font-bold text-slate-400 bg-slate-50 px-2 py-1.5 rounded-lg w-full border border-slate-100">
                             본선 진출 종목
                         </div>
-                    `}
+                    ` : ''}
                 </div>
             `;
         });
         html += `</div>`;
+        if (!isFinalized) html += `<div id="match-vote-cta" class="mt-6"></div>`;
         content.innerHTML = html;
+        Boako.Match.renderVoteCta();
+    },
+
+    // 투표소로 가는 버튼은 후보 카드마다 두지 않고 목록 아래에 하나만 둔다. 투표를 마치면 league_nudge.js 가 다시 불러 문구를 바꾼다.
+    renderVoteCta: () => {
+        const box = document.getElementById('match-vote-cta');
+        if (!box) return;
+        const hasTeam = !!Boako.state.team?.info;
+        const voted = hasTeam && !!Boako.LeagueNudge?.data?.mine.voted;
+        const [title, sub, label, action] = !hasTeam
+            ? ['⏳ 밴(Ban) 투표가 진행 중이에요', '팀에 들어가면 투표할 수 있어요.', '팀 찾아보기', "Boako.LeagueNudge.go('findTeam')"]
+            : voted
+                ? ['✅ 투표를 마쳤어요', '다른 팀 투표까지 끝나면 최종 종목이 정해져요.', '투표 내용 보기', 'Boako.Team.openBanVote()']
+                : ['⏳ 밴(Ban) 투표가 진행 중이에요', '후보 중 우리 팀이 피하고 싶은 게임 하나를 빼세요.', '🗳️ 투표하러 가기', 'Boako.Team.openBanVote()'];
+        box.innerHTML = `
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3 shadow-sm">
+                <div class="min-w-0">
+                    <h4 class="text-indigo-700 font-black text-sm">${title}</h4>
+                    <p class="text-indigo-600 text-xs font-bold mt-1 break-keep">${sub}</p>
+                </div>
+                <button onclick="${action}" class="w-full sm:w-auto shrink-0 text-sm font-black px-6 py-3 rounded-xl transition-colors active:scale-95 ${voted ? 'bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-100' : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-md'}">${label}</button>
+            </div>`;
     },
 
     // 🌟 5. [탭 2] 게임별 매치업

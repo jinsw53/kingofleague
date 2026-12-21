@@ -58,8 +58,7 @@
  * 🌟 [12단계: 화면별 포팅] 더보기 시트의 "📝 게시판"에 openBoard() 연결 —
  *    js/mobile_board.js로 진입.
  * 🌟 [13단계: 화면별 포팅] 더보기 시트의 "⚔️ 대항전"에 openMatch() 연결 —
- *    js/mobile_match.js로 진입. 이와 함께, match.js 밴 후보 카드의 "투표하러 가기" 버튼이 유일하게
- *    부르는 Boako.View.render('team')이 실제로 팀 본부의 "대항전" 탭(record)까지 연결되도록
+ *    js/mobile_match.js로 진입. 이와 함께, Boako.View.render('team')이 실제로 팀 본부의 "대항전" 탭(record)까지 연결되도록
  *    전역 View.render 패치를 확장(그 외 인자는 기존처럼 조용히 무시).
  * 🌟 [14단계: 화면별 포팅] 더보기 시트의 "🎯 리그 콘텐츠"에 openLeague() 연결 —
  *    js/mobile_league.js로 진입. 모바일 화면 포팅 전체 예정 목록의 마지막 단계.
@@ -125,7 +124,7 @@ Boako.MobileShell = {
         // 한 번만 안전한 버전으로 재정의해서 앞으로 재사용할 모든 PC 모듈이 자동으로 안전해지도록 함.
         Boako.Auth.renderWidget = () => Boako.MobileShell.renderDrawer();
         Boako.View.render = async (page) => {
-            // 🌟 [13단계] match.js의 밴 후보 카드가 "투표하러 가기" 클릭 시
+            // 🌟 [13단계] PC 모듈이 팀 본부로 보낼 때
             // Boako.View.render('team').then(() => Boako.View.switchTeamTab('record'))를 부름 —
             // match.js 파일은 건드리지 않고, 이 경로만 실제로 모바일 팀 본부의 "대항전" 탭으로 연결.
             if (page === 'team') {
