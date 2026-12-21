@@ -132,32 +132,32 @@ Boako.LeagueNudge = {
 
         switch (pub.status.current_phase) {
             case 1:
-                return { badge: `밴픽 ${N.dday(N.BAN_START - day)}`, tone: 'calm' };
+                return { badge: N.dday(N.BAN_START - day), tone: 'calm' };
             case 2: {
                 const left = N.BAN_END - day;
-                if (!banOpen) return { badge: `밴픽 ${N.dday(left)}`, tone: 'calm' };
+                if (!banOpen) return { badge: N.dday(left), tone: 'calm' };
                 if (hasTeam && !mine.voted) return {
-                    badge: `밴픽 투표하세요 ${N.dday(left)}`, tone: 'hot', action: 'ban', cta: '밴픽 투표하기',
+                    badge: `투표 ${N.dday(left)}`, tone: 'hot', action: 'ban', cta: '밴픽 투표하기',
                     icon: '🚫', title: '대항전 밴픽 투표가 열려 있어요', sub: `우리 팀이 피하고 싶은 게임 하나를 빼세요. ${N.deadlineText(left)}`
                 };
                 if (!hasTeam) return {
-                    badge: `밴픽 투표 중 ${N.dday(left)}`, tone: 'live', action: 'findTeam', cta: '팀 찾아보기',
+                    badge: `투표 ${N.dday(left)}`, tone: 'live', action: 'findTeam', cta: '팀 찾아보기',
                     icon: '⚔️', title: '팀 대항전 밴픽 투표가 한창이에요', sub: `팀에 들어가면 바로 투표할 수 있어요. ${N.deadlineText(left)}`
                 };
-                return { badge: `밴픽 ${N.dday(left)}`, tone: 'live' };
+                return { badge: N.dday(left), tone: 'live' };
             }
             case 3: {
                 const left = N.ENTRY_END - day;
-                if (!finals) return { badge: `엔트리 ${N.dday(left)}`, tone: 'calm' };
+                if (!finals) return { badge: N.dday(left), tone: 'calm' };
                 if (hasTeam && !mine.entered) return {
-                    badge: `엔트리 내세요 ${N.dday(left)}`, tone: 'hot', action: 'entry', cta: '출전 종목 고르기',
+                    badge: `엔트리 ${N.dday(left)}`, tone: 'hot', action: 'entry', cta: '출전 종목 고르기',
                     icon: '📝', title: '대항전에 나갈 종목을 고르세요', sub: `팀원 모두 한 종목 이상 나가야 해요. ${N.deadlineText(left)}`
                 };
                 if (!hasTeam) return {
-                    badge: `엔트리 접수 ${N.dday(left)}`, tone: 'live', action: 'findTeam', cta: '팀 찾아보기',
+                    badge: `엔트리 ${N.dday(left)}`, tone: 'live', action: 'findTeam', cta: '팀 찾아보기',
                     icon: '⚔️', title: '팀 대항전 출전 선수를 모으고 있어요', sub: `팀에 들어가면 출전할 수 있어요. ${N.deadlineText(left)}`
                 };
-                return { badge: `엔트리 ${N.dday(left)}`, tone: 'live' };
+                return { badge: N.dday(left), tone: 'live' };
             }
             case 4:
                 if (mine.myGames > 0) return {
@@ -175,10 +175,10 @@ Boako.LeagueNudge = {
         if (!N.data) return null;
         const { pub, mine } = N.data;
         if (!pub.status.current_phase) {
-            return pub.nextSeasonDays === null ? null : { badge: `시즌 ${N.dday(pub.nextSeasonDays)}`, tone: 'calm' };
+            return pub.nextSeasonDays === null ? null : { badge: N.dday(pub.nextSeasonDays), tone: 'calm' };
         }
         if (mine.challenges > 0) return { badge: `도전장 ${mine.challenges}`, tone: 'hot' };
-        return { badge: '진행 중', tone: 'live' };
+        return { badge: '', tone: 'live' }; // 글자 없는 작은 점
     },
 
     // 띠에 띄울 할 일 하나 (급한 순)
@@ -204,7 +204,7 @@ Boako.LeagueNudge = {
     },
 
     // ========== 그리기 ==========
-    pill: (b) => b ? `<span class="ln-pill ln-${b.tone}">${b.badge}</span>` : '',
+    pill: (b) => b ? `<span class="ln-pill ln-${b.tone} ${b.badge ? '' : 'ln-dot'}">${b.badge}</span>` : '',
 
     _setPill: (el, b) => {
         if (!el) return;
@@ -262,8 +262,7 @@ Boako.LeagueNudge = {
     _renderTabPills: () => {
         const N = Boako.LeagueNudge;
         if (!N.data || !N.data.pub.status.current_phase) return;
-        const { pub, mine } = N.data;
-        if (pub.bingoOpen > 0) N._setPill(document.getElementById('tab-bingo'), { badge: `${pub.bingoOpen}칸 남음`, tone: 'live' });
+        const { mine } = N.data;
         N._setPill(document.getElementById('tab-challenge'), mine.challenges > 0 ? { badge: `도전장 ${mine.challenges}`, tone: 'hot' } : null);
     },
 
@@ -505,8 +504,15 @@ Boako.LeagueNudge = {
         s.id = 'league-nudge-style';
         s.textContent = `
 .ln-pill { display:inline-block; margin-left:6px; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:900; line-height:1.3; white-space:nowrap; vertical-align:middle; }
+.ln-dot { width:8px; height:8px; padding:0; }
+/* PC 메뉴·탭: 글자 위에 얹어서 메뉴 폭을 차지하지 않게 한다 */
+.menu-item:has(> .ln-pill), #tab-challenge { position:relative; }
+.menu-item > .ln-pill, #tab-challenge > .ln-pill { position:absolute; top:-5px; left:calc(100% - 22px); margin:0; padding:1px 6px; font-size:10px; line-height:14px; }
+#tab-challenge > .ln-pill { left:auto; right:0; }
+.menu-item > .ln-dot { top:7px; left:calc(100% + 3px); padding:0; }
 .ln-calm { background:#f1f5f9; color:#475569; }
 .ln-live { background:#ede9fe; color:#5b21b6; }
+.ln-live.ln-dot { background:#7c3aed; }
 .ln-hot { background:#e11d48; color:#fff; animation:lnPulse 1.8s ease-in-out infinite; }
 @keyframes lnPulse { 0%,100% { box-shadow:0 0 0 0 rgba(225,29,72,.45); } 50% { box-shadow:0 0 0 5px rgba(225,29,72,0); } }
 
