@@ -16,6 +16,9 @@ const boakoStartApp = async () => {
         return;
     }
 
+    // 리그 콘텐츠 참여 안내(메뉴 배지·할 일 띠)는 로그인/팀 정보가 채워진 뒤에 계산해야 함
+    Promise.resolve(authInit).then(() => Boako.LeagueNudge?.init());
+
     if (Boako.HotIssue && Boako.HotIssue.init) {
         Boako.HotIssue.init();
     }

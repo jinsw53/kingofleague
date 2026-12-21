@@ -424,7 +424,7 @@ Boako.MobileTeamHub = {
                     <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:40px 16px; background:#fef2f2; border:1px solid #fecaca; border-radius:14px;">
                         <span style="font-size:32px;">🚫</span>
                         <div style="font-size:15px; font-weight:900; color:#dc2626;">시즌 ${seasonStatus.season_no} 밴(Ban) 투표 진행 중</div>
-                        <div style="font-size:12px; font-weight:700; color:#f87171;">우리 팀의 밴 투표 권한을 행사하세요! (마감까지 D-${52 - seasonStatus.day_count}일)</div>
+                        <div style="font-size:12px; font-weight:700; color:#f87171;">우리 팀의 밴 투표 권한을 행사하세요! (${Boako.LeagueNudge?.deadlineText(52 - seasonStatus.day_count)})</div>
                         <button onclick="Boako.Team.openBanVote()" style="margin-top:8px; background:#dc2626; color:#fff; font-weight:900; font-size:13px; padding:11px 20px; border-radius:10px;">투표소 입장하기</button>
                     </div>`;
                 break;
@@ -433,7 +433,7 @@ Boako.MobileTeamHub = {
                     <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:40px 16px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:14px;">
                         <span style="font-size:32px;">📝</span>
                         <div style="font-size:15px; font-weight:900; color:#047857;">시즌 ${seasonStatus.season_no} 출전 엔트리 마감 임박</div>
-                        <div style="font-size:12px; font-weight:700; color:#34d399;">최종 확정된 종목에 출전할 선수를 등록하세요. (마감까지 D-${60 - seasonStatus.day_count}일)</div>
+                        <div style="font-size:12px; font-weight:700; color:#34d399;">최종 확정된 종목에 출전할 선수를 등록하세요. (${Boako.LeagueNudge?.deadlineText(59 - seasonStatus.day_count)})</div>
                         <button onclick="Boako.Team.openEntryForm()" style="margin-top:8px; background:#059669; color:#fff; font-weight:900; font-size:13px; padding:11px 20px; border-radius:10px;">엔트리 작전판 열기</button>
                     </div>`;
                 break;

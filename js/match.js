@@ -186,6 +186,7 @@ Boako.Match = {
             </div>
         `;
 
+        Boako.LeagueNudge?.onMatchOpen();
         await Boako.Match.loadData();
     },
 

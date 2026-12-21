@@ -476,7 +476,7 @@ Boako.Team = {
         if (existingModal) existingModal.remove();
 
         const modalHtml = `
-            <div id="ban-vote-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200" onclick="if(event.target === this) this.remove()">
+            <div id="ban-vote-modal" class="fixed inset-0 z-[9990] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200" onclick="if(event.target === this) this.remove()">
                 <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col" style="max-height: 90vh;">
                     <div class="bg-red-600 px-6 py-4 flex justify-between items-center text-white">
                         <div>
@@ -687,7 +687,7 @@ Boako.Team = {
                         disableVote = true; 
                     } else {
                         btnClass = 'w-full bg-slate-800 hover:bg-red-600 hover:text-white text-yellow-400 text-xs font-bold py-2.5 rounded-lg transition-all border border-slate-700 shadow-sm active:scale-95';
-                        btnText = '👑 이 종목으로 변경';
+                        btnText = hasIVoted ? '👑 이 종목으로 변경' : '👑 이 종목 밴하기';
                         disableVote = false; 
                     }
                 } else {
@@ -780,6 +780,7 @@ Boako.Team = {
 
                 Boako.Util.toast(`[${gameName}] 밴 투표가 성공적으로 완료되었습니다!`);
                 Boako.Team.loadBanCandidates();
+                Boako.LeagueNudge?.refresh();
                 
             } catch (err) {
                 console.error("투표 에러:", err);
@@ -829,7 +830,7 @@ Boako.Team = {
 
             // 5. 모달 UI 생성
             let html = `
-                <div id="entry-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
+                <div id="entry-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9990] flex items-center justify-center p-4 animate-in fade-in duration-200">
                     <div class="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
                         
                         <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 flex justify-between items-center text-white shrink-0">
@@ -978,6 +979,7 @@ Boako.Team = {
             if (window.sfx) window.sfx.rosterLock();
             Boako.Util.toast('✅ 엔트리가 성공적으로 업데이트 되었습니다!');
             document.getElementById('entry-modal-overlay').remove();
+            Boako.LeagueNudge?.refresh();
             
         } catch (err) {
             console.error("엔트리 저장 에러:", err);

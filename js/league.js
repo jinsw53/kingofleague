@@ -162,6 +162,8 @@ if (Boako.League.KOL && Boako.League.KOL.unsubscribeRealtime) {
     const container = document.getElementById('league-view-container');
     if (!container) return;
 
+    Boako.LeagueNudge?.onLeagueTab(tabId);
+
     if (tabId === 'bingo') {
         container.innerHTML = Boako.League.getBingoHTML();
         await Boako.League.loadBingoBoardData(); 

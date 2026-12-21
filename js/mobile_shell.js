@@ -726,8 +726,8 @@ Boako.MobileShell = {
         wrap.innerHTML = `
             <div style="display:flex; flex-direction:column; gap:2px;">
                 <div onclick="Boako.MobileShell.openRival()" style="padding:12px 4px; font-size:14px; font-weight:700; cursor:pointer;">⚡ 라이벌 매치</div>
-                <div onclick="Boako.MobileShell.openMatch()" style="padding:12px 4px; font-size:14px; font-weight:700; cursor:pointer;">⚔️ 대항전</div>
-                <div onclick="Boako.MobileShell.openLeague()" style="padding:12px 4px; font-size:14px; font-weight:700; cursor:pointer;">🎯 리그 콘텐츠</div>
+                <div onclick="Boako.MobileShell.openMatch()" style="padding:12px 4px; font-size:14px; font-weight:700; cursor:pointer;">⚔️ 대항전${Boako.LeagueNudge?.pill(Boako.LeagueNudge.matchState()) || ''}</div>
+                <div onclick="Boako.MobileShell.openLeague()" style="padding:12px 4px; font-size:14px; font-weight:700; cursor:pointer;">🎯 리그 콘텐츠${Boako.LeagueNudge?.pill(Boako.LeagueNudge.leagueBadge()) || ''}</div>
                 <div onclick="Boako.MobileShell.openArchive()" style="padding:12px 4px; font-size:14px; font-weight:700; cursor:pointer;">📋 전적기록</div>
                 <div onclick="Boako.MobileShell.openTogether()" style="display:flex; align-items:center; justify-content:space-between; padding:12px 4px; font-size:14px; font-weight:700; cursor:pointer;">
                     <span>🤝 같이 하자</span>${badge(c.together)}
@@ -793,9 +793,15 @@ Boako.MobileShell = {
             Boako.MobileShell.moreBadgeCounts.boardRequest = unanswered;
         } catch (e) { console.error('게시판 요청 배지 조회 실패:', e); }
 
-        const total = Boako.MobileShell.moreBadgeCounts.together + Boako.MobileShell.moreBadgeCounts.boardRequest;
+        Boako.MobileShell.updateMoreDot();
+    },
+
+    updateMoreDot: () => {
+        const c = Boako.MobileShell.moreBadgeCounts;
+        // 대항전·리그 콘텐츠에 지금 할 일이 있을 때도 더보기 버튼에 점을 찍음
+        const leagueTodo = [Boako.LeagueNudge?.matchState(), Boako.LeagueNudge?.leagueBadge()].some(b => b && b.tone === 'hot');
         const dot = document.getElementById('mobile-more-dot');
-        if (dot) dot.classList.toggle('hidden', total === 0);
+        if (dot) dot.classList.toggle('hidden', c.together + c.boardRequest === 0 && !leagueTodo);
     },
 
     // 🌟 [리팩토링] 더보기 배지 채널도 위 _rtGroup(모바일 전용 리더 선출)에 통합 —
