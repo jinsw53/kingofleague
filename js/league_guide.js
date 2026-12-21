@@ -8,6 +8,9 @@
  *
  * 장면은 360x270 기준으로 그리고 카드 폭에 맞춰 통째로 확대·축소한다.
  * --d 는 그 움직임이 시작되는 시각(초)이다. 한 장면은 6초.
+ *
+ * 소리는 시간표를 따로 두지 않고, 움직임이 실제로 시작되는 순간(animationstart)에 맞춰 낸다.
+ * 특별한 소리가 필요한 요소에는 data-sfx="사이트 공용 sfx 이름"을 붙인다 (util.js 의 window.sfx).
  */
 Object.assign(Boako.LeagueNudge, {
     _ETC: 'https://qrredwrxdnvqwdxzanba.supabase.co/storage/v1/object/public/teams/etc/',
@@ -32,7 +35,7 @@ Object.assign(Boako.LeagueNudge, {
     },
     _range: (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join(''),
     _tap: (d) => `<span class="lx-tap" style="--d:${d}s"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 2l14 11-6.5 1L16 21l-3 1.3-3.3-7L5 19z" fill="#0f172a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>`,
-    _swap: (a, b, d) => `<span class="lx-swap" style="--d:${d}s"><span class="lx-out">${a}</span><span class="lx-in">${b}</span></span>`,
+    _swap: (a, b, d, sfx = '') => `<span class="lx-swap" style="--d:${d}s"><span class="lx-out">${a}</span><span class="lx-in" data-sfx="${sfx}">${b}</span></span>`,
     _win: (head, title, body) => `
         <div class="absolute inset-0 flex flex-col bg-slate-50">
             <div class="${head} text-white px-4 h-9 shrink-0 flex items-center justify-between font-black text-sm"><span>${title}</span></div>
@@ -52,7 +55,7 @@ Object.assign(Boako.LeagueNudge, {
         const N = Boako.LeagueNudge, g = N._game(i);
         const stamp = banAt === null ? '' : `
             <div class="lx-in absolute inset-0 z-10 rounded-xl border-2 border-red-600 bg-slate-200/80 flex items-center justify-center" style="--d:${banAt}s">
-                <span class="lx-stamp text-red-600 font-black border-red-600 bg-white/70 ${big ? 'text-lg border-4 px-1.5' : 'text-[10px] border-2 px-0.5'}" style="--d:${banAt + .1}s;transform:rotate(-15deg)">BANNED</span>
+                <span data-sfx="hit" class="lx-stamp text-red-600 font-black border-red-600 bg-white/70 ${big ? 'text-lg border-4 px-1.5' : 'text-[10px] border-2 px-0.5'}" style="--d:${banAt + .1}s;transform:rotate(-15deg)">BANNED</span>
             </div>`;
         return `
             <div class="${inAt === null ? '' : 'lx-pop'} relative bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col" style="--d:${inAt}s">
@@ -72,7 +75,7 @@ Object.assign(Boako.LeagueNudge, {
         const small = h < 60;
         const owner = ownAt && N._team(ownAt[0]);
         const own = ownAt ? `<div class="lx-pop absolute inset-0 rounded-xl border flex items-center justify-center ${ownAt[0] === 0 ? 'bg-gradient-to-br from-violet-100 to-indigo-100 border-violet-400' : 'bg-slate-300 border-slate-400'}" style="--d:${ownAt[1]}s">${N._img(owner.logo, small ? 'w-8 h-8' : 'w-12 h-12 mb-3')}</div>` : '';
-        const win = winAt === null ? '' : `<div class="lx-in absolute inset-0 rounded-xl border-2 border-violet-300 bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center" style="--d:${winAt}s">${N._img(owner.logo, 'w-8 h-8')}<span class="absolute top-0 left-1 text-[11px]">👑</span></div>`;
+        const win = winAt === null ? '' : `<div data-sfx="playBingo" class="lx-in absolute inset-0 rounded-xl border-2 border-violet-300 bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center" style="--d:${winAt}s">${N._img(owner.logo, 'w-8 h-8')}<span class="absolute top-0 left-1 text-[11px]">👑</span></div>`;
         return `
             <div class="${inAt === null ? '' : 'lx-pop'} relative rounded-xl border bg-slate-50 ${lv === 'CENTER' ? 'border-orange-500' : 'border-slate-200'}" style="height:${h}px;--d:${inAt}s">
                 <div class="absolute inset-0 flex items-center justify-center ${name ? 'pb-4' : ''}">${N._img(c.game_logo_url, small ? 'w-9 h-8' : 'w-16 h-12')}</div>
@@ -91,7 +94,7 @@ Object.assign(Boako.LeagueNudge, {
         const dbl = `<div class="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center p-1.5 relative overflow-hidden shadow-lg">${N._img(N._game(3).logo, 'w-14 h-14 bg-white rounded-xl p-1')}<span class="absolute bottom-0 inset-x-0 bg-amber-900 text-white text-[9px] font-black text-center">더블 배팅!</span></div>`;
         return `
             <div class="${accept ? '' : 'lx-pop'} rounded-3xl border border-slate-200 bg-white shadow-sm p-3 flex gap-3 items-center" style="--d:1.7s">
-                <div class="shrink-0">${accept ? N._swap(open, dbl, 2.6) : open}</div>
+                <div class="shrink-0">${accept ? N._swap(open, dbl, 2.6, 'doubleCall') : open}</div>
                 <div class="flex-1 min-w-0 flex flex-col gap-1.5">
                     <div class="flex items-center gap-1 text-[9px] font-black">
                         ${accept ? N._swap('<b class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-600 border border-orange-200">⚔️ 대기 중</b>', `<b class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-600 border border-orange-200">응전팀 ${token}</b>`, 2.6) : '<b class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-600 border border-orange-200">⚔️ 대기 중</b>'}
@@ -150,6 +153,33 @@ Object.assign(Boako.LeagueNudge, {
     },
     _log: (cls, icon, text, at) => `<div class="lx-in flex items-center gap-2 px-3 py-2 rounded-xl border ${cls} text-[11px] font-bold text-slate-700" style="--d:${at}s"><span>${icon}</span><span class="truncate">${text}</span></div>`,
 
+    // ---------- 소리 ----------
+    _SCALE: [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51],
+    _sceneSound: {
+        _last: {}, _step: 0,
+        byMotion: { lxRipple: 'click', lxStamp: 'hit', lxKo: 'hit', lxLose: 'hit', lxFly: 'enter', lxHeal: 'recovery' },
+        reset() { this._step = 0; },
+        // 요소가 움직이기 시작할 때마다 불린다. 하나씩 나타나는 것들은 음이 차례로 올라간다.
+        play(e) {
+            const N = Boako.LeagueNudge;
+            const custom = e.target.dataset.sfx, name = custom || this.byMotion[e.animationName];
+            const rising = !name && ['lxPop', 'lxIn', 'lxStep'].includes(e.animationName);
+            if (!name && !rising) return;
+            const key = name || 'note', now = performance.now();
+            if (now - (this._last[key] || 0) < 60 || !window.sfx.ready()) return; // 같은 순간에 여럿이 움직이면 한 번만
+            this._last[key] = now;
+            if (name) window.sfx[name]();
+            else window.sfx.note(N._SCALE[this._step++ % N._SCALE.length], .16, .07);
+        }
+    },
+    // 잔잔한 배경음. 8분음표 한 칸마다 불린다.
+    _BGM: [[130.81, 329.63, 392, 523.25], [110, 329.63, 440, 523.25], [87.31, 349.23, 440, 523.25], [98, 293.66, 392, 493.88]],
+    _bgmTick: (n) => {
+        const chord = Boako.LeagueNudge._BGM[Math.floor(n / 8) % 4], beat = n % 8;
+        if (beat % 4 === 0) window.sfx.note(chord[0], .6, .07);
+        window.sfx.note(chord[[1, 2, 3, 2, 1, 3, 2, 3][beat]], .3, .022, 'sine');
+    },
+
     // ---------- 콘텐츠별 장면 : [제목, 설명, 그림] ----------
     GUIDES: {
         grandprix: {
@@ -172,7 +202,7 @@ Object.assign(Boako.LeagueNudge, {
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">${N._range(3, i => `
                             <div class="lx-in flex items-center gap-3 px-3 h-12 ${i === 0 ? 'bg-yellow-50' : ''}" style="--d:${.4 + (2 - i) * .7}s">
                                 <span class="text-2xl">${'🥇🥈🥉'.match(/./gu)[i]}</span>${N._img(N._team(i).logo, 'w-7 h-7')}<b class="flex-1 text-sm text-slate-800 truncate">${N._team(i).name}</b>
-                                <span class="lx-pop bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-1 rounded-xl font-black text-sm" style="--d:${.8 + (2 - i) * .7}s">🏆 ${3 - i} LP</span>
+                                <span data-sfx="${i === 0 ? 'buy' : ''}" class="lx-pop bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-1 rounded-xl font-black text-sm" style="--d:${.8 + (2 - i) * .7}s">🏆 ${3 - i} LP</span>
                             </div>`)}</div>`)]
             ]
         },
@@ -187,7 +217,7 @@ Object.assign(Boako.LeagueNudge, {
                             <div class="w-32 shrink-0">${N._cell(5, { h: 120, name: true })}</div>
                             <div class="flex-1 flex flex-col gap-1.5">
                                 ${['나', '팀원 A', '팀원 B', '팀원 C'].map((n, i) => `<div class="flex items-center justify-between px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-black text-slate-700">${n}${i < 3 ? N._swap('<span class="text-slate-500 font-bold">아직</span>', '<span class="text-emerald-600">✓ 기록 완료</span>', .8 + i * .9) : '<span class="text-slate-500 font-bold">아직</span>'}</div>`).join('')}
-                                <div class="lx-pop rounded-xl bg-blue-500 text-white text-center text-xs font-black py-1.5" style="--d:3.3s">4명 중 3명, 조건 달성!</div>
+                                <div data-sfx="success" class="lx-pop rounded-xl bg-blue-500 text-white text-center text-xs font-black py-1.5" style="--d:3.3s">4명 중 3명, 조건 달성!</div>
                             </div>
                         </div>`)],
                 ['먼저 채운 팀이 칸을 차지해요', '조건을 가장 먼저 채운 팀이 주인이에요. 칸마다 1 LP를 받아요.',
@@ -201,7 +231,7 @@ Object.assign(Boako.LeagueNudge, {
                             <span class="flex items-center justify-center gap-1 font-black text-slate-800 text-xs">${N._img(N._team(0).logo, 'w-5 h-5')}우리 팀</span>
                             <span>점유 영토<br><b class="text-slate-800 text-sm">5칸 · 5 LP</b></span>
                             <span class="lx-pop bg-amber-50 border border-amber-200 rounded-xl py-1 text-amber-700" style="--d:3.4s">완성 라인<br><b class="text-sm">1줄 · +3 LP</b></span>
-                            <span class="lx-stamp font-black text-indigo-600 text-lg" style="--d:4.1s">🏆 8 LP</span>
+                            <span data-sfx="buy" class="lx-stamp font-black text-indigo-600 text-lg" style="--d:4.1s">🏆 8 LP</span>
                         </div>
                     </div>`]
             ]
@@ -233,7 +263,7 @@ Object.assign(Boako.LeagueNudge, {
                         <div class="text-sm font-black text-amber-400">🏆 LP 정산</div>
                         <div class="grid grid-cols-4 gap-2 text-center text-xs font-black">${['1승', '2연승', '3연승', '올킬'].map((s, i) => `<div class="relative bg-slate-800 border border-slate-700 text-slate-300 py-2.5 rounded-xl">${s}<span class="lx-step absolute inset-0 rounded-xl border-2 border-emerald-500 bg-emerald-600 text-white flex items-center justify-center" style="--i:${i}">${s}</span></div>`).join('')}</div>
                         <div class="relative bg-slate-950 border border-slate-800 rounded-2xl h-28 flex items-end justify-center gap-3 pb-4 text-amber-400">${N._range(4, i => `<span class="lx-pop flex flex-col items-center" style="--d:${.4 + i * 1.1}s;font-size:${[20, 32, 46, 64][i]}px;line-height:1">🏆</span>`)}
-                            <span class="lx-stamp absolute top-3 left-4 border-[3px] border-rose-500 text-rose-400 font-black text-sm px-2.5 py-0.5 rounded-xl" style="--d:4.3s;transform:rotate(-8deg)">MAX 4연승</span></div>
+                            <span data-sfx="achievementUnlock" class="lx-stamp absolute top-3 left-4 border-[3px] border-rose-500 text-rose-400 font-black text-sm px-2.5 py-0.5 rounded-xl" style="--d:4.3s;transform:rotate(-8deg)">MAX 4연승</span></div>
                     </div>`]
             ]
         },
@@ -246,17 +276,17 @@ Object.assign(Boako.LeagueNudge, {
                     N => N._page('CHAMPION.png', '챔피언', `
                         <div class="flex items-center gap-2 font-black text-slate-800 text-sm">${N._img(N._game(0).logo, 'w-10 h-10')}${N._game(0).name}</div>
                         ${[['나', 100, '1,240'], ['팀원 A', 74, '918'], ['상대 1', 52, '645']].map(([n, w, rp], i) => `<div class="flex items-center gap-2 text-xs font-black text-slate-800"><span class="w-12 shrink-0">${n}</span><span class="flex-1 h-7 rounded-lg bg-slate-100"><u class="lx-grow block h-full rounded-lg ${i === 0 ? 'bg-amber-400' : 'bg-violet-300'}" style="--d:${.4 + i * .2}s;width:${w}%"></u></span><span class="w-16 text-right text-amber-600">${rp} RP</span></div>`).join('')}
-                        <div class="lx-stamp self-center flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-black text-amber-800" style="--d:2.4s">${N._img(N._ETC + 'CHAMPION.png', 'w-8 h-8')}내가 챔피언!</div>`)],
+                        <div data-sfx="playBingo" class="lx-stamp self-center flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-black text-amber-800" style="--d:2.4s">${N._img(N._ETC + 'CHAMPION.png', 'w-8 h-8')}내가 챔피언!</div>`)],
                 ['챔피언의 팀이 1 LP를 받아요', '여러 게임에서 챔피언이 나오면 그만큼 다 받아요.',
                     N => N._page('CHAMPION.png', '챔피언', `
                         ${[[0, '나', '1,240', .3], [3, '팀원 A', '980', 1.4]].map(([g, n, rp, d], i) => N._champRow(g + 1, N._game(g), [86, 52][i], [21, 13][i], `<span class="lx-pop" style="--d:${d + .4}s">${N._mvp(n, null, rp)}</span>`, null)).join('')}
-                        <div class="flex items-center justify-between px-4 h-16 mt-1 rounded-2xl border border-violet-200 bg-violet-50"><span class="flex items-center gap-2 font-black text-sm text-slate-800">${N._img(N._team(0).logo, 'w-10 h-10')}우리 팀</span><span class="flex gap-1.5">${N._range(2, i => `<span class="lx-stamp bg-indigo-600 text-white px-2.5 py-1 rounded-xl font-black text-sm" style="--d:${1.4 + i * 1.1}s">🏆 +1 LP</span>`)}</span></div>`)],
+                        <div class="flex items-center justify-between px-4 h-16 mt-1 rounded-2xl border border-violet-200 bg-violet-50"><span class="flex items-center gap-2 font-black text-sm text-slate-800">${N._img(N._team(0).logo, 'w-10 h-10')}우리 팀</span><span class="flex gap-1.5">${N._range(2, i => `<span data-sfx="buy" class="lx-stamp bg-indigo-600 text-white px-2.5 py-1 rounded-xl font-black text-sm" style="--d:${1.4 + i * 1.1}s">🏆 +1 LP</span>`)}</span></div>`)],
                 ['시즌이 끝날 때 확정돼요', '그 전까지는 언제든 뒤집힐 수 있어요. 자신 있는 게임 하나를 노려 보세요.',
                     N => N._page('CHAMPION.png', '챔피언', `
                         <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50">${N._img(N._game(3).logo, 'w-16 h-16')}<div><span class="bg-violet-50 text-violet-600 border border-violet-100 px-2 py-0.5 rounded-lg text-[11px] font-black">TOP 4</span><div class="font-black text-slate-800 text-base mt-1">${N._game(3).name}</div></div></div>
                         <div class="relative h-24">
                             <div class="lx-down absolute top-0 inset-x-0 h-11 px-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs font-black text-slate-700" style="--d:2s"><span class="flex items-center gap-2">${N._img(N._team(1).logo, 'w-6 h-6')}상대 1</span><span class="text-amber-600">980 RP</span></div>
-                            <div class="lx-up absolute top-12 inset-x-0 h-11 px-3 rounded-xl border-2 border-amber-400 bg-amber-50 flex items-center justify-between text-xs font-black text-slate-800" style="--d:2s"><span class="flex items-center gap-2">${N._img(N._team(0).logo, 'w-6 h-6')}나 <span class="lx-pop" style="--d:2.7s">${N._img(N._ETC + 'CHAMPION.png', 'w-7 h-7')}</span></span><span class="text-amber-700">${N._swap('910 RP', '1,020 RP', 1.4)}</span></div>
+                            <div class="lx-up absolute top-12 inset-x-0 h-11 px-3 rounded-xl border-2 border-amber-400 bg-amber-50 flex items-center justify-between text-xs font-black text-slate-800" style="--d:2s"><span class="flex items-center gap-2">${N._img(N._team(0).logo, 'w-6 h-6')}나 <span data-sfx="success" class="lx-pop" style="--d:2.7s">${N._img(N._ETC + 'CHAMPION.png', 'w-7 h-7')}</span></span><span class="text-amber-700">${N._swap('910 RP', '1,020 RP', 1.4)}</span></div>
                         </div>`)]
             ]
         },
@@ -281,7 +311,7 @@ Object.assign(Boako.LeagueNudge, {
                     N => N._page('king_of_league.png', 'LP 정산 현황', `
                         <div class="p-3 bg-white border border-slate-200 rounded-xl shadow-sm">
                             <div class="flex justify-between mb-1 text-[11px] font-black"><span class="text-indigo-600">1차 (30일)</span><span class="text-slate-500">총 풀 🏆 12 LP</span></div>
-                            ${[6, 4, 2].map((h, i) => `<div class="flex items-center gap-2 h-12 ${i < 2 ? 'border-b border-slate-100' : ''}">${N._img(N._team(i).logo, 'w-7 h-7')}<div class="flex-1 min-w-0"><div class="text-xs font-black text-slate-800 truncate">${N._team(i).name}</div><div class="lx-hearts">${N._range(7, k => `<span class="${k >= h ? 'off' : ''}">❤</span>`)}</div></div><span class="lx-pop text-sm font-black text-indigo-600" style="--d:${.7 + i * .8}s">🏆 ${h} LP</span></div>`).join('')}
+                            ${[6, 4, 2].map((h, i) => `<div class="flex items-center gap-2 h-12 ${i < 2 ? 'border-b border-slate-100' : ''}">${N._img(N._team(i).logo, 'w-7 h-7')}<div class="flex-1 min-w-0"><div class="text-xs font-black text-slate-800 truncate">${N._team(i).name}</div><div class="lx-hearts">${N._range(7, k => `<span class="${k >= h ? 'off' : ''}">❤</span>`)}</div></div><span data-sfx="${i === 0 ? 'buy' : ''}" class="lx-pop text-sm font-black text-indigo-600" style="--d:${.7 + i * .8}s">🏆 ${h} LP</span></div>`).join('')}
                         </div>`)]
             ]
         }

@@ -776,6 +776,9 @@ recovery: function() {
             }
         };
     });
+    // 연속으로 이어지는 소리(설명 카드 배경음 등)용. 잠겨 있을 때 큐에 쌓이면 나중에 한꺼번에 터지므로 큐 없이 그냥 건너뛴다.
+    wrapped.ready = () => getCtx()?.state === 'running';
+    wrapped.note = (freq, duration, gain, type) => { if (wrapped.ready()) tone(freq, duration, type || 'triangle', gain); };
     return wrapped;
 })();
 // 클릭 가능한 모든 요소에 범용 클릭음 자동 부착

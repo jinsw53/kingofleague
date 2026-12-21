@@ -11,7 +11,7 @@
 window.Boako = window.Boako || {};
 Boako.LeagueNudge = {
     BAN_START: 46, BAN_END: 52, ENTRY_END: 59, SEASON_END: 90,
-    CACHE_KEY: 'boako_ln_public2', SEEN_KEY: 'boako_ln_guide_seen', DISMISS_KEY: 'boako_ln_dismissed',
+    CACHE_KEY: 'boako_ln_public2', SEEN_KEY: 'boako_ln_guide_seen', MUTE_KEY: 'boako_ln_muted', DISMISS_KEY: 'boako_ln_dismissed',
     CACHE_MS: 10 * 60 * 1000,
 
     data: null,
@@ -354,7 +354,7 @@ Boako.LeagueNudge = {
         el.innerHTML = `
             <div class="lg-card">
                 <div class="lg-prog">${g.scenes.map(() => '<span><i></i></span>').join('')}</div>
-                <div class="lg-head"><strong>${g.name}<small>예시 화면</small></strong><button type="button" data-a="close" aria-label="닫기">✕</button></div>
+                <div class="lg-head"><strong>${g.name}<small>예시 화면</small></strong><span><button type="button" data-a="sound"></button><button type="button" data-a="close" aria-label="닫기">✕</button></span></div>
                 <div class="lg-stage" aria-hidden="true"></div>
                 <div class="lg-cap" aria-live="polite"><h3></h3><p></p></div>
                 <div class="lg-ctl">
@@ -374,6 +374,19 @@ Boako.LeagueNudge = {
         let idx = 0, paused = false, ended = false;
         const manual = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const pauseBtn = el.querySelector('[data-a="pause"]');
+        let muted = !!N._read(localStorage, N.MUTE_KEY);
+        const soundBtn = el.querySelector('[data-a="sound"]');
+        const syncSound = () => {
+            soundBtn.textContent = muted ? '🔇' : '🔊';
+            soundBtn.title = muted ? '소리 켜기' : '소리 끄기';
+            soundBtn.setAttribute('aria-label', soundBtn.title);
+        };
+        syncSound();
+        stage.addEventListener('animationstart', (e) => { if (!muted && !manual) N._sceneSound.play(e); });
+        let beat = 0;
+        N._bgm = manual ? null : setInterval(() => { if (!muted && !paused && !ended && !document.hidden) N._bgmTick(beat++); }, 300);
+        if (manual) soundBtn.style.display = 'none'; // 움직임 줄이기 설정이면 장면이 멈춰 있어 소리도 없다
+
         const syncPause = () => {
             el.classList.toggle('paused', paused);
             pauseBtn.textContent = ended ? '↻' : paused ? '▶' : '❚❚';
@@ -381,6 +394,7 @@ Boako.LeagueNudge = {
         };
         const show = (i) => {
             idx = i; ended = false; paused = false;
+            N._sceneSound.reset();
             const [title, text, scene] = g.scenes[i];
             stage.innerHTML = `<div class="lg-screen">${scene(N)}</div>`;
             el.querySelector('.lg-cap h3').textContent = title;
@@ -403,6 +417,7 @@ Boako.LeagueNudge = {
             if (e.target === el) return N.closeGuide();
             const a = e.target.closest('[data-a]')?.dataset.a;
             if (a === 'close') N.closeGuide();
+            else if (a === 'sound') { muted = !muted; N._write(localStorage, N.MUTE_KEY, muted); syncSound(); }
             else if (a === 'prev' && idx > 0) show(idx - 1);
             else if (a === 'next' && idx < g.scenes.length - 1) show(idx + 1);
             else if (a === 'pause') { if (ended) show(0); else { paused = !paused; syncPause(); } }
@@ -424,6 +439,7 @@ Boako.LeagueNudge = {
         const el = document.getElementById('ln-guide');
         if (!el) return;
         el.remove();
+        clearInterval(N._bgm);
         document.removeEventListener('keydown', N._onKey);
         if (N._returnFocus && N._returnFocus.isConnected) N._returnFocus.focus({ preventScroll: true });
     },
