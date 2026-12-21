@@ -210,12 +210,13 @@ Boako.MobileLeague = {
                 const cell = document.createElement('div');
                 const num = idx + 1;
                 const isWinner = winCells.includes(idx);
+                const isOtherTeam = ownerTeam && ownerTeam !== myTeamName; // 다른 팀 점령 칸은 배경을 살짝 어둡게
                 const diffStatus = difficulties[idx] || "EASY";
                 const diffInfo = diffColors[diffStatus] || diffColors.EASY;
                 const gameName = Boako.League.State.boardGames25[idx] || "지정 미정";
                 const gameLogoUrl = Boako.League.State.boardLogos25[idx];
 
-                cell.style.cssText = `position:relative; aspect-ratio:1; border-radius:10px; border:1px solid #e2e8f0; background:#f8fafc; display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:pointer; ${isWinner ? 'box-shadow:0 0 0 2px #f59e0b;' : ''}`;
+                cell.style.cssText = `position:relative; aspect-ratio:1; border-radius:10px; border:1px solid ${isOtherTeam ? '#94a3b8' : '#e2e8f0'}; background:${isOtherTeam ? '#cbd5e1' : '#f8fafc'}; display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:pointer; ${isWinner ? 'box-shadow:0 0 0 2px #f59e0b;' : ''}`;
 
                 const diffBadgeHtml = `<span style="position:absolute; top:2px; left:2px; font-size:6.5px; font-weight:900; padding:1px 3px; border-radius:4px; background:${diffInfo.bg}; color:${diffInfo.fg}; z-index:3;">${diffInfo.label}</span>`;
                 const crownHtml = isWinner ? `<span style="position:absolute; top:2px; right:2px; font-size:10px; z-index:3;">👑</span>` : '';
