@@ -218,7 +218,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".tip h4{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:0 34px 8px 0}.tip p{margin:0 0 7px}.tip .md{padding:0}",
     ".x{border:0;background:none;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:var(--rm-muted);cursor:pointer}.x:hover{background:var(--rm-soft)}.tip .x{position:absolute;right:8px;top:8px}",
     ".tip footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:6px;border-top:1px solid var(--rm-line)}.tip footer div{display:flex;flex-wrap:wrap;gap:0 16px}.stp{display:flex;flex:none}.stp button{border:0;background:none;width:42px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}.stp button:hover{background:var(--rm-soft)}",
-    ".foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px 18px}.foot p{margin:0;color:var(--rm-muted)}",
+    ".foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px 18px}.foot p{margin:0;color:var(--rm-muted);line-height:1.55}.foot p b{color:var(--rm-fg)}.tip .by{background:var(--rm-soft);border-radius:10px;padding:8px 12px;margin:0 0 10px}.tip .by b{margin-right:8px}",
     // 읽기: 왼쪽 목록 + 오른쪽 그림
     ".rd{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:0 28px;padding:20px 20px 28px;scroll-margin-top:12px}",
     ".rl{position:relative;list-style:none;margin:0;padding:0 8px 0 0;max-height:560px;overflow-y:auto;scrollbar-width:thin;align-self:start}.rl button{border:0;background:none;width:100%;text-align:left;cursor:pointer;padding:10px 12px;line-height:1.4;color:var(--rm-muted);border-radius:10px}",
@@ -243,7 +243,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".ctl{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:14px}.xs{display:flex;align-items:center;gap:4px;font-weight:600}.xs img{height:26px;margin-right:4px;background:#fff;border-radius:6px;padding:2px}.xs button{border:0;width:42px;height:42px;border-radius:50%;background:var(--rm-soft);font-size:20px;cursor:pointer}.xs button:disabled{opacity:.4}",
     ".res .opts{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:0 0 12px}.opts li{display:flex;gap:8px;align-items:center;font-weight:650}.opts .off{color:var(--rm-muted);font-weight:450;text-decoration:line-through;opacity:.7}.opts b{width:26px;height:26px;background:#0a1516;color:#fff;border-radius:5px;display:grid;place-items:center;font-size:15px}",
     ".ql{border:0;background:none;display:block;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--rm-line);line-height:1.4;cursor:pointer}.ql:hover{color:var(--rm-accent)}",
-    ".endv{padding:16px 20px 30px}.meet{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 36px;align-items:center;padding-bottom:30px}.meet img{width:100%;border-radius:14px;display:block}.meet p{margin:0 0 8px}",
+    ".endv{padding:16px 20px 30px}.meet{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 36px;align-items:center;padding-bottom:30px}.meet img{max-width:100%;max-height:260px;border-radius:14px;display:block;margin:auto}.meet p{margin:0 0 8px}",
     ".path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--rm-fg)}.path li{padding:14px 18px 0 0;position:relative}.path li::before{content:'';position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--rm-fg)}.path b{display:block;font-size:17px}.path span{color:var(--rm-muted);font-size:15px}",
     ".six{margin-top:30px}.six ol{margin:0;padding-left:22px;columns:2;column-gap:36px}.six li{margin-bottom:7px;break-inside:avoid}",
     // 헷갈리는 규칙
@@ -1035,8 +1035,10 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     // ui.table = { images: {"2": 코드, "3": 코드, ...} 또는 image: 코드, ratio: 세로/가로, pins: [{ x, y | pos: {"2":[x,y]}, name, ch: 정리 글 번호, asset: 구성물 코드, text: [..] 또는 {"2":[..]} }] }
     var TILT = 24 * Math.PI / 180, G = null;
     function pinsNow() { return (ui().table && ui().table.pins) || []; }
-    function counts() { var t = ui().table; return t && t.images ? Object.keys(t.images) : []; }
-    function countNow() { var c = counts(); return c.indexOf(state.count) >= 0 ? state.count : c[0]; }
+    //   그림이 하나뿐이면 counts: ["2","3","4"], note: { "2": 그 인원에서 다른 점 한 줄 }, pins[].by: { "2": 그 구성물에서 다른 점 }
+    function counts() { var t = ui().table || {}; return t.images ? Object.keys(t.images) : t.counts || []; }
+    function countNow() { var c = counts(), t = ui().table || {}; return c.indexOf(state.count) >= 0 ? state.count : t.images ? c[0] : c.filter(function (n) { return +n <= 4; }).pop() || c[0]; }
+    function noteNow() { var t = ui().table; return (t.note && t.note[countNow()]) || ""; }
     function pinPos(p) { return p.pos ? p.pos[countNow()] || [50, 50] : [p.x, p.y]; }
     function chapterOf(p) { return chapters("setup").filter(function (c) { return c.game_id === state.content.game.id && c.step_order === p.ch; })[0]; }
     function pinName(p) { var c = chapterOf(p); return p.name || (c && c.title) || ""; }
@@ -1086,13 +1088,14 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         return '<button type="button" class="pin' + (state.pin === i ? " on" : state.seen[i] ? " seen" : "") + '" data-pin="' + i + '" style="left:' + q[0] + "px;top:" + q[1] + 'px" aria-label="' + (i + 1) + ". " + attr(pinName(p)) + '" title="' + attr(pinName(p)) + '"><i>' + (i + 1) + "</i></button>";
       }).join("");
       var n = Object.keys(state.seen).length, all = pinsNow().length;
-      $(".foot p").textContent = !n ? T.pinHint : n < all ? T.pinSome.replace("{a}", all).replace("{n}", n) : T.pinAll;
+      var hint = !n ? T.pinHint : n < all ? T.pinSome.replace("{a}", all).replace("{n}", n) : T.pinAll, note = noteNow();
+      $(".foot p").innerHTML = (note ? "<b>" + esc(countNow() + T.nPlayers) + "</b> " + esc(note) + "<br>" : "") + "<span>" + esc(hint) + "</span>";
     }
     function drawTip() {
       var t = $(".tip"), p = pinsNow()[state.pin];
       $("[data-whole]").hidden = t.hidden = !p;
       if (!p) return;
-      t.innerHTML = '<button type="button" class="x" data-tip="close" aria-label="' + T.close + '">×</button><h4>' + esc(pinName(p)) + "</h4>" + pinText(p) +
+      t.innerHTML = '<button type="button" class="x" data-tip="close" aria-label="' + T.close + '">×</button><h4>' + esc(pinName(p)) + "</h4>" + (p.by && p.by[countNow()] ? '<p class="by"><b>' + esc(countNow() + T.nPlayers) + "</b>" + esc(p.by[countNow()]) + "</p>" : "") + pinText(p) +
         "<footer><div>" + (chapterOf(p) ? '<button type="button" class="lk" data-tip="read">' + esc(T.howto) + "</button>" : "") +
         (p.asset && state.content.assets[p.asset] ? '<button type="button" class="lk" data-tip="asset">' + esc(T.parts) + "</button>" : "") + "</div>" +
         '<span class="stp"><button type="button" data-tip="prev" aria-label="' + T.prev + '">←</button><button type="button" data-tip="next" aria-label="' + T.next + '">→</button></span></footer>';
@@ -2078,5 +2081,5 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.2.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.3.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);
