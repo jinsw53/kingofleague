@@ -414,12 +414,17 @@ Boako.Messenger = {
     async _onMessageInsert(newMsg) {
         const myId = Boako.state.user.id;
         if (newMsg.receiver_id === myId || newMsg.sender_id === myId) {
+            // 그 대화를 지금 보고 있을 때는 울리지 않음
+            const incomingRoomId = newMsg.match_id || (newMsg.sender_id === myId ? newMsg.receiver_id : newMsg.sender_id);
+            // 쪽지함을 떠나도 currentRoomId는 남아 있으므로, 대화창이 실제로 화면에 있는지까지 확인
+            const isRoomOpen = () => Boako.Messenger.currentRoomId === incomingRoomId && !!document.getElementById('chat-room-content');
+            const isReading = !document.hidden && isRoomOpen();
+            if (newMsg.receiver_id === myId && !isReading) Boako.Util.messageChime(newMsg.message_id);
             await Boako.Messenger.fetchUnreadCount();
             // 🌟 새 쪽지가 오면 로그인 위젯의 안 읽은 쪽지 배지도 실시간으로 갱신
             if (Boako.Auth && Boako.Auth.renderWidget) Boako.Auth.renderWidget();
             await Boako.Messenger.View.refreshRoomList();
-            const roomId = newMsg.match_id || (newMsg.sender_id === myId ? newMsg.receiver_id : newMsg.sender_id);
-            if (Boako.Messenger.currentRoomId === roomId) Boako.Messenger.View.openRoom(roomId);
+            if (isRoomOpen()) Boako.Messenger.View.openRoom(incomingRoomId);
             else if (newMsg.receiver_id === myId) Boako.Util.toast(`💬 ${newMsg.sender_name_override}님의 쪽지가 도착했습니다!`);
         }
     },

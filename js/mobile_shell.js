@@ -414,6 +414,10 @@ Boako.MobileShell = {
         const myId = Boako.state.user?.id;
         if (!myId) return;
         if (newMsg.receiver_id === myId || newMsg.sender_id === myId) {
+            // 그 대화를 지금 보고 있을 때는 울리지 않음
+            const openRoom = document.getElementById('mobile-msg-thread') && Boako.MobileMessenger?.activeConversation?.roomId;
+            const isReading = !document.hidden && openRoom === (newMsg.match_id || newMsg.sender_id);
+            if (newMsg.receiver_id === myId && !isReading) Boako.Util.messageChime(newMsg.message_id);
             await Boako.MobileShell.renderDrawer(); // 안읽은 쪽지 수 재조회 + 상단바/드로어 배지 갱신
             // 🌟 [신규] 쪽지함 화면이 지금 열려있으면 그 화면도 실시간으로 갱신 (모듈이 로드 안 됐으면 조용히 무시)
             if (Boako.MobileMessenger && Boako.MobileMessenger.handleRealtimeInsert) {

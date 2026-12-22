@@ -77,6 +77,19 @@ Boako.Util = {
 
     escapeJsAttr: (str) => String(str ?? '').replace(/[\\'"<>&\n\r`$]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')),
     // 💬 1. 알림창 띄우기 (기존 코드 그대로)
+    // 쪽지 도착음. 탭을 여러 개(PC·모바일 화면 포함) 열어둬도 쪽지 하나에 한 탭만 울린다.
+    // 소리를 낼 수 있는 탭이 먼저 잠금을 잡고, 아직 한 번도 안 눌린 탭은 잠시 양보했다가 아무도 안 울렸을 때만 맡는다.
+    messageChime: async (messageId) => {
+        if (!window.sfx || !window.sfx.message) return;
+        if (!navigator.locks) { window.sfx.message(); return; }
+        if (!window.sfx.ready()) await new Promise(r => setTimeout(r, 700));
+        navigator.locks.request(`boako-message-chime-${messageId}`, { ifAvailable: true }, (lock) => {
+            if (!lock) return;
+            window.sfx.message();
+            return new Promise(r => setTimeout(r, 5000));
+        });
+    },
+
     toast: (msg) => {
         const t = document.getElementById('boako-toast');
         if(!t) return;
@@ -779,6 +792,33 @@ recovery: function() {
     // 연속으로 이어지는 소리(설명 카드 배경음 등)용. 잠겨 있을 때 큐에 쌓이면 나중에 한꺼번에 터지므로 큐 없이 그냥 건너뛴다.
     wrapped.ready = () => getCtx()?.state === 'running';
     wrapped.note = (freq, duration, gain, type) => { if (wrapped.ready()) tone(freq, duration, type || 'triangle', gain); };
+    // 쪽지 도착음 "딩동". 잠겨 있는 동안 여러 통이 와도 풀리는 순간 한 번만 울린다.
+    let messageWaiting = false;
+    function playMessage() {
+        const bell = (freq, delay, duration, peak) => {
+            [[1, 1, 1], [2, 0.6, 0.35], [3.01, 0.3, 0.15]].forEach(([ratio, len, vol]) => {
+                const t = ctx.currentTime + 0.02 + delay, end = t + duration * len;
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.frequency.value = freq * ratio;
+                g.gain.setValueAtTime(0, t);
+                g.gain.linearRampToValueAtTime(peak * vol, t + 0.006);
+                g.gain.exponentialRampToValueAtTime(0.0001, end);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(t); o.stop(end + 0.02);
+            });
+        };
+        bell(1046.5, 0, 0.55, 0.34);
+        bell(784, 0.17, 0.9, 0.36);
+    }
+    wrapped.message = () => {
+        const c = getCtx();
+        if (!c) return;
+        if (c.state === 'running') { playMessage(); return; }
+        if (messageWaiting) return;
+        messageWaiting = true;
+        ensureUnlockListener();
+        c.resume().then(playMessage).catch(() => {}).finally(() => { messageWaiting = false; });
+    };
     return wrapped;
 })();
 // 클릭 가능한 모든 요소에 범용 클릭음 자동 부착
