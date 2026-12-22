@@ -1381,9 +1381,11 @@
     var KINDS = [["all", T.all], ["card", T.kCard], ["board", T.kBoard], ["token", T.kToken]];
     function kindOf(a) { return /card/.test(a.category) ? "card" : /board/.test(a.category) ? "board" : "token"; }
     var insp = null, lastFocus = null, off = [0, 0], drag = null, moved = false;
+    // 규칙서 예시·준비 장면·아이콘 표는 구성물이 아니라서 구성물 목록에 넣지 않는다(글 속 장면에는 그대로 나온다)
+    var NOTPART = /(^|[\s·])예($|[\s:(])|예시|아이콘 안내|읽는 법|이해하기|배치도|준비$|준비된 |준비 그림|배치 전체|단계$|흐름|순서 요약|요약$|시점 표|차례 안내|구성물 목록|자세히|칸 아이콘/;
     function assetList(kind) {
       var A = state.content.assets;
-      return Object.keys(A).filter(function (k) { return imageOf(A, k) && (kind === "all" || kindOf(A[k]) === kind); });
+      return Object.keys(A).filter(function (k) { return imageOf(A, k) && (k === (insp && insp.code) || !NOTPART.test(A[k].title || "")) && (kind === "all" || kindOf(A[k]) === kind); });
     }
     function inspect(code) {
       if (!state.content.assets[code]) return;
