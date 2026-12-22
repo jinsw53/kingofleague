@@ -49,7 +49,7 @@
       all: "전체", askPh: "이럴 땐 어떻게 돼요? 예) ", prev: "이전", next: "다음", close: "닫기", bigger: "크게", smaller: "작게",
       players: "인원수", nPlayers: "인", whole: "전체 보기", start: "게임 시작", tableAlt: "준비가 끝난 테이블", pinHint: "내 테이블과 맞춰 보고, 번호를 눌러 보세요.",
       pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", howtoRule: "규칙 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "연관 규칙·Q&A", spec: "구성물 스펙", srcTab: "출처", ruleCh: "연관 규칙", qna: "헷갈리는 질문", tagsT: "태그", full: "전체 화면", nParts: "구성물 {n}개", nRules: "규칙 {n}", srcOf: "이 구성물의 규칙과 답을 확인한 자료예요.",
-      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", tapSpot: "빛나는 곳을 누르거나, 말을 끌어다 놓으세요.", tapNext: "빛나는 곳을 누르면 바로 합니다.", short: "{k} {n} 모자람", cantNow: "지금은 할 수 없음", confusing: "헷갈리는 상황",
+      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", who: "누구로 해 볼지", tapSpot: "빛나는 곳을 누르거나, 말을 끌어다 놓으세요.", tapNext: "빛나는 곳을 누르면 바로 합니다.", short: "{k} {n} 모자람", cantNow: "지금은 할 수 없음", confusing: "헷갈리는 상황",
       noMatch: "맞는 답이 아직 없어요.", noMatch2: "질문하기를 누르면 규칙을 찾아 바로 답해 드려요.",
       ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
       empty: "아직 정리된 내용이 없습니다.", loading: "불러오는 중…", thinking: "규칙을 찾아보는 중…",
@@ -273,13 +273,14 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".rbx{display:block;width:100%;text-align:left;border:1px solid var(--rm-line);background:var(--rm-soft);border-radius:10px;padding:11px 13px;margin:0 0 8px;line-height:1.45;cursor:pointer}.rbx:hover{border-color:var(--rm-accent)}.rbx strong{display:block;font-size:15px}.rbx span{display:block;font-size:14.5px;color:#c9d3e1;margin-top:3px}.rbx .v{display:inline;font-size:14.5px;margin:0 4px 0 0}.rbx .v.yes{color:var(--rm-ok)}.rbx .v.no{color:var(--rm-no)}.rbx .v.partial{color:var(--rm-warn)}.rbx .v.info{color:var(--rm-accent)}.rbx small{display:block;font-size:13px;color:var(--rm-muted);margin-top:4px}.tgs{display:flex;flex-wrap:wrap;gap:6px}.tgs button{border:1px solid var(--rm-line);background:none;border-radius:18px;min-height:36px;padding:0 13px;font-size:14px;cursor:pointer}.tgs button:hover{border-color:var(--rm-accent)}",
     ".film{grid-column:1/-1;min-width:0}.film p{margin:0 0 8px;font-size:14.5px;font-weight:650}.reel{position:relative;display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#ffffff44 transparent}.reel button{flex:none;width:136px;border:1px solid var(--rm-line);background:var(--rm-bg);border-radius:11px;padding:0;overflow:hidden;font-size:13.5px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;display:grid;grid-template-rows:80px 1fr auto}.reel button>span{display:grid;place-items:center;background:#263245;padding:7px}.reel img{max-width:100%;max-height:66px;border-radius:3px}.reel em{font-style:normal;padding:7px 10px}.reel small{display:flex;justify-content:space-between;border-top:1px solid var(--rm-line);padding:5px 10px;font-size:12.5px;font-weight:500;color:var(--rm-muted)}.reel button:hover{border-color:#5b6e8a}.reel [aria-current=true],.reel [aria-current=true]:hover{border-color:var(--rm-accent);box-shadow:inset 0 0 0 1px var(--rm-accent)}",
     ".ov.big{padding:0}.ov.big .dlg{width:100%;height:100%;border:0;border-radius:0;padding:0;gap:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}.ov.big .dtop,.ov.big .sd,.ov.big .film{display:none}.ov.big .vbox{border:0;border-radius:0}.ov.big .vw img{max-height:96%}",
+    ".who[role=group]{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 2px}.who button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;border:1.5px solid var(--rm-line);border-radius:12px;background:var(--rm-bg);color:var(--rm-muted);font-weight:600;cursor:pointer}.who button img{width:34px;height:34px;margin-left:-8px;object-fit:contain}.who button[aria-pressed=true]{border-color:var(--rm-accent);color:var(--rm-fg);box-shadow:inset 0 0 0 1px var(--rm-accent)}",
     ".tray{scroll-margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 8px;max-width:1000px;margin:0 auto 14px;padding:0;list-style:none}.tray li{display:flex;align-items:center;gap:7px;position:relative;background:#0a1516b8;color:#fff;border-radius:8px;padding:5px 11px 5px 6px;font-size:14px;line-height:1.2}.tray li>span:first-child:not(.v){padding-left:5px}.tray img{height:24px;max-width:34px;object-fit:contain}.tray b{font-size:18px;font-variant-numeric:tabular-nums}.tray .up{animation:up .9s}.tray .dn{animation:dn .9s}.tray i{position:absolute;right:8px;top:-15px;font-style:normal;font-weight:700;font-size:15px;opacity:0;animation:pop 1.6s}@keyframes up{25%{background:#1f8a4c}}@keyframes dn{25%{background:#b8431f}}@keyframes pop{15%{opacity:1;transform:none}0%,100%{opacity:0;transform:translateY(8px)}70%{opacity:1}}",
     ".pl{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;max-width:1000px;margin:auto}.eye{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1.36;background:#0004}.eye>div{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,.05,.2,1)}.eye>div>img:first-child{display:block;width:100%;height:100%;border-radius:4px}.eye .put{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #0009)}.eye .put.new{animation:drop .7s .55s both cubic-bezier(.3,.9,.4,1.15)}@keyframes drop{0%{opacity:0;transform:translate(-50%,-130%) scale(1.5)}}.eye .ring{position:absolute;border:3px solid var(--rm-pin);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 0 18px #000a;animation:ring 1.5s infinite}@keyframes ring{50%{box-shadow:0 0 0 7px #fff5,0 0 18px #000a}}",
     ".pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}.many{grid-template-columns:repeat(3,minmax(0,1fr))}.many .pc img{height:70px}.pc{border:0;background:none;color:#fff;cursor:pointer;padding:4px;display:grid;gap:6px;justify-items:center;align-content:end;font-weight:650;font-size:14.5px;line-height:1.25;border-radius:10px;transition:transform .2s,opacity .25s}.pc img{height:84px;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0008)}.pc:hover{transform:translateY(-3px)}.pc small{display:block;font-weight:450;font-size:12.5px;color:#fffc}.pc.no img{opacity:.45}.pc{touch-action:none;padding:10px 6px;background:#ffffff14}.pc:hover{background:#ffffff2e}.pc.no{background:none}.pc[aria-pressed=true]{background:var(--rm-accent);color:var(--rm-onacc)}.pc img{pointer-events:none}.hold{position:absolute;z-index:99;width:84px;max-height:110px;object-fit:contain;transform:translate(-50%,-60%);pointer-events:none;filter:drop-shadow(0 14px 12px #000a)}.busy .pc:not([aria-pressed=true]){opacity:.45}.pc:focus-visible{outline-color:#fff}.pks{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}.pks button{border:0;background:var(--rm-accent);color:var(--rm-onacc);border-radius:11px;padding:10px 18px;min-height:50px;cursor:pointer;font-weight:700;text-align:left;box-shadow:0 0 0 2px #ffffff40}.pks button:hover:not(:disabled){box-shadow:0 0 0 3px #fff}.pks button:disabled{opacity:.45;cursor:default}.pks small{display:block;font-weight:500;opacity:.88}.outs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}",
     ".say{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:1000px;min-height:84px;margin:0 auto 14px;color:#fff}.say>div:first-child{flex:1 1 300px}.say h4{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0}.say p{margin:3px 0 0;color:#ffffffd9;line-height:1.5}.say .tap{color:#ffd23f;font-weight:650}.say.bad h4{color:#ffb9ae}.say .ctl{margin:0;gap:8px 14px}.say .lk{color:#fff;text-decoration:underline;text-underline-offset:4px}.say .go{box-shadow:0 0 0 2px #ffffff40}.say .go:disabled{opacity:.5}",
     // 판 위에서 누를 수 있는 자리. 판이 확대(--z)돼도 테두리와 글자 크기는 그대로
     ".eye>div>img:first-child{transition:filter .3s}.dim>div>img:first-child{filter:brightness(.6)}.spot{--g:#ffd23f;position:absolute;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 0 calc(3px/var(--z)) var(--g),0 0 calc(20px/var(--z)) calc(5px/var(--z)) #ffd23f99;animation:glow 1.3s infinite alternate}.dim .spot:not(.no){backdrop-filter:brightness(1.7)}@keyframes glow{to{box-shadow:0 0 0 calc(4px/var(--z)) var(--g),0 0 calc(30px/var(--z)) calc(11px/var(--z)) #ffd23fbb}}.spot:hover,.spot.on,.spot:focus-visible{--g:#fff;z-index:4;outline:0}.spot img{width:84%;opacity:0;pointer-events:none;transition:opacity .15s}.spot:hover img,.spot.on img{opacity:.85}",
-    ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.rt em{top:50%;left:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.show img{opacity:.8;width:96%}.spot.mum em{opacity:0}.spot.mum:hover em,.spot.mum.on em{opacity:1}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
+    ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.rt em{top:50%;left:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.lt em{top:50%;left:auto;right:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.dn2 em{top:calc(100% + 32px/var(--z))}.spot.show img{opacity:.8;width:96%}.spot.mum em{opacity:0}.spot.mum:hover em,.spot.mum.on em{opacity:1}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
     "@container (max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}.pcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.pcs.busy{display:none}.pc img{height:58px}.pc{font-size:13px}.tray li{padding:4px 9px 4px 5px;font-size:13px}.tray b{font-size:16px}}@media (prefers-reduced-motion:reduce){.eye *,.eye .spot,.tray *{animation:none!important;transition:none!important}}",
     "@container (max-width:640px){.head{padding:6px 16px 0}.phd .trk{order:3}.pst,.prm{padding-inline:16px}.pst{padding-top:14px}.po img{width:84px;height:64px}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
     "@media (max-width:760px){.ov{padding:10px}.dlg{height:min(780px,100%);padding:0 10px 10px;gap:8px;grid-template:auto minmax(0,1fr) minmax(0,1.05fr) auto/minmax(0,1fr)}.dtop{flex-wrap:wrap;margin:0 -10px;padding:4px 4px 8px 14px;gap:0 8px}.dtop .sx{order:3;width:calc(100% - 10px)}.vbox h4{font-size:17px;padding:9px 12px}.vnav button{min-height:40px}.dtabs button{min-height:44px;font-size:14px;padding:0 4px}.sdb{padding:12px}.film p{display:none}.reel button{width:112px;font-size:13px;grid-template-rows:54px 1fr}.reel button>span{padding:5px}.reel img{max-height:44px}.reel em{padding:5px 8px}.reel small{display:none}.ov.big .dlg{padding:0}}",
@@ -1121,7 +1122,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       if (v.length) v.push(["all", T.allRules]);
       if (!state.view || !v.some(function (x) { return x[0] === state.view; })) state.view = v.length ? v[0][0] : "all";
       return (v.length ? '<div class="bar"><div class="sx"><div class="trk" role="group">' + v.map(function (x) { return '<button type="button" data-view="' + x[0] + '" aria-pressed="' + (x[0] === state.view) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>" + (state.view === "turn" ? '<button type="button" class="lk" data-reset>' + esc(u.play ? T.again : T.reset) + "</button>" : "") + "</div>" : "") +
-        (state.view === "turn" && u.play ? '<ol class="loop"></ol><div class="felt" style="overflow:visible"><ul class="tray"></ul><div class="say"></div><div class="pl"><div class="eye"><div></div></div><div class="pcs"></div></div></div><div class="res"></div>' :
+        (state.view === "turn" && u.play ? (u.play.sides ? '<div class="who" role="group" aria-label="' + attr(T.who) + '">' + [u.play].concat(u.play.sides).map(function (x, i) { return '<button type="button" data-side="' + i + '" aria-pressed="' + (i === (state.side || 0)) + '">' + (x.face ? '<img src="' + attr(pic(x.face)) + '" alt="">' : "") + esc(x.who) + "</button>"; }).join("") + "</div>" : "") + '<ol class="loop"></ol><div class="felt" style="overflow:visible"><ul class="tray"></ul><div class="say"></div><div class="pl"><div class="eye"><div></div></div><div class="pcs"></div></div></div><div class="res"></div>' :
           state.view === "turn" ? '<ol class="loop"></ol><div class="felt"><div class="rail"></div><div class="brk"></div></div><div class="res"></div>' :
           state.view === "end" ? '<div class="endv"></div>' : u.turn ? '<ol class="loop" style="padding-top:12px"></ol>' : "");
     }
@@ -1151,7 +1152,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       box.innerHTML = t.map(function (s) { return '<li class="' + (s.ch === cur ? "now" : "") + '"><button type="button" data-turn="' + s.ch + '">' + esc(s.t) + "</button></li>"; }).join("");
     }
     // 차례 단계를 누르면 그때 챙길 규칙만 짧게 (tips: 단계마다 [문장, ...], 끝에 숫자가 있으면 정리 글 번호)
-    function tipsOf(i) { var p = ui().play || ui().rail; return (p && p.tips && p.tips[i]) || null; }
+    function tipsOf(i) { var p = thePlay() || ui().rail; return (p && p.tips && p.tips[i]) || null; }
     function loopLi(t, i, cls) {
       return '<li class="' + cls + '">' + (tipsOf(i) ? '<button type="button" data-lstep="' + i + '" aria-expanded="' + (state.lstep === i) + '">' + esc(t) + "</button>" : esc(t)) + "</li>";
     }
@@ -1210,24 +1211,35 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
 
     // ui.play = 판 위에서 한 차례 해 보기 (모양은 widget/README.md '차례 해 보기')
     //   판(board) 그림 위를 카메라가 옮겨 다니고, 수치판(counts)이 행동마다 바뀐다
+    //   sides: 진영이나 캐릭터마다 다른 것만 적고, 나머지는 바탕 play 것을 그대로 쓴다
+    function thePlay() {
+      var p = ui().play, d = p && p.sides && p.sides[(state.side || 0) - 1];
+      if (!d) return p;
+      if (!d._all) { var o = {}, k; for (k in p) o[k] = p[k]; for (k in d) o[k] = d[k]; Object.defineProperty(d, "_all", { value: o }); }
+      return d._all;
+    }
     function playStart() {
       var v = {};
-      ui().play.counts.forEach(function (c) { v[c.k] = c.v; });
-      state.play = { v: v, diff: {}, act: null, out: null, path: [], i: 0, puts: (ui().play.puts || []).slice(), fresh: 0 };
+      thePlay().counts.forEach(function (c) { v[c.k] = c.v; });
+      state.play = { v: v, diff: {}, act: null, out: null, path: [], i: 0, puts: (thePlay().puts || []).slice(), fresh: 0 };
     }
     // 수치 하나가 얼마나 바뀌나: 숫자이거나 "tr+mp" 처럼 다른 수치의 합. "a?b" 는 a 가 있을 때만 b
-    function amount(d, v) { return typeof d === "number" ? d : String(d).split("+").reduce(function (n, k) { var q = k.split("?"), x = q[1] || k; return n + (q[1] && !v[q[0]] ? 0 : x in v ? v[x] : +x || 0); }, 0); }
+    // 다른 수치를 더할 때 그 수치가 표(show 에 숫자)로 보이면 보이는 값을 쓴다 (수입 칸 15 → 수준 3)
+    function shown(k, v) { var c = thePlay().counts.filter(function (x) { return x.k === k; })[0], t = c && c.show && c.show[v[k]]; return typeof t === "number" ? t : v[k]; }
+    function amount(d, v) { return typeof d === "number" ? d : String(d).split("+").reduce(function (n, k) { var q = k.split("?"), x = q[1] || k; return n + (q[1] && !v[q[0]] ? 0 : x in v ? shown(x, v) : +x || 0); }, 0); }
     function applyStep(st, v) {
       var o = {}, k; for (k in v) o[k] = v[k];
       for (k in st.d || {}) o[k] = v[k] + amount(st.d[k], v);
-      for (k in st.set || {}) o[k] = st.set[k];
-      ui().play.counts.forEach(function (c) { if (c.max !== undefined && o[c.k] > c.max) o[c.k] = c.max; });
+      for (k in st.set || {}) o[k] = Array.isArray(st.set[k]) ? st.set[k][v[k]] : st.set[k]; // 배열이면 지금 값으로 찾는다
+      for (k in st.least || {}) if (o[k] < st.least[k]) o[k] = st.least[k]; // 모자라도 더 내려가지 않는 값
+      thePlay().counts.forEach(function (c) { if (c.max !== undefined && o[c.k] > c.max) o[c.k] = c.max; });
       return o;
     }
-    function low(k) { return ui().play.counts.filter(function (c) { return c.k === k; })[0].min || 0; }
+    function low(k) { return thePlay().counts.filter(function (c) { return c.k === k; })[0].min || 0; }
     // 이 단계들을 끝까지 할 수 있나. 못 하면 모자란 것 { k, n }. 고르는 단계는 하나라도 되면 된다
     function lacking(steps, v) {
       for (var i = 0; i < steps.length; i++) {
+        if (i && !fits(steps[i], v)) continue; // 지금과 안 맞는 단계는 건너뛴다
         var was = v; v = applyStep(steps[i], v);
         for (var k in v) if (v[k] < low(k) && v[k] < was[k]) return { k: k, n: low(k) - v[k] };
         if (steps[i].pick) {
@@ -1237,12 +1249,22 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       }
       return null;
     }
+    // 지금 단계의 이 선택을 못 하는 이유. 행동의 첫 단계는 미리 보기라 그 비용까지 함께 본다
+    function pickLack(o) { var s = state.play; return lacking(s.act !== null && !s.i ? [{ d: s.path[0].d, set: s.path[0].set }, o] : [o], s.v); }
     // when: { 수치: 값 } 이 지금과 맞는 선택만 나온다 (말이 있는 곳에 따라 갈 수 있는 곳이 다를 때)
-    function fits(o, v) { for (var k in o.when || {}) if ([].concat(o.when[k]).indexOf(v[k]) < 0) return false; return true; }
-    function lackText(l) { if (l.say) return l.say; var c = ui().play.counts.filter(function (x) { return x.k === l.k; })[0]; return c.spent ? c.spent : l.k === ui().play.per ? ui().play.spent : T.short.replace("{k}", c.name).replace("{n}", l.n); }
+    // 값 대신 ">=3 <=cc" 처럼 글로 쓰면 숫자나 다른 수치와 견준다
+    function fits(o, v) {
+      for (var k in o.when || {}) {
+        var w = o.when[k];
+        if (typeof w !== "string") { if ([].concat(w).indexOf(v[k]) < 0) return false; continue; }
+        if (!w.split(" ").every(function (c) { var m = /^([<>]=?)(.+)$/.exec(c), n = m[2] in v ? v[m[2]] : +m[2], x = v[k]; return m[1] === ">" ? x > n : m[1] === "<" ? x < n : m[1] === ">=" ? x >= n : x <= n; })) return false;
+      }
+      return true;
+    }
+    function lackText(l) { if (l.say) return l.say; var c = thePlay().counts.filter(function (x) { return x.k === l.k; })[0]; return c.spent ? c.spent : l.k === thePlay().per ? thePlay().spent : T.short.replace("{k}", c.name).replace("{n}", l.n); }
     function costText(steps) { // 고르기 전에 보이는 비용
-      var u = ui().play, out = [];
-      steps.forEach(function (st) { for (var k in st.d || {}) if (st.d[k] < 0 && k !== u.per && !u.counts.filter(function (c) { return c.k === k; })[0].spent) out.push(u.counts.filter(function (c) { return c.k === k; })[0].name + " " + -st.d[k]); });
+      var u = thePlay(), out = [];
+      steps.forEach(function (st, i) { if (i && !fits(st, state.play.v)) return; for (var k in st.d || {}) if (st.d[k] < 0 && k !== u.per && u.counts.some(function (c) { return c.k === k && !c.spent && !c.hide; })) out.push(u.counts.filter(function (c) { return c.k === k; })[0].name + " " + -st.d[k]); });
       return out.join(", ");
     }
     function enterStep() {
@@ -1250,7 +1272,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       if (s.act !== null && s.i === 1) s.v = applyStep(s.path[0], was); // 첫 단계는 미리 보기라, 넘어올 때 비용을 낸다
       s.v = applyStep(st, s.v); s.diff = {}; s.fresh = 0; s.spot = null;
       for (var k in s.v) if (s.v[k] !== was[k]) s.diff[k] = s.v[k] - was[k];
-      if (st.wipe) s.puts = (ui().play.puts || []).slice(); // 말을 모두 거둔다
+      if (st.wipe) s.puts = (thePlay().puts || []).slice(); // 말을 모두 거둔다
       (st.off || []).forEach(function (p) { // 그 자리의 말을 치운다
         for (var i = s.puts.length - 1, n = p.n || 1; i >= 0 && n; i--) if (s.puts[i].img === p.img && Math.abs(s.puts[i].at[0] - p.at[0]) + Math.abs(s.puts[i].at[1] - p.at[1]) < (p.r || 5)) { s.puts.splice(i, 1); n--; }
       });
@@ -1260,6 +1282,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         s.puts.push({ img: p.img, on: p.on || st.img, w: p.w, at: at }); s.fresh++; s.spot = at;
       });
       s.chose = s.bad = null;
+      if (!st.pick) skipSteps(s.v);
     }
     // 이 말을 놓을 수 있는 빈 자리들. 다 찼으면 처음부터 다시
     function freeAts(p) {
@@ -1269,7 +1292,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     // 지금 단계에서 판 위에 바로 누를 수 있는 자리들
     //   { at, w 폭 %, tag 이름표, img 놓을 말, pick 고르기 번호(없으면 다음 단계), no: [제목, 설명] 이면 안 되는 이유 }
     function playSpots() {
-      var u = ui().play, s = state.play, st = s.path[s.i], out = [], on = st && (st.img || u.board);
+      var u = thePlay(), s = state.play, st = s.path[s.i], out = [], on = st && (st.img || u.board);
       if (!st || s.act === null && !st.pick) return out;
       var from = function (o, pick, tag, no) {
         if (o.spot === 0) return;
@@ -1278,10 +1301,10 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         else if (o.at && (o.img || u.board) === on && o.ring !== 0) out.push({ at: o.at, w: o.sw || Math.min(o.ring || 6, 9), tag: tag, pick: pick, no: no, quiet: o.quiet });
       };
       if (st.pick) {
-        st.pick.forEach(function (o, i) { if (!fits(o, s.v)) return; var l = lacking([o], s.v), c = costText([o]); from(o, i, o.tag || o.name, l ? [lackText(l), o.name + (c ? ": " + c : "")] : null); });
+        st.pick.forEach(function (o, i) { if (!fits(o, s.v)) return; var l = pickLack(o), c = costText([o]); from(o, i, o.tag || o.name, l ? [lackText(l), o.name + (c ? ": " + c : "")] : null); });
         // 두 선택이 같은 자리면 판에서는 가를 수 없으니 단추로 고른다
         if (out.some(function (a, i) { return out.some(function (b, j) { return i !== j && a.pick !== b.pick && a.at[0] === b.at[0] && a.at[1] === b.at[1]; }); })) out = [];
-        (st.no || []).forEach(function (n) { n.ats.forEach(function (at) { out.push({ at: at, w: n.w || (out[0] || {}).w || 6, no: [n.h, n.p], name: n.name }); }); });
+        (st.no || []).forEach(function (n) { if (fits(n, s.v)) n.ats.forEach(function (at) { out.push({ at: at, w: n.w || (out[0] || {}).w || 6, no: [n.h, n.p], name: n.name }); }); });
       } else if (s.i < s.path.length - 1 && !(!s.i && lacking(s.path, s.v))) {
         var nx = s.path[s.i + 1];
         if (nx.put && (nx.img || u.board) === on) from(nx);
@@ -1337,12 +1360,15 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     }
     function playGo(kind, i, held) { // 행동(act) 이나 차례 끝(out) 고르기
       var s = state.play;
-      s[kind] = i; s[kind === "act" ? "out" : "act"] = null; s.path = ui().play[kind === "act" ? "acts" : "outs"][i].steps.slice(); s.i = 0; s.diff = {}; s.fresh = 0; s.bad = s.chose = null;
+      s[kind] = i; s[kind === "act" ? "out" : "act"] = null; s.path = thePlay()[kind === "act" ? "acts" : "outs"][i].steps.slice(); s.i = 0; s.diff = {}; s.fresh = 0; s.bad = s.chose = null;
       if (kind === "out") enterStep();
       drawTry(); if (!held) bringRes();
     }
+    // when 이 안 맞는 다음 단계는 건너뛴다
+    function skipSteps(v) { var s = state.play; while (s.path[s.i + 1] && !fits(s.path[s.i + 1], v)) s.path.splice(s.i + 1, 1); }
     function playNext() {
       var s = state.play;
+      if (s.act !== null && !s.i) skipSteps(applyStep(s.path[0], s.v));
       if (s.i < s.path.length - 1) { s.i++; enterStep(); } else { s.act = s.out = null; s.path = []; s.i = 0; s.diff = {}; s.fresh = 0; }
       drawTry(); bringRes();
     }
@@ -1352,7 +1378,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     }
     function bringRes() { if (narrow()) $(".tray").scrollIntoView({ block: "start", behavior: "smooth" }); }
     function drawCam(first) {
-      var u = ui().play, s = state.play, st = s.path[s.i] || {}, code = st.img || u.board, cam = $(".eye"), box = cam.firstChild, src = pic(code);
+      var u = thePlay(), s = state.play, st = s.path[s.i] || {}, code = st.img || u.board, cam = $(".eye"), box = cam.firstChild, src = pic(code);
       var im = box.querySelector("img"), view = !st.at && !st.z && !st.img && u.view || {}, at0 = st.at || (s.fresh ? s.spot : null);
       if (!im || im.getAttribute("src") !== src) {
         box.style.transition = "none"; box.innerHTML = '<img src="' + attr(src) + '" alt="">'; im = box.firstChild;
@@ -1393,26 +1419,37 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         o.b.style.width = d / z + "px"; o.r = d / 2; o.box = [o.x - d * 0.4, o.y - d * 0.4, o.x + d * 0.4, o.y + d * 0.4];
       });
       var good = L.filter(function (o) { return !o.no; }), column = good.length > 2 && good.every(function (o) { return Math.abs(o.x - good[0].x) < 30; });
-      L.forEach(function (o) {
-        var em = o.b.querySelector("em"), side = 0;
-        if (!em) return;
-        var t = em.offsetWidth * z / 2 + 1;
-        var ways = [[1, o.y + o.r + 5], [-1, o.y - o.r - 28], [3, o.y - 12, o.x + o.r + 6 + t], [-2, o.y - o.r - 54]];
-        if (column) ways.unshift(ways.splice(2, 1)[0]);
-        ways.forEach(function (c) {
-          var x = c[2] || o.x, box = [x - t, c[1], x + t, c[1] + 23];
-          if (side || box[1] < 2 || box[3] > H - 2 || (c[2] && box[2] + left > W - 2) || put.some(function (q) { return hit(box, q); }) || L.some(function (q) { return q !== o && !q.no && hit(box, q.box); })) return;
-          put.push(box); side = c[0];
+      var lay = function (list) { // 이름표를 차례로 앉히고 못 앉힌 수를 돌려준다
+        var mum = 0; put = [];
+        list.forEach(function (o) {
+          var em = o.b.querySelector("em"), side = 0;
+          if (!em) return;
+          var t = em.offsetWidth * z / 2 + 1;
+          var ways = [[1, o.y + o.r + 5], [-1, o.y - o.r - 28], [3, o.y - 12, o.x + o.r + 6 + t], [4, o.y - 12, o.x - o.r - 6 - t], [-2, o.y - o.r - 54], [2, o.y + o.r + 31]].concat([0.6, -0.6, 0.95, -0.95].reduce(function (a, k) { return a.concat([[1, o.y + o.r + 3, o.x + k * t], [-1, o.y - o.r - 26, o.x + k * t]]); }, []));
+          if (column) ways.unshift(ways.splice(2, 1)[0]);
+          ways.forEach(function (c) {
+            var x = c[2] || Math.max(t + 3 - left, Math.min(W - t - 3 - left, o.x)), box = // 판 가장자리에서는 이름표를 안쪽으로 당긴다
+              [x - t, c[1], x + t, c[1] + 23];
+            if (side || box[1] < 2 || box[3] > H - 2 || (c[2] && (box[2] + left > W - 2 || box[0] + left < 2)) || put.some(function (q) { return hit(box, q); }) || L.some(function (q) { return q !== o && !q.no && hit(box, q.box); })) return;
+            put.push(box); side = c[0]; em.style.translate = c[0] > 2 ? "" : (x - o.x) / z + "px";
+          });
+          o.b.classList.toggle("up", side < 0); o.b.classList.toggle("up2", side === -2); o.b.classList.toggle("rt", side === 3); o.b.classList.toggle("lt", side === 4); o.b.classList.toggle("dn2", side === 2); o.b.classList.toggle("mum", !side);
+          if (!side) mum++;
         });
-        o.b.classList.toggle("up", side < 0); o.b.classList.toggle("up2", side === -2); o.b.classList.toggle("rt", side === 3); o.b.classList.toggle("mum", !side);
-      });
+        return mum;
+      };
+      // 자리가 붙어 있으면 앉히는 순서에 따라 못 앉는 이름표가 생긴다. 가장 많이 앉는 순서로 놓는다
+      var by = function (f) { return L.slice().sort(function (a, b) { return f(a) - f(b); }); };
+      var orders = [L, L.slice().reverse(), by(function (o) { return o.y; }), by(function (o) { return -o.y; }), by(function (o) { return o.x; }), by(function (o) { return -o.x; })], best = L, least = 1e9;
+      orders.some(function (c) { var n = lay(c); if (n < least) { least = n; best = c; } return !n; });
+      if (least) lay(best);
     }
     function drawTry(first) {
-      var u = ui().play, s = state.play, st = s.path[s.i], busy = !!st, cur = s.act !== null ? u.acts[s.act] : null, last = s.i === s.path.length - 1;
+      var u = thePlay(), s = state.play, st = s.path[s.i], busy = !!st, cur = s.act !== null ? u.acts[s.act] : null, last = s.i === s.path.length - 1;
       $(".loop").innerHTML = u.loop.map(function (t, i) { var at = !busy ? 0 : st.l !== undefined ? st.l : s.out !== null ? 2 : 1; return loopLi(t, i, i < at ? "done" : i === at ? "now" : ""); }).join(""); drawLtip();
       $(".tray").innerHTML = u.counts.filter(function (c) { return !c.hide; }).map(function (c) {
         var d = s.diff[c.k], show = c.show ? c.show[s.v[c.k]] : s.v[c.k];
-        return '<li class="' + (d ? (d > 0 ? "up" : "dn") : "") + '">' + (c.img ? '<img src="' + attr(pic(c.img)) + '" alt="">' : "") + "<span>" + esc(c.name) + "</span><b>" + esc(show) + "</b>" + (d ? "<i>" + (d > 0 ? "+" : "−") + Math.abs(d) + "</i>" : "") + "</li>";
+        return '<li class="' + (d ? (d > 0 ? "up" : "dn") : "") + '">' + (c.img ? '<img src="' + attr(pic(c.img)) + '" alt="">' : "") + "<span>" + esc(c.name) + "</span><b>" + esc(show) + "</b>" + (d && !c.show ? "<i>" + (d > 0 ? "+" : "−") + Math.abs(d) + "</i>" : "") + "</li>";
       }).join("");
       drawCam(first);
       var pcs = $(".pcs"); pcs.classList.toggle("busy", busy); pcs.classList.toggle("many", u.acts.length > 6);
@@ -1424,7 +1461,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       say.className = "say" + (s.bad ? " bad" : "");
       if (!busy) {
         var none = u.per && s.v[u.per] < 1, t = none ? u.done : u.intro;
-        say.innerHTML = '<div aria-live="polite"><h4>' + esc(t[0]) + "</h4><p>" + esc(t[1]) + '</p></div><div class="ctl">' + u.outs.map(function (o, i) { for (var k in o.unless || {}) if (s.v[k] === o.unless[k]) return ""; return '<button type="button" class="' + (none && !i ? "go" : "lk") + '" data-out="' + i + '">' + esc(o.name) + "</button>"; }).join("") + "</div>";
+        say.innerHTML = '<div aria-live="polite"><h4>' + esc(t[0]) + "</h4><p>" + esc(t[1]) + '</p></div><div class="ctl">' + u.outs.map(function (o, i) { for (var k in o.unless || {}) if ([].concat(o.unless[k]).indexOf(s.v[k]) >= 0) return ""; return '<button type="button" class="' + (none && !i ? "go" : "lk") + '" data-out="' + i + '">' + esc(o.name) + "</button>"; }).join("") + "</div>";
         side(u.sideName || T.myTurn, u.rules, u.introTags);
         return;
       }
@@ -1439,7 +1476,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       if (owner.asset && $(".res>div")) $(".res>div").insertAdjacentHTML("beforeend", '<button type="button" class="lk" data-asset="' + attr(owner.asset) + '">' + esc(T.parts) + "</button>");
     }
     function pickBtn(o, i) {
-      var v = state.play.v, l = lacking([o], v), c = costText([o]);
+      var l = pickLack(o), c = costText([o]);
       return '<button type="button" data-ppick="' + i + '"' + (l ? " disabled" : "") + ">" + esc(o.name) + (l || c ? "<small>" + esc(l ? lackText(l) : c) + "</small>" : "") + "</button>";
     }
 
@@ -1761,6 +1798,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       else if (d.view) { state.view = d.view; renderPanel(); }
       else if ("reset" in d) { state.rail = state.play = null; drawPlay(); }
       else if (d.play) playGo("act", +d.play);
+      else if (d.side) { state.side = +d.side; state.play = null; b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); drawPlay(); }
       else if (d.out) playGo("out", +d.out);
       else if (d.ppick) playPick(+d.ppick);
       else if (d.spot) playSpot(+d.spot);
@@ -2082,7 +2120,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         if (g.api) api = String(g.api).replace(/\/$/, "");
         if (g.token) token = g.token;
         closeInspector();
-        state.content = null; state.error = null; state.steps = {}; state.read = {}; state.pin = null; state.seen = {}; state.rail = null; state.play = null; state.view = null; state.tag = null; state.openCard = null;
+        state.content = null; state.error = null; state.steps = {}; state.read = {}; state.pin = null; state.seen = {}; state.rail = null; state.play = null; state.side = 0; state.view = null; state.tag = null; state.openCard = null;
         $(".out").innerHTML = ""; $("textarea").value = ""; load();
       },
     };
@@ -2093,5 +2131,5 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.5.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.6.2", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);
