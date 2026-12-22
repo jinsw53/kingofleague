@@ -51,7 +51,7 @@
       pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", howtoRule: "규칙 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "연관 규칙·Q&A", spec: "구성물 스펙", srcTab: "출처", ruleCh: "연관 규칙", qna: "헷갈리는 질문", tagsT: "태그", full: "전체 화면", nParts: "구성물 {n}개", nRules: "규칙 {n}", srcOf: "이 구성물의 규칙과 답을 확인한 자료예요.",
       kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", who: "누구로 해 볼지", tapSpot: "빛나는 곳을 누르거나, 말을 끌어다 놓으세요.", tapNext: "빛나는 곳을 누르면 바로 합니다.", short: "{k} {n} 모자람", cantNow: "지금은 할 수 없음", confusing: "헷갈리는 상황",
       noMatch: "맞는 답이 아직 없어요.", noMatch2: "질문하기를 누르면 규칙을 찾아 바로 답해 드려요.",
-      ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
+      partAsk: "이 구성물에 대해 물어보세요", partIn: "그림 속 번호", partMine: "내 질문", partFull: "답 전체 보기", ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
       empty: "아직 정리된 내용이 없습니다.", loading: "불러오는 중…", thinking: "규칙을 찾아보는 중…",
       helpful: "도움 됐어요", wrong: "틀렸어요", sendFix: "보내기", fixPh: "어디가 틀렸는지 알려 주세요 (선택)",
       thanks: "고맙습니다. 확인 후 반영할게요.", already: "이미 보내 주셨어요.", busy: "AI 가 잠시 바쁩니다. 조금 뒤 다시 물어봐 주세요. (횟수는 차감되지 않았어요)",
@@ -64,6 +64,8 @@
       noHist: "아직 고친 기록이 없어요.", edited: "이용자가 고침", before: "고치기 전", revert: "되돌림",
       verdict: "판정", cardNo: "헷갈리기 쉬운 규칙 #", draft: "AI 임시 답 · 검수 전", caution: "주의", order: "처리 순서",
       differs: "확장에 따라 달라요", base: "본판", withExp: "{x} 사용 시", rule: "{x} 규칙", report: "오답 제보하기",
+      fbBtn: "의견 보내기", fbHere: "지금 보는 곳", fbMark: "이상한 곳을 화면에서 누르면 표시돼요. 안 해도 괜찮아요.", fbMarked: "표시했어요. 다른 곳을 누르면 옮겨져요.", fbPh: "하고 싶은 말 (안 써도 돼요)", fbSend: "이대로 보내기", fbSafe: "보던 화면과 방금 누른 순서가 함께 가요. 이름이나 연락처는 보내지 않아요.", fbDone: "고마워요. 보던 화면 그대로 전달했어요.", fbFail: "보내지 못했어요. 잠시 뒤 다시 눌러 주세요.", fbMany: "오늘 보낼 수 있는 의견을 다 보냈어요.",
+      fbKinds: { rule: "규칙이 틀려요", image: "그림이 이상해요", hard: "이해가 안 돼요", broken: "잘 안 눌려요", idea: "이랬으면 좋겠어요" },
       reportPh: "어디가 틀렸는지 알려 주세요 (선택)", reported: "제보 고마워요. 확인할게요.", related: "관련 질문",
       popular: "자주 묻는 질문", ruleSee: "{x} 규칙 보기", board: "공략게시판", write: "공략 쓰기", newest: "최신순", liked: "인기순", viewed: "조회순", likes: "추천", comments: "댓글", views: "조회", notice: "공지",
       noPosts: "아직 이 게임의 공략글이 없어요.", noPosts2: "이 게임을 골라 쓴 글이 여기에 모입니다.", postFail: "글을 불러오지 못했어요.", primer: "처음 하는 사람에게", autoOn: "질문에 맞춰 자동으로 켰어요", noCards: "아직 정리된 판정 카드가 없어요.",
@@ -74,7 +76,7 @@
       pinSome: "{n} of {a} checked.", pinAll: "All checked.", howto: "Full setup", howtoRule: "Full rule", parts: "View component", part: "Component", rulesQa: "Rules & Q&A", spec: "Specs", srcTab: "Sources", ruleCh: "Related rules", qna: "Q&A", tagsT: "Tags", full: "Full screen", nParts: "{n} components", nRules: "{n} rules", srcOf: "Where these rules and answers come from.",
       kCard: "Cards", kBoard: "Boards", kToken: "Tokens & tiles", myTurn: "Try a turn", gameEnd: "Game end & scoring", allRules: "All rules", reset: "Reset", again: "Start over", other: "Pick another action", next: "Next", doIt: "Do this", tapSpot: "Tap a glowing spot, or drag the piece onto it.", tapNext: "Tap the glowing spot to do it.", short: "{n} {k} short", confusing: "Often confused",
       noMatch: "No saved ruling yet.", noMatch2: "Press Ask to get an answer from the rules.",
-      ask: "Ask", placeholder: "Describe the situation. e.g. Can I play a temperature card when it is maxed?",
+      partAsk: "Ask about this component", partIn: "Numbers in the picture", partMine: "My questions", partFull: "See the full answer", ask: "Ask", placeholder: "Describe the situation. e.g. Can I play a temperature card when it is maxed?",
       empty: "Nothing here yet.", loading: "Loading…", thinking: "Checking the rules…",
       helpful: "Helpful", wrong: "Wrong", sendFix: "Send", fixPh: "What is wrong? (optional)",
       thanks: "Thanks. We will review it.", already: "Already sent.", busy: "The AI is busy. Please try again shortly. (Not counted)",
@@ -87,7 +89,9 @@
       noHist: "No edits yet.", edited: "Edited by users", before: "Before", revert: "Revert",
       verdict: "Ruling", cardNo: "Clarification #", draft: "AI draft answer · not reviewed", caution: "Note", order: "Steps",
 popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide", newest: "Newest", liked: "Most liked", viewed: "Most viewed", likes: "Likes", comments: "Comments", views: "Views", notice: "Notice",
-      noPosts: "No guides for this game yet.", noPosts2: "Posts tagged with this game appear here.", postFail: "Could not load posts.", primer: "New to the game?",       differs: "Depends on expansions", base: "Base game", withExp: "With {x}", rule: "{x} rule", report: "Report a mistake",
+      noPosts: "No guides for this game yet.", noPosts2: "Posts tagged with this game appear here.", postFail: "Could not load posts.", primer: "New to the game?",       differs: "Depends on expansions", base: "Base game", withExp: "With {x}", rule: "{x} rule", fbBtn: "Feedback", fbHere: "You are looking at", fbMark: "Tap the spot that looks wrong (optional).", fbMarked: "Marked. Tap elsewhere to move it.", fbPh: "Anything to add? (optional)", fbSend: "Send as is", fbSafe: "Your current screen and last taps are included. No name or contact.", fbDone: "Thanks. We got your screen as it is.", fbFail: "Could not send. Please try again.", fbMany: "You have reached today's limit.",
+      fbKinds: { rule: "Rule is wrong", image: "Picture is off", hard: "Hard to follow", broken: "Does not respond", idea: "Suggestion" },
+      report: "Report a mistake",
       reportPh: "What is wrong? (optional)", reported: "Thanks. We will check it.", related: "Related",
       autoOn: "Turned on for your question", noCards: "No ruling cards yet.",
     },
@@ -194,6 +198,11 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".box{background:var(--rm-bg);border-radius:14px;overflow:clip;container-type:inline-size;word-break:keep-all;overflow-wrap:break-word}",
     "button,input,textarea{color:inherit;font:inherit}:focus-visible{outline:2px solid var(--rm-accent);outline-offset:2px}[hidden]{display:none!important}",
     ".head{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;padding:8px 20px 0}",
+    ".fbb{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rm-line);background:var(--rm-bg);border-radius:999px;min-height:36px;padding:0 14px;font-size:14px;font-weight:650;white-space:nowrap;cursor:pointer}.fbb:hover,.fbb[aria-expanded=true]{border-color:var(--rm-accent);color:var(--rm-accent)}.fbb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.dtop .fbb{margin:0;min-height:36px;background:none;font-size:13.5px}",
+    ".fbp{position:fixed;z-index:2147483002;width:348px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;background:var(--rm-bg);color:var(--rm-fg);border:1px solid var(--rm-line);border-radius:14px;box-shadow:0 18px 50px #0005;padding:14px 16px 16px;word-break:keep-all;font-size:14px;line-height:1.5}.fbp[hidden]{display:none}.fbp header{display:flex;align-items:center;justify-content:space-between;margin:-6px -8px 6px 0}.fbp header b{font-size:16px}.fbp header button{border:0;background:none;width:40px;height:40px;font-size:22px;line-height:1;cursor:pointer;color:var(--rm-muted)}",
+    ".fbp .at{background:var(--rm-soft);border-radius:10px;padding:9px 12px;margin:0 0 8px}.fbp .at small{display:block;color:var(--rm-muted);font-size:12px}.fbp .at b{font-weight:650}.fbp .mk{margin:0 0 10px;color:var(--rm-muted);font-size:13px}.fbp .mk.on{color:var(--rm-ok);font-weight:650}.fbp .ks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.fbp .ks button{border:1px solid var(--rm-line);background:none;border-radius:999px;min-height:36px;padding:0 12px;font-size:13.5px;cursor:pointer}.fbp .ks [aria-pressed=true]{background:var(--rm-accent);border-color:var(--rm-accent);color:var(--rm-onacc,#fff)}.fbp textarea{width:100%;box-sizing:border-box;min-height:62px;border:1px solid var(--rm-line);border-radius:10px;background:var(--rm-bg);padding:9px 11px;resize:vertical}.fbp .go{width:100%;margin-top:10px}.fbp .sf{margin:8px 0 0;color:var(--rm-muted);font-size:12px}.fbp .ok{padding:14px 0 6px;font-weight:650;font-size:15px}",
+    ".box{position:relative}.box.mking,.box.mking *,.ov.mking .dlg,.ov.mking .dlg *{cursor:crosshair!important}.dlg{position:relative}.fpin{position:absolute;z-index:60;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid #e5322d;box-shadow:0 0 0 3px #fff,0 3px 12px #0007;pointer-events:none;box-sizing:border-box}",
+    "@media(max-width:640px){.fbp{left:0!important;right:0!important;top:auto!important;bottom:0;width:auto;max-width:none;max-height:62vh;border-radius:16px 16px 0 0;padding-bottom:22px}}",
     ".title{font-size:21px;line-height:1.3;font-weight:750;letter-spacing:-.02em;margin:6px 0}",
     ".tabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}",
     ".tab{flex:none;border:0;background:none;padding:0;min-height:46px;color:var(--rm-muted);font-weight:550;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}",
@@ -227,6 +236,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".rb .scene{border:0;border-radius:14px;margin:0;padding:14px}",
     ".gal{margin:0;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--rm-felt) 80%,#fff),var(--rm-felt) 75%);border-radius:14px;color:#eef5f4;overflow:hidden}",
     ".gal .big{height:clamp(240px,40cqw,430px);display:grid;place-items:center;padding:22px;position:relative;cursor:zoom-in}.gal .big img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:8px;filter:drop-shadow(0 12px 18px #0007)}",
+    ".pap img{filter:none!important;border-radius:0!important}",
     ".gal figcaption{background:#0005;padding:12px 18px;display:flex;align-items:center;gap:12px;min-height:58px}.gal figcaption p{margin:0;flex:1;font-weight:600;line-height:1.45}.gal .stp button{color:#fff}.gal .stp button:hover{background:#fff2}.gal .stp button:disabled{opacity:.3;cursor:default}",
     ".gal .th{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none;background:#0003}.gal .th button{border:0;background:none;color:#cfdedc;flex:none;width:96px;padding:5px;border-radius:9px;font-size:13px;line-height:1.3;cursor:pointer}.gal .th span{display:grid;place-items:center;height:50px;margin-bottom:3px}.gal .th img{max-width:100%;max-height:50px;border-radius:4px}.gal .th [aria-pressed=true]{background:#fff2;color:#fff;font-weight:700}",
     ".pn{display:flex;justify-content:space-between;gap:16px;margin-top:14px;border-top:1px solid var(--rm-line);padding-top:4px}.pn button{max-width:48%;line-height:1.35}.pn button:last-child{text-align:right;margin-left:auto}",
@@ -268,11 +278,15 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".vw{position:relative;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 50% 42%,#33425a,#1b2432 75%);display:grid;place-items:center;cursor:zoom-in;touch-action:none}.vw.z{cursor:grab}.vw img{position:absolute;inset:0 66px 0 14px;margin:auto;max-width:calc(100% - 80px);max-height:90%;border-radius:6px;filter:drop-shadow(0 18px 24px #0008);user-select:none;-webkit-user-drag:none}",
     ".zm{position:absolute;right:12px;bottom:12px;top:12px;display:flex;flex-direction:column;gap:8px;pointer-events:none}.zm button{pointer-events:auto;border:1px solid #ffffff2e;width:44px;height:44px;border-radius:10px;background:#0d131dcc;color:#fff;font-size:21px;display:grid;place-items:center;cursor:pointer}.zm button:hover{background:#2b3a50}.zm button:first-child{margin-bottom:auto}.zm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}",
     ".vnav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rm-line);padding:0 6px;color:var(--rm-muted);font-size:14px;font-variant-numeric:tabular-nums}.vnav button{border:0;background:none;min-height:44px;padding:0 12px;cursor:pointer;font-weight:600;color:var(--rm-fg)}.vnav button:disabled{opacity:.35;cursor:default}",
-    ".sd{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;border:1px solid var(--rm-line);border-radius:12px;overflow:hidden;background:var(--rm-bg)}.dtabs{display:flex;border-bottom:1px solid var(--rm-line);padding:0 6px}.dtabs button{flex:1 1 auto;border:0;background:none;min-height:50px;padding:0 8px;color:var(--rm-muted);font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;cursor:pointer}.dtabs button[aria-pressed=true]{color:var(--rm-fg);border-color:var(--rm-accent)}.dtabs b{font-weight:600;color:var(--rm-accent);margin-left:5px}",
+    ".sd{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);min-width:0;min-height:0;border:1px solid var(--rm-line);border-radius:12px;overflow:hidden;background:var(--rm-bg)}.dtabs{display:flex;border-bottom:1px solid var(--rm-line);padding:0 6px}.dtabs button{flex:1 1 auto;border:0;background:none;min-height:50px;padding:0 8px;color:var(--rm-muted);font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;cursor:pointer}.dtabs button[aria-pressed=true]{color:var(--rm-fg);border-color:var(--rm-accent)}.dtabs b{font-weight:600;color:var(--rm-accent);margin-left:5px}",
+    ".pq{display:flex;gap:8px;padding:10px;border-top:1px solid var(--rm-line);background:var(--rm-surface)}.pq input{flex:1;min-width:0;height:44px;border:1px solid var(--rm-line);border-radius:10px;background:var(--rm-bg);color:var(--rm-fg);padding:0 13px;font:inherit;font-size:16px}.pq button{flex:none;border:0;border-radius:10px;height:44px;padding:0 16px;background:var(--rm-accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}.pq button:disabled{opacity:.5}",
+    ".pa{margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid var(--rm-line)}.pa:last-child{border:0}.pa .q{margin:0 0 10px;font-weight:700}.pa .hd{display:flex;gap:9px;align-items:flex-start;font-weight:700;font-size:17px;line-height:1.45;margin:0 0 8px}.pa .hd .v{flex:none}.pa .bd{line-height:1.6;white-space:pre-line;margin:0 0 8px}.pa small{display:block;color:var(--rm-muted);margin-bottom:10px}.pa button{border:1px solid var(--rm-line);background:none;color:var(--rm-fg);border-radius:9px;min-height:40px;padding:0 13px;font:inherit;font-weight:600;cursor:pointer}",
+    ".lkn{position:absolute;width:25px;height:25px;margin:-12.5px 0 0 -12.5px;border-radius:50%;border:2px solid #fff;background:#1c2b49;color:#fff;font:inherit;font-weight:700;font-size:13.5px;line-height:1;padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #000a}.lkn::after{content:'';position:absolute;inset:-9px}.lkn.on{background:var(--rm-accent);box-shadow:0 0 0 5px #ffffff55,0 2px 8px #000a;z-index:2}",
+    ".sdb ol.lks li{cursor:pointer;padding:10px 6px;margin:0 -6px;border-radius:8px}.sdb ol.lks li.on{background:#ffffff14}.sdb ol.lks i{width:26px;height:26px;border-radius:50%;background:#33425a;color:#fff;display:grid;place-items:center;font-size:14px;min-width:26px}.sdb ol.lks li.on i{background:var(--rm-accent)}.sdb ol.lks b{display:block}.sdb ol.lks span span{color:var(--rm-muted)}",
     ".sdb{overflow-y:auto;padding:16px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}.sdb p{margin:0 0 14px}.sdb h5{margin:20px 0 8px;font-size:15px}.sdb h5:first-child{margin-top:0}.sdb dl{margin:0 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px}.sdb dt,.sdb dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rm-line)}.sdb dt{color:var(--rm-muted)}.sdb dd{font-weight:600}.sdb ol{margin:0;padding:0;list-style:none}.sdb ol li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rm-line);line-height:1.45}.sdb ol i{flex:none;font-style:normal;font-weight:750;color:var(--rm-accent);min-width:20px}",
     ".rbx{display:block;width:100%;text-align:left;border:1px solid var(--rm-line);background:var(--rm-soft);border-radius:10px;padding:11px 13px;margin:0 0 8px;line-height:1.45;cursor:pointer}.rbx:hover{border-color:var(--rm-accent)}.rbx strong{display:block;font-size:15px}.rbx span{display:block;font-size:14.5px;color:#c9d3e1;margin-top:3px}.rbx .v{display:inline;font-size:14.5px;margin:0 4px 0 0}.rbx .v.yes{color:var(--rm-ok)}.rbx .v.no{color:var(--rm-no)}.rbx .v.partial{color:var(--rm-warn)}.rbx .v.info{color:var(--rm-accent)}.rbx small{display:block;font-size:13px;color:var(--rm-muted);margin-top:4px}.tgs{display:flex;flex-wrap:wrap;gap:6px}.tgs button{border:1px solid var(--rm-line);background:none;border-radius:18px;min-height:36px;padding:0 13px;font-size:14px;cursor:pointer}.tgs button:hover{border-color:var(--rm-accent)}",
     ".film{grid-column:1/-1;min-width:0}.film p{margin:0 0 8px;font-size:14.5px;font-weight:650}.reel{position:relative;display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#ffffff44 transparent}.reel button{flex:none;width:136px;border:1px solid var(--rm-line);background:var(--rm-bg);border-radius:11px;padding:0;overflow:hidden;font-size:13.5px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;display:grid;grid-template-rows:80px 1fr auto}.reel button>span{display:grid;place-items:center;background:#263245;padding:7px}.reel img{max-width:100%;max-height:66px;border-radius:3px}.reel em{font-style:normal;padding:7px 10px}.reel small{display:flex;justify-content:space-between;border-top:1px solid var(--rm-line);padding:5px 10px;font-size:12.5px;font-weight:500;color:var(--rm-muted)}.reel button:hover{border-color:#5b6e8a}.reel [aria-current=true],.reel [aria-current=true]:hover{border-color:var(--rm-accent);box-shadow:inset 0 0 0 1px var(--rm-accent)}",
-    ".ov.big{padding:0}.ov.big .dlg{width:100%;height:100%;border:0;border-radius:0;padding:0;gap:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}.ov.big .dtop,.ov.big .sd,.ov.big .film{display:none}.ov.big .vbox{border:0;border-radius:0}.ov.big .vw img{max-height:96%}",
+    ".ov.big{padding:0}.ov.big .dlg{width:100%;height:100%;border:0;border-radius:0;padding:0;gap:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}.ov.big .lkn,.ov.big .dtop,.ov.big .sd,.ov.big .film{display:none}.ov.big .vbox{border:0;border-radius:0}.ov.big .vw img{max-height:96%}",
     ".who[role=group]{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 2px}.who button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;border:1.5px solid var(--rm-line);border-radius:12px;background:var(--rm-bg);color:var(--rm-muted);font-weight:600;cursor:pointer}.who button img{width:34px;height:34px;margin-left:-8px;object-fit:contain}.who button[aria-pressed=true]{border-color:var(--rm-accent);color:var(--rm-fg);box-shadow:inset 0 0 0 1px var(--rm-accent)}",
     ".tray{scroll-margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 8px;max-width:1000px;margin:0 auto 14px;padding:0;list-style:none}.tray li{display:flex;align-items:center;gap:7px;position:relative;background:#0a1516b8;color:#fff;border-radius:8px;padding:5px 11px 5px 6px;font-size:14px;line-height:1.2}.tray li>span:first-child:not(.v){padding-left:5px}.tray img{height:24px;max-width:34px;object-fit:contain}.tray b{font-size:18px;font-variant-numeric:tabular-nums}.tray .up{animation:up .9s}.tray .dn{animation:dn .9s}.tray i{position:absolute;right:8px;top:-15px;font-style:normal;font-weight:700;font-size:15px;opacity:0;animation:pop 1.6s}@keyframes up{25%{background:#1f8a4c}}@keyframes dn{25%{background:#b8431f}}@keyframes pop{15%{opacity:1;transform:none}0%,100%{opacity:0;transform:translateY(8px)}70%{opacity:1}}",
     ".pl{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;max-width:1000px;margin:auto}.eye{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1.36;background:#0004}.eye>div{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,.05,.2,1)}.eye>div>img:first-child{display:block;width:100%;height:100%;border-radius:4px}.eye .put{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #0009)}.eye .put.new{animation:drop .7s .55s both cubic-bezier(.3,.9,.4,1.15)}@keyframes drop{0%{opacity:0;transform:translate(-50%,-130%) scale(1.5)}}.eye .ring{position:absolute;border:3px solid var(--rm-pin);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 0 18px #000a;animation:ring 1.5s infinite}@keyframes ring{50%{box-shadow:0 0 0 7px #fff5,0 0 18px #000a}}",
@@ -280,10 +294,10 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".say{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:1000px;min-height:84px;margin:0 auto 14px;color:#fff}.say>div:first-child{flex:1 1 300px}.say h4{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0}.say p{margin:3px 0 0;color:#ffffffd9;line-height:1.5}.say .tap{color:#ffd23f;font-weight:650}.say.bad h4{color:#ffb9ae}.say .ctl{margin:0;gap:8px 14px}.say .lk{color:#fff;text-decoration:underline;text-underline-offset:4px}.say .go{box-shadow:0 0 0 2px #ffffff40}.say .go:disabled{opacity:.5}",
     // 판 위에서 누를 수 있는 자리. 판이 확대(--z)돼도 테두리와 글자 크기는 그대로
     ".eye>div>img:first-child{transition:filter .3s}.dim>div>img:first-child{filter:brightness(.6)}.spot{--g:#ffd23f;position:absolute;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 0 calc(3px/var(--z)) var(--g),0 0 calc(20px/var(--z)) calc(5px/var(--z)) #ffd23f99;animation:glow 1.3s infinite alternate}.dim .spot:not(.no){backdrop-filter:brightness(1.7)}@keyframes glow{to{box-shadow:0 0 0 calc(4px/var(--z)) var(--g),0 0 calc(30px/var(--z)) calc(11px/var(--z)) #ffd23fbb}}.spot:hover,.spot.on,.spot:focus-visible{--g:#fff;z-index:4;outline:0}.spot img{width:84%;opacity:0;pointer-events:none;transition:opacity .15s}.spot:hover img,.spot.on img{opacity:.85}",
-    ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.rt em{top:50%;left:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.lt em{top:50%;left:auto;right:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.dn2 em{top:calc(100% + 32px/var(--z))}.spot.show img{opacity:.8;width:96%}.spot.mum em{opacity:0}.spot.mum:hover em,.spot.mum.on em{opacity:1}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
+    ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.rt em{top:50%;left:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.lt em{top:50%;left:auto;right:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.dn2 em{top:calc(100% + 32px/var(--z))}.spot.show img{opacity:.8;width:96%}.spot.far em{top:50%;left:50%;transform:translate(-50%,-50%)}.spot .ln{display:none;position:absolute;top:50%;left:50%;height:calc(2px/var(--z));margin-top:calc(-1px/var(--z));background:#ffd23f;transform-origin:0 50%;pointer-events:none;z-index:1}.spot.far .ln{display:block}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
     "@container (max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}.pcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.pcs.busy{display:none}.pc img{height:58px}.pc{font-size:13px}.tray li{padding:4px 9px 4px 5px;font-size:13px}.tray b{font-size:16px}}@media (prefers-reduced-motion:reduce){.eye *,.eye .spot,.tray *{animation:none!important;transition:none!important}}",
     "@container (max-width:640px){.head{padding:6px 16px 0}.phd .trk{order:3}.pst,.prm{padding-inline:16px}.pst{padding-top:14px}.po img{width:84px;height:64px}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
-    "@media (max-width:760px){.ov{padding:10px}.dlg{height:min(780px,100%);padding:0 10px 10px;gap:8px;grid-template:auto minmax(0,1fr) minmax(0,1.05fr) auto/minmax(0,1fr)}.dtop{flex-wrap:wrap;margin:0 -10px;padding:4px 4px 8px 14px;gap:0 8px}.dtop .sx{order:3;width:calc(100% - 10px)}.vbox h4{font-size:17px;padding:9px 12px}.vnav button{min-height:40px}.dtabs button{min-height:44px;font-size:14px;padding:0 4px}.sdb{padding:12px}.film p{display:none}.reel button{width:112px;font-size:13px;grid-template-rows:54px 1fr}.reel button>span{padding:5px}.reel img{max-height:44px}.reel em{padding:5px 8px}.reel small{display:none}.ov.big .dlg{padding:0}}",
+    "@media (max-width:760px){.ov{padding:10px}.dlg{height:min(780px,100%);padding:0 10px 10px;gap:8px;grid-template:auto minmax(0,1fr) minmax(0,1.05fr) auto/minmax(0,1fr)}.dtop{flex-wrap:wrap;margin:0 -10px;padding:4px 4px 8px 14px;gap:0 8px}.dtop .sx{order:3;width:calc(100% - 10px)}.vbox h4{font-size:17px;padding:9px 12px}.vnav button{min-height:40px}.dtabs button{min-height:44px;font-size:14px;padding:0 4px}.pq{padding:7px}.pq button{padding:0 12px}.sdb{padding:12px}.film p{display:none}.reel button{width:112px;font-size:13px;grid-template-rows:54px 1fr}.reel button>span{padding:5px}.reel img{max-height:44px}.reel em{padding:5px 8px}.reel small{display:none}.ov.big .dlg{padding:0}}",
     "@media (prefers-reduced-motion:reduce){*{transition:none!important}}",
   ].join("\n");
 
@@ -534,8 +548,13 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         o += txt(cx, Math.max(cy + 8, lb + 10 * FSCALE), sub, { size: 13, fill: "var(--rm-muted)", width: w - 30, middle: false });
       }
     } else if (kind === "area") {
-      o += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="none" stroke="' + col(it.color, "var(--rm-muted)") + '" stroke-width="2" stroke-dasharray="7 5"/>';
-      o += txt(x + 14, y + 18, label, { anchor: "start", bold: true, size: 14, width: sp.width, middle: false, fill: "var(--rm-muted)" });
+      o += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" ' + (img || it.lone
+        ? 'fill="' + (img ? "var(--rm-bg)" : col(it.color, "var(--rm-muted)")) + '"' + (img ? "" : ' fill-opacity=".13"') + ' stroke="' + col(it.color, "var(--rm-line)") + '" stroke-width="1.5"/>'
+        : 'fill="none" stroke="' + col(it.color, "var(--rm-muted)") + '" stroke-width="2" stroke-dasharray="7 5"/>');
+      var ah = textH(label, sp.width, 14);
+      if (img) o += fit(x + 8, y + 14 + ah, w - 16, h - 22 - ah);
+      if (it.lone && !img) o += txt(cx, sub ? cy - 9 : cy, label, { bold: true, size: 15, width: sp.width }) + (sub ? txt(cx, cy + 9 + ah / 2, sub, { size: 13, width: sp.width, fill: "var(--rm-muted)" }) : "");
+      else o += txt(x + 14, y + 18, label, { anchor: "start", bold: true, size: 14, width: sp.width, middle: false, fill: "var(--rm-muted)" });
     } else if (kind === "deck" || kind === "hand") {
       var n = Math.max(1, Math.min(kind === "hand" ? 5 : 3, num(it.count, 3))), chh = h - underH - 10, cwd = kind === "hand" ? Math.min(w * 0.42, chh * 0.7) : w - 10;
       for (var i = 0; i < n; i++) {
@@ -642,6 +661,8 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     o += '<g transform="translate(0,' + top + ')">';
     items.forEach(function (it) {
       if (anyAdd && !shown[it.id]) return;
+      // 안에 놓인 것이 없는 자리는 빈 점선 상자로 두지 않고 채운 칸으로 그린다
+      if (it.kind === "area" && !items.some(function (z) { return z !== it && num(z.x, 0) < num(it.x, 0) + num(it.w, 2) - .1 && num(z.x, 0) + num(z.w, 2) > num(it.x, 0) + .1 && num(z.y, 0) < num(it.y, 0) + num(it.h, 2) - .1 && num(z.y, 0) + num(z.h, 2) > num(it.y, 0) + .1; })) it.lone = 1;
       var dim = hasFocus && !focus[it.id] && it.kind !== "board" && it.kind !== "area";
       o += '<g class="it' + (focus[it.id] ? " on" : "") + '" opacity="' + (dim ? 0.4 : 1) + '">' + drawItem(it, assets, uid) + "</g>";
     });
@@ -810,7 +831,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     var list = [];
     Object.keys(assets || {}).forEach(function (code) {
       var a = assets[code], src = imageOf(assets, code);
-      if (!src || !a || !Array.isArray(a.words)) return;
+      if (!src || !a || !Array.isArray(a.words) || !/^(icon|token)$/.test(a.category || "")) return; // 판·카드 조각은 글자 크기로 줄이면 알아볼 수 없다
       a.words.forEach(function (w) { if (w && String(w).length) list.push({ w: String(w), code: code, src: src, title: a.title || w }); });
     });
     if (!list.length) return html;
@@ -900,14 +921,15 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       return b;
     }
 
+    var FBB = opts.feedback === false || opts.preview || opts.replay ? "" : '<button type="button" class="fbb" data-fb aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>' + esc(T.fbBtn) + "</button>";
     root.innerHTML = "<style>" + CSS + "</style>" +
       '<div class="box" part="box">' +
-      '<div class="head"><h3 class="title"></h3><div class="tabs" role="tablist"></div></div>' +
+      '<div class="head"><h3 class="title"></h3><div class="tabs" role="tablist"></div>' + FBB + "</div>" +
       '<div class="exp"></div>' +
       '<div class="ask top" hidden><form class="row"><textarea rows="1" maxlength="500" aria-label="' + esc(T.ask) + '"></textarea>' +
       '<button class="go" type="submit">' + esc(T.ask) + "</button></form><div class=\"out\" aria-live=\"polite\"></div></div>" +
       '<div class="panel" role="tabpanel"><div class="muted" style="padding:20px">' + esc(T.loading) + "</div></div></div>" +
-      '<div class="ov" hidden></div>';
+      '<div class="ov" hidden></div><div class="fbp" role="dialog" hidden></div>';
 
     var $ = function (s) { return root.querySelector(s); };
     var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
@@ -970,6 +992,8 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       } catch (e) { state.posts = state.posts || "fail"; }
       drawPosts();
     }
+    // 글 속에 넣는 작은 그림은 네모에 가까운 것만: 길쭉한 조각은 글자 크기로 줄이면 알아볼 수 없다
+    root.addEventListener("load", function (e) { var m = e.target; if (m.closest && m.closest(".ii") && (m.naturalWidth > m.naturalHeight * 1.5 || m.naturalHeight > m.naturalWidth * 1.7)) m.remove(); }, true);
     $(".panel").addEventListener("error", function (e) { if (e.target.closest(".po")) e.target.remove(); }, true); // 깨진 글 그림은 뺀다
     function drawPosts() {
       var box = $(".pst"), P = state.posts, by = state.psort || "date";
@@ -993,11 +1017,16 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       return !!(isScene(s) && s.type === "layout" && !s.verdict && Array.isArray(s.items) && s.items.length && s.items.length <= 6 &&
         s.items.every(function (i) { return i.asset_code && imageOf(a, i.asset_code) && !i.mark; }) && !stepsOf(s).some(function (x) { return x.add && x.add.length; }));
     }
+    // 규칙서 종이 위에 그려진 그림은 둘레를 같은 종이 색으로 깐다. class 속성을 닫고 style 을 붙인다
+    function onPaper(code) {
+      var c = ((state.content.ui || {}).paper || {})[code];
+      return /^#[0-9a-f]{6}$/.test(c || "") ? ' pap" style="background:' + c + '"' : '"';
+    }
     function galleryHtml(s, step) {
       var st = stepsOf(s), n = st.length, cur = st[step] || {}, on = (cur.focus && cur.focus[0]) || s.items[Math.min(step, s.items.length - 1)].id;
       if (state.galPick) on = state.galPick;
       var it = s.items.filter(function (i) { return i.id === on; })[0] || s.items[0], a = state.content.assets;
-      return '<figure class="gal"><div class="big" data-asset="' + attr(it.asset_code) + '"><img src="' + attr(imageOf(a, it.asset_code)) + '" alt="' + attr(it.label) + '"></div>' +
+      return '<figure class="gal"><div class="big' + onPaper(it.asset_code) + ' data-asset="' + attr(it.asset_code) + '"><img src="' + attr(imageOf(a, it.asset_code)) + '" alt="' + attr(it.label) + '"></div>' +
         (s.items.length > 1 ? '<div class="th">' + s.items.map(function (i) {
           return '<button type="button" data-gal="' + attr(i.id) + '" aria-pressed="' + (i.id === it.id) + '"><span><img src="' + attr(imageOf(a, i.asset_code)) + '" alt=""></span>' + esc(i.label) + "</button>";
         }).join("") + "</div>" : "") +
@@ -1221,8 +1250,10 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     function playStart() {
       var v = {};
       thePlay().counts.forEach(function (c) { v[c.k] = c.v; });
-      state.play = { v: v, diff: {}, act: null, out: null, path: [], i: 0, puts: (thePlay().puts || []).slice(), fresh: 0 };
+      state.play = { v: v, diff: {}, act: null, out: null, path: [], i: 0, puts: (thePlay().puts || []).slice(), fresh: 0, log: [] };
     }
+    // 해 보기에서 한 일을 순서대로 적는다. 의견에 담겨 같은 화면을 다시 만드는 데 쓴다 (replayPlay)
+    function jot(op) { var g = state.play.log; if (g && g.length < 400) g.push(op); else state.play.log = null; }
     // 수치 하나가 얼마나 바뀌나: 숫자이거나 "tr+mp" 처럼 다른 수치의 합. "a?b" 는 a 가 있을 때만 b
     // 다른 수치를 더할 때 그 수치가 표(show 에 숫자)로 보이면 보이는 값을 쓴다 (수입 칸 15 → 수준 3)
     function shown(k, v) { var c = thePlay().counts.filter(function (x) { return x.k === k; })[0], t = c && c.show && c.show[v[k]]; return typeof t === "number" ? t : v[k]; }
@@ -1321,6 +1352,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       if (!q) return;
       if (q.no) { s.bad = q.no; drawTry(); return; }
       s.chose = q.img ? q.at : null;
+      if (s.chose) jot(["c", s.chose]);
       if (q.pick === undefined) playNext(); else playPick(q.pick);
     }
     // 말을 끌어 판 위에 놓기. 놓은 곳에서 가장 가까운 자리를 고른다
@@ -1360,6 +1392,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     }
     function playGo(kind, i, held) { // 행동(act) 이나 차례 끝(out) 고르기
       var s = state.play;
+      jot([kind, i]);
       s[kind] = i; s[kind === "act" ? "out" : "act"] = null; s.path = thePlay()[kind === "act" ? "acts" : "outs"][i].steps.slice(); s.i = 0; s.diff = {}; s.fresh = 0; s.bad = s.chose = null;
       if (kind === "out") enterStep();
       drawTry(); if (!held) bringRes();
@@ -1368,15 +1401,17 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     function skipSteps(v) { var s = state.play; while (s.path[s.i + 1] && !fits(s.path[s.i + 1], v)) s.path.splice(s.i + 1, 1); }
     function playNext() {
       var s = state.play;
+      jot(["n"]);
       if (s.act !== null && !s.i) skipSteps(applyStep(s.path[0], s.v));
       if (s.i < s.path.length - 1) { s.i++; enterStep(); } else { s.act = s.out = null; s.path = []; s.i = 0; s.diff = {}; s.fresh = 0; }
       drawTry(); bringRes();
     }
     function playPick(n) {
       var s = state.play, st = s.path[s.i];
+      jot(["p", n]);
       s.path.splice(s.i + 1, 0, st.pick[n]); s.i++; enterStep(); drawTry(); bringRes();
     }
-    function bringRes() { if (narrow()) $(".tray").scrollIntoView({ block: "start", behavior: "smooth" }); }
+    function bringRes() { if (narrow() && !opts.replay) $(".tray").scrollIntoView({ block: "start", behavior: "smooth" }); }
     function drawCam(first) {
       var u = thePlay(), s = state.play, st = s.path[s.i] || {}, code = st.img || u.board, cam = $(".eye"), box = cam.firstChild, src = pic(code);
       var im = box.querySelector("img"), view = !st.at && !st.z && !st.img && u.view || {}, at0 = st.at || (s.fresh ? s.spot : null);
@@ -1388,7 +1423,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       cam.classList.toggle("dim", sp.some(function (q) { return q.pick !== undefined; }));
       s.puts.forEach(function (p, i) { if ((p.on || u.board) === code) html += '<img class="put' + (i >= n - s.fresh ? " new" : "") + '" src="' + attr(pic(p.img)) + '" alt="" style="left:' + p.at[0] + "%;top:" + p.at[1] + "%;width:" + p.w + '%">'; });
       sp.forEach(function (q, i) {
-        html += '<button type="button" class="spot' + (q.no ? " no" : "") + (q.show ? " show" : "") + '" data-spot="' + i + '" data-w="' + q.w + '" aria-label="' + attr(q.no ? (q.name || q.tag || "") + " " + q.no[0] : q.tag || T.doIt) + '" style="left:' + q.at[0] + "%;top:" + q.at[1] + '%">' + (q.img && !q.no ? '<img src="' + attr(pic(q.img)) + '" alt="">' : "") + (q.tag && !q.no && !q.quiet ? "<em>" + esc(q.tag) + "</em>" : "") + "</button>";
+        html += '<button type="button" class="spot' + (q.no ? " no" : "") + (q.show ? " show" : "") + '" data-spot="' + i + '" data-w="' + q.w + '" aria-label="' + attr(q.no ? (q.name || q.tag || "") + " " + q.no[0] : q.tag || T.doIt) + '" style="left:' + q.at[0] + "%;top:" + q.at[1] + '%">' + (q.img && !q.no ? '<img src="' + attr(pic(q.img)) + '" alt="">' : "") + (q.tag && !q.no && !q.quiet ? "<em>" + esc(q.tag) + '</em><i class="ln"></i>' : "") + "</button>";
       });
       if (at0 && st.ring !== 0 && !sp.length) html += '<span class="ring" style="left:' + at0[0] + "%;top:" + at0[1] + "%;width:" + (st.ring || 9) + '%;aspect-ratio:1"></span>';
       box.insertAdjacentHTML("beforeend", html);
@@ -1419,8 +1454,24 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         o.b.style.width = d / z + "px"; o.r = d / 2; o.box = [o.x - d * 0.4, o.y - d * 0.4, o.x + d * 0.4, o.y + d * 0.4];
       });
       var good = L.filter(function (o) { return !o.no; }), column = good.length > 2 && good.every(function (o) { return Math.abs(o.x - good[0].x) < 30; });
-      var lay = function (list) { // 이름표를 차례로 앉히고 못 앉힌 수를 돌려준다
-        var mum = 0; put = [];
+      // 옆자리가 모두 찼을 때: 가장 가까운 빈 곳을 찾아 앉히고 선으로 잇는다. 이름표는 하나도 숨기지 않는다
+      var away = function (o, em, t) {
+        var near = null, dist = 1e9, x, y, d, tight, ln = o.b.querySelector(".ln");
+        for (tight = 0; tight < 2 && !near; tight++) for (y = 14; y <= H - 14; y += 5) for (x = t + 3 - left; x <= W - t - 3 - left; x += 5) {
+          d = Math.hypot(Math.max(0, Math.abs(x - o.x) - t), y - o.y);
+          var box = [x - t, y - 12, x + t, y + 12];
+          if (d >= dist || put.some(function (q) { return hit(box, q); }) || (!tight && L.some(function (q) { return !q.no && hit(box, q.box); }))) continue;
+          near = [x, y, box]; dist = d;
+        }
+        if (!near) near = [o.x, o.y, [o.x - t, o.y - 12, o.x + t, o.y + 12]];
+        var ex = Math.max(near[0] - t + 6, Math.min(near[0] + t - 6, o.x)) - o.x, ey = near[1] - o.y, a = Math.atan2(ey, ex); // 선은 이름표의 가까운 쪽에 닿는다
+        put.push(near[2]);
+        em.style.translate = (near[0] - o.x) / z + "px " + ey / z + "px";
+        ln.style.width = Math.max(0, Math.hypot(ex, ey) - o.r) / z + "px";
+        ln.style.transform = "rotate(" + a + "rad) translateX(" + o.r / z + "px)";
+      };
+      var lay = function (list, all) { // 이름표를 차례로 앉히고, 바로 옆에 못 앉힌 수를 돌려준다. all 이면 못 앉힌 것도 빈 곳에 앉힌다
+        var mum = 0, rest = []; put = [];
         list.forEach(function (o) {
           var em = o.b.querySelector("em"), side = 0;
           if (!em) return;
@@ -1433,16 +1484,17 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
             if (side || box[1] < 2 || box[3] > H - 2 || (c[2] && (box[2] + left > W - 2 || box[0] + left < 2)) || put.some(function (q) { return hit(box, q); }) || L.some(function (q) { return q !== o && !q.no && hit(box, q.box); })) return;
             put.push(box); side = c[0]; em.style.translate = c[0] > 2 ? "" : (x - o.x) / z + "px";
           });
-          o.b.classList.toggle("up", side < 0); o.b.classList.toggle("up2", side === -2); o.b.classList.toggle("rt", side === 3); o.b.classList.toggle("lt", side === 4); o.b.classList.toggle("dn2", side === 2); o.b.classList.toggle("mum", !side);
-          if (!side) mum++;
+          o.b.classList.toggle("up", side < 0); o.b.classList.toggle("up2", side === -2); o.b.classList.toggle("rt", side === 3); o.b.classList.toggle("lt", side === 4); o.b.classList.toggle("dn2", side === 2); o.b.classList.toggle("far", !side);
+          if (!side) { mum++; rest.push([o, em, t]); }
         });
+        if (all) rest.forEach(function (q) { away(q[0], q[1], q[2]); });
         return mum;
       };
       // 자리가 붙어 있으면 앉히는 순서에 따라 못 앉는 이름표가 생긴다. 가장 많이 앉는 순서로 놓는다
       var by = function (f) { return L.slice().sort(function (a, b) { return f(a) - f(b); }); };
       var orders = [L, L.slice().reverse(), by(function (o) { return o.y; }), by(function (o) { return -o.y; }), by(function (o) { return o.x; }), by(function (o) { return -o.x; })], best = L, least = 1e9;
       orders.some(function (c) { var n = lay(c); if (n < least) { least = n; best = c; } return !n; });
-      if (least) lay(best);
+      if (least) lay(best, true);
     }
     function drawTry(first) {
       var u = thePlay(), s = state.play, st = s.path[s.i], busy = !!st, cur = s.act !== null ? u.acts[s.act] : null, last = s.i === s.path.length - 1;
@@ -1692,12 +1744,13 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       return (/^.*?[.!?](?=\s|$)/.exec(l) || [l])[0];
     }
     function drawInspector() {
-      var A = state.content.assets, a = A[insp.code], about = aboutAsset(insp.code), spec = ((ui().spec || {})[insp.code]) || [];
+      var A = state.content.assets, a = A[insp.code], about = aboutAsset(insp.code), looks = lookOf(insp.code), mine = asked[insp.code] || [], spec = ((ui().spec || {})[insp.code]) || [];
       var reel = $(".reel"), left = reel ? reel.scrollLeft : 0, L = assetList(insp.kind), at = L.indexOf(insp.code), body;
       var src = about.cards.map(function (c) { return c.source_ref; }).filter(function (x, i, all) { return x && all.indexOf(x) === i; });
       if (insp.tab === "src" && !src.length) insp.tab = "spec";
       if (insp.tab === "spec") {
         body = (a.desc ? "<p>" + esc(a.desc) + "</p>" : "") + (spec.length ? "<dl>" + spec.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" : "") +
+          (looks.length ? "<h5>" + esc(T.partIn) + '</h5><ol class="lks">' + looks.map(function (k, i) { return '<li data-lk="' + i + '"' + (insp.look === i ? ' class="on"' : "") + "><i>" + (i + 1) + "</i><span><b>" + esc(k[2]) + "</b><span>" + esc(k[3]) + "</span></span></li>"; }).join("") + "</ol>" : "") +
           (a.callouts ? "<ol>" + a.callouts.map(function (c) { return "<li><i>" + esc(String(c.n)) + "</i><span><b>" + esc(c.label || "") + "</b>" + (c.desc ? "<br>" + esc(c.desc) : "") + "</span></li>"; }).join("") + "</ol>" : "");
       } else if (insp.tab === "rules") {
         var tags = [];
@@ -1705,34 +1758,69 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         body = (about.ch.length ? "<h5>" + esc(T.ruleCh) + "</h5>" + about.ch.map(function (c) { return '<button type="button" class="rbx" data-goto="' + c.sec + "|" + c.i + '"><strong>' + esc(c.title) + "</strong>" + (c.text ? "<span>" + esc(c.text) + "</span>" : "") + "</button>"; }).join("") : "") +
           (about.cards.length ? "<h5>" + esc(T.qna) + "</h5>" + about.cards.map(function (c) { return '<button type="button" class="rbx" data-faq="' + attr(c.id) + '"><strong>' + esc(c.question) + '</strong><span><b class="v ' + esc(c.verdict) + '">' + esc(VL[c.verdict] || VL.info) + "</b>" + esc(headOf(c)) + "</span>" + (c.source_ref ? "<small>" + esc(c.source_ref) + "</small>" : "") + "</button>"; }).join("") : "") +
           (tags.length ? "<h5>" + esc(T.tagsT) + '</h5><div class="tgs">' + tags.slice(0, 8).map(function (t) { return '<button type="button" data-find="' + attr(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>" : "");
+      } else if (insp.tab === "mine") {
+        body = mine.map(function (x, i) {
+          var c = x.card;
+          return '<div class="pa"><p class="q">' + esc(x.q) + "</p>" + (c ? '<p class="hd"><b class="v ' + esc(c.verdict) + '">' + esc(VL[c.verdict] || VL.info) + "</b><span>" + esc(c.headline) + '</span></p><p class="bd">' + esc(String(c.body || "").replace(/[*_`]/g, "")) + "</p>" + (c.source_ref ? "<small>" + esc(c.source_ref) + "</small>" : "") + '<button type="button" data-mine="' + i + '">' + esc(T.partFull) + "</button>" :
+            '<p class="bd' + (x.wait ? " muted" : "") + '"' + (x.wait ? ' role="status"' : "") + ">" + esc(x.wait ? T.thinking : x.text) + "</p>") + "</div>";
+        }).join("");
       } else {
         body = src.length ? "<p>" + esc(T.srcOf) + "</p><ol>" + src.map(function (x) { return "<li><span>" + esc(x) + "</span></li>"; }).join("") + "</ol>" : "";
       }
       var tab = function (k, t, n) { return '<button type="button" data-it="' + k + '" aria-pressed="' + (insp.tab === k) + '">' + esc(t) + (n ? "<b>" + n + "</b>" : "") + "</button>"; };
-      var ov = $(".ov");
+      var ov = $(".ov"), draft = $(".pq input") ? $(".pq input").value : "";
       ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true" aria-label="' + attr(a.title || "") + '">' +
-        '<div class="dtop"><strong>' + esc(state.content.game.title || "") + '</strong><div class="sx"><div class="trk">' + KINDS.map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === insp.kind) + '">' + esc(k[1]) + "<b>" + assetList(k[0]).length + "</b></button>"; }).join("") + '</div></div><button type="button" class="x" data-iclose aria-label="' + T.close + '">×</button></div>' +
-        '<div class="vbox"><h4>' + esc(a.title || "") + '</h4><div class="vw"><img src="' + attr(imageOf(A, insp.code)) + '" alt="' + attr(a.title || "") + '" draggable="false"><div class="zm"><button type="button" data-full aria-label="' + T.full + '" title="' + T.full + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" data-z="1" aria-label="' + T.bigger + '">+</button><button type="button" data-z="-1" aria-label="' + T.smaller + '">−</button></div></div>' +
+        '<div class="dtop"><strong>' + esc(state.content.game.title || "") + '</strong><div class="sx"><div class="trk">' + KINDS.map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === insp.kind) + '">' + esc(k[1]) + "<b>" + assetList(k[0]).length + "</b></button>"; }).join("") + '</div></div>' + FBB + '<button type="button" class="x" data-iclose aria-label="' + T.close + '">×</button></div>' +
+        '<div class="vbox"><h4>' + esc(a.title || "") + '</h4><div class="vw' + onPaper(insp.code) + '><img src="' + attr(imageOf(A, insp.code)) + '" alt="' + attr(a.title || "") + '" draggable="false"><div class="zm"><button type="button" data-full aria-label="' + T.full + '" title="' + T.full + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" data-z="1" aria-label="' + T.bigger + '">+</button><button type="button" data-z="-1" aria-label="' + T.smaller + '">−</button></div></div>' +
         '<div class="vnav"><button type="button" data-step="-1"' + (at > 0 ? "" : " disabled") + ">‹ " + esc(T.prev) + "</button><span>" + (at + 1) + " / " + L.length + '</span><button type="button" data-step="1"' + (at < L.length - 1 ? "" : " disabled") + ">" + esc(T.next) + " ›</button></div></div>" +
-        '<div class="sd"><div class="dtabs">' + tab("spec", T.spec) + tab("rules", T.rulesQa, about.n) + (src.length ? tab("src", T.srcTab) : "") + '</div><div class="sdb">' + (body || '<p class="muted">' + esc(T.empty) + "</p>") + "</div></div>" +
+        '<div class="sd"><div class="dtabs">' + tab("spec", T.spec) + tab("rules", T.rulesQa, about.n) + (mine.length ? tab("mine", T.partMine, mine.length) : src.length ? tab("src", T.srcTab) : "") + '</div><div class="sdb">' + (body || '<p class="muted">' + esc(T.empty) + "</p>") + '</div><form class="pq"><input type="text" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="' + attr(T.partAsk) + '" aria-label="' + attr(T.partAsk) + '"><button>' + esc(T.ask) + "</button></form></div>" +
         '<div class="film"><p>' + esc(T.nParts.replace("{n}", L.length)) + '</p><div class="reel">' +
         L.map(function (k) { var n = aboutAsset(k).n, kd = kindOf(A[k]); return '<button type="button" data-comp="' + attr(k) + '"' + (k === insp.code ? ' aria-current="true"' : "") + '><span><img src="' + attr(imageOf(A, k)) + '" alt="" loading="lazy"></span><em>' + esc(A[k].title || k) + "</em><small><span>" + esc(KINDS.filter(function (x) { return x[0] === kd; })[0][1]) + "</span>" + (n ? "<span>" + esc(T.nRules.replace("{n}", n)) + "</span>" : "") + "</small></button>"; }).join("") + "</div></div></div>";
       ov.hidden = false;
       ov.classList.toggle("big", !!insp.big);
       $(".reel").scrollLeft = left;
+      $(".pq input").value = draft;
+      $(".vw").insertAdjacentHTML("beforeend", looks.map(function (k, i) { return [k].concat(k[4] || []).map(function (at) { return '<button type="button" class="lkn' + (insp.look === i ? " on" : "") + '" data-lk="' + i + '" data-at="' + (+at[0]) + "," + (+at[1]) + '" aria-label="' + attr(k[2]) + '">' + (i + 1) + "</button>"; }).join(""); }).join(""));
+      $(".vw img").addEventListener("load", zoom);
       zoom();
+    }
+    // ui.look = { 구성물 코드: [[가로 %, 세로 %, 이름, 설명, [더 찍을 자리]], ...] } 그림 위 번호와 오른쪽 설명이 짝이다
+    function lookOf(code) { return (ui().look || {})[code] || []; }
+    function pickLook(i) {
+      insp.look = insp.look === i && insp.tab === "spec" ? null : i;
+      if (insp.tab !== "spec") { insp.tab = "spec"; drawInspector(); }
+      $$("[data-lk]").forEach(function (x) { x.classList.toggle("on", +x.dataset.lk === insp.look); });
+      var li = $(".lks .on"); if (li) li.scrollIntoView({ block: "nearest" });
+    }
+    // 이 구성물에 대한 질문. 이름을 안 적고 "이거 몇 개야?" 라고 물어도 되게 구성물 이름을 앞에 붙여 보낸다
+    var asked = {};
+    async function askPart(q) {
+      var code = insp.code, a = state.content.assets[code], name = String(a.title || "").replace(/\s*[(（].*$/, ""), one = { q: q, wait: 1 };
+      var known = (a.words || []).concat([name]).some(function (w) { return w && q.indexOf(w) >= 0; });
+      (asked[code] = asked[code] || []).unshift(one);
+      insp.tab = "mine"; $(".pq input").value = ""; drawInspector();
+      try {
+        var r = await req("POST", "/v1/ask", Object.assign(gameBody(), { question: known ? q : name + ": " + q })), b = r.body;
+        if (r.status !== 200) one.text = r.status === 429 ? T.limit : r.status === 503 ? T.busy : (b.message || T.fail);
+        else if (b.card) one.card = b.card;
+        else one.text = (b.grounded === false ? T.noGround + "\n" : "") + String(b.answer || "").replace(/[*_`#]/g, "");
+      } catch (e) { one.text = T.fail; }
+      one.wait = 0;
+      if (insp && insp.code === code && insp.tab === "mine" && !fb) drawInspector();
     }
     // 앞뒤 구성물로 넘기고 목록도 따라가게 한다
     function stepPart(by) {
       var L = assetList(insp.kind), k = L[L.indexOf(insp.code) + by];
       if (!k) return;
-      insp.code = k; insp.zoom = 1; drawInspector();
+      insp.code = k; insp.zoom = 1; insp.look = null; drawInspector();
       var b = $(".reel [aria-current=true]"), r = b.parentNode;
       if (b.offsetLeft < r.scrollLeft || b.offsetLeft + b.offsetWidth > r.scrollLeft + r.clientWidth) r.scrollLeft = b.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2;
     }
     function zoom() {
       if (insp.zoom === 1) off = [0, 0];
       $(".vw img").style.transform = "translate(" + off[0] + "px," + off[1] + "px) scale(" + insp.zoom + ")";
+      var box = $(".vw").getBoundingClientRect(), m = $(".vw img").getBoundingClientRect(), at;
+      $$(".lkn").forEach(function (b) { at = b.dataset.at.split(","); b.style.left = (m.left - box.left + m.width * at[0] / 100) + "px"; b.style.top = (m.top - box.top + m.height * at[1] / 100) + "px"; });
       $(".vw").classList.toggle("z", insp.zoom > 1);
     }
     function closeInspector() {
@@ -1744,6 +1832,8 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     $(".ov").addEventListener("click", function (e) {
       var b = e.target.closest("button"), d = b && b.dataset;
       if (e.target === $(".ov")) { closeInspector(); return; } // 창 바깥을 누르면 닫는다
+      var lk = e.target.closest("[data-lk]");
+      if (lk) { pickLook(+lk.dataset.lk); return; }
       if (!b) { if (e.target.closest(".vw") && !moved) { insp.zoom = insp.zoom > 1 ? 1 : 2.4; zoom(); } return; }
       if ("iclose" in d) closeInspector();
       else if ("full" in d) { insp.big = !insp.big; insp.zoom = 1; drawInspector(); $("[data-full]").focus({ preventScroll: true }); }
@@ -1751,19 +1841,21 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       else if (d.find) { closeInspector(); state.tab = "clarification"; state.tag = null; state.openCard = null; $(".ask textarea").value = d.find; renderTabs(); renderPanel(); }
       else if (d.z) { insp.zoom = Math.min(4, Math.max(1, insp.zoom + d.z * 0.7)); if (insp.zoom < 1.05) insp.zoom = 1; zoom(); }
       else if (d.it) { insp.tab = d.it; drawInspector(); }
-      else if (d.kind) { insp.kind = d.kind; var L = assetList(d.kind); if (L.length && L.indexOf(insp.code) < 0) { insp.code = L[0]; insp.zoom = 1; } drawInspector(); }
-      else if (d.comp) { insp.code = d.comp; insp.zoom = 1; drawInspector(); }
+      else if (d.kind) { insp.kind = d.kind; var L = assetList(d.kind); if (L.length && L.indexOf(insp.code) < 0) { insp.code = L[0]; insp.zoom = 1; insp.look = null; } drawInspector(); }
+      else if (d.comp) { insp.code = d.comp; insp.zoom = 1; insp.look = null; if (insp.tab === "mine") insp.tab = "spec"; drawInspector(); }
       else if (d.faq) openFaq(d.faq);
+      else if (d.mine) { var it = asked[insp.code][+d.mine]; closeInspector(); state.tab = "clarification"; renderTabs(); renderPanel(); $(".ask.top").hidden = false; showCard(it.card, it.q); $(".out").scrollIntoView({ block: "center" }); }
       else if (d.goto) { var g = d.goto.split("|"); closeInspector(); goChapter(g[0], +g[1]); }
     });
+    $(".ov").addEventListener("submit", function (e) { e.preventDefault(); var q = $(".pq input").value.trim(); if (q) askPart(q); });
     $(".ov").addEventListener("pointerdown", function (e) { moved = false; if (insp && insp.zoom > 1 && e.target.closest(".vw") && !e.target.closest("button")) drag = [e.clientX - off[0], e.clientY - off[1]]; });
     $(".ov").addEventListener("pointermove", function (e) { if (drag && insp) { moved = true; off = [e.clientX - drag[0], e.clientY - drag[1]]; zoom(); } });
     ["pointerup", "pointercancel"].forEach(function (t) { $(".ov").addEventListener(t, function () { drag = null; }); });
     document.addEventListener("keydown", function (e) {
-      if (!host.isConnected) return;
+      if (!host.isConnected || fb) return;
       if (insp) {
         if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (insp.big) { insp.big = false; insp.zoom = 1; drawInspector(); } else closeInspector(); }
-        else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && root.activeElement !== $(".pq input")) {
           stepPart(e.key === "ArrowRight" ? 1 : -1);
         }
       } else if (e.key === "Escape" && state.pin !== null && $(".stage")) { e.stopPropagation(); pickPin(null); }
@@ -1803,7 +1895,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       else if (d.ppick) playPick(+d.ppick);
       else if (d.spot) playSpot(+d.spot);
       else if ("pnext" in d) playNext();
-      else if ("pback" in d) { state.play.act = null; state.play.path = []; drawTry(); }
+      else if ("pback" in d) { jot(["b"]); state.play.act = null; state.play.path = []; drawTry(); }
       else if (d.turn) { var i = chapters().map(function (c) { return c.game_id === state.content.game.id ? c.step_order : -1; }).indexOf(+d.turn); if (i >= 0) readAt(i); }
       else if (d.act) { var s = state.rail; s.act = +d.act; s.x = 0; s.step = 1; drawRail(); }
       else if (d.x) { state.rail.x += +d.x; drawRail(); }
@@ -1849,6 +1941,129 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       renderPanel();
     });
 
+    // ------------------------------------------------ 의견 보내기
+    // 단추를 누르면 지금 보는 화면(탭, 글, 해 보기에서 한 일, 수치)과 방금 누른 순서를 담아 보낸다. 설명을 안 써도 어디인지 알 수 있다.
+    var fb = null, trail = [];
+    function nameOf(el) {
+      var im = el.querySelector && el.querySelector("img[alt]");
+      return (el.getAttribute("aria-label") || el.innerText || (im && im.alt) || el.alt || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    }
+    root.addEventListener("click", function (e) { // 방금 누른 것 20개
+      var b = e.target.closest && e.target.closest("button,a,[data-asset]");
+      if (!b || b.closest(".fbp") || b.hasAttribute("data-fb") || (fb && !fb.done)) return;
+      trail.push(nameOf(b)); if (trail.length > 20) trail.shift();
+    }, true);
+    function seen(sel) { var e = $(sel); return e && e.offsetParent !== null ? e.innerText.replace(/\s+/g, " ").trim() : ""; }
+    function whereNow() { // 사람이 읽는 자리(place)와 화면을 다시 만들 값(context)
+      var sec = SECTIONS.filter(function (x) { return x.key === state.tab; })[0], out = [sec ? sec[lang] || sec.ko || sec.key : state.tab], c = {
+        v: global.RuleMaster.version, lang: lang, tab: state.tab, view: state.view, width: Math.round($(".box").getBoundingClientRect().width), screen: [global.innerWidth, global.innerHeight],
+        exp: ((state.content && state.content.expansions) || []).map(function (x) { return x.id; }), trail: trail.slice(),
+      };
+      var tabEl = $('.tab[aria-selected="true"]'); if (tabEl) out[0] = tabEl.innerText.trim();
+      var add = function (t) { t = String(t || "").trim(); if (t && out[out.length - 1] !== t) out.push(t.slice(0, 80)); };
+      if (state.tab === "clarification") {
+        c.tag = state.tag; c.card = state.openCard;
+        var k = ((state.content && state.content.cards) || []).filter(function (x) { return x.id === state.openCard; })[0];
+        if (k) add(k.question);
+        if ($(".out") && $(".out .acard") && state.lastCard) { c.answer = { id: state.lastCard.id || null, question: state.lastQuestion || null, headline: state.lastCard.headline || null }; if (!k) add(state.lastQuestion || state.lastCard.headline); }
+      } else if (state.tab === "how_to_play" && $(".loop") && state.view !== "all") {
+        var vb = $('[data-view][aria-pressed="true"]'); add(vb && vb.innerText);
+        if (state.view !== "end") {
+          if (state.play) {
+            var u = thePlay(), sb = $('[data-side][aria-pressed="true"]'), a = state.play.act !== null ? u.acts[state.play.act] : state.play.out !== null ? u.outs[state.play.out] : null;
+            c.side = state.side || 0; c.log = state.play.log; c.v0 = state.play.v; if (sb) add(sb.innerText); if (a) add(a.name);
+          } else if (state.rail) c.rail = state.rail;
+          add(seen(".say h4") || seen(".res h4")); c.counts = seen(".tray").slice(0, 400);
+        }
+      } else {
+        var ch = chapters()[readIdx()];
+        if (state.tab === "setup" && state.pin !== null && $(".stage")) { var pn = pinsNow()[state.pin]; c.pin = state.pin; add((state.pin + 1) + ". " + ((pn && (pn.name || pn.title)) || seen(".tip h4"))); }
+        else if (ch) { c.read = readIdx(); c.chapter = ch.id; c.step = state.steps[ch.id] || 0; c.gal = state.galPick; add(ch.title); }
+        c.count = state.count;
+      }
+      if (insp) { c.insp = { code: insp.code, tab: insp.tab, kind: insp.kind }; add((state.content.assets[insp.code] || {}).title || insp.code); }
+      c.text = (insp ? $(".dlg .vbox") : $(".panel")).innerText.replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim().slice(0, 1500);
+      return { place: out.join(" › ").slice(0, 300), context: c };
+    }
+    function closeFb() {
+      $$(".fpin").forEach(function (x) { x.remove(); });
+      $(".fbp").hidden = true; fb = null; $$(".mking").forEach(function (x) { x.classList.remove("mking"); });
+      $$(".fbb").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    }
+    function openFb(btn) {
+      if (fb) { closeFb(); return; }
+      if (!state.content) return;
+      var w = whereNow(), q = btn.getBoundingClientRect(), box = $(".fbp");
+      fb = { at: w, kind: null, mark: null, back: btn };
+      btn.setAttribute("aria-expanded", "true");
+      box.innerHTML = "<header><b>" + esc(T.fbBtn) + '</b><button type="button" data-fx aria-label="' + attr(T.close) + '">×</button></header><p class="at"><small>' + esc(T.fbHere) + "</small><b>" + esc(w.place) + '</b></p><p class="mk">' + esc(T.fbMark) + '</p><div class="ks">' +
+        Object.keys(T.fbKinds).map(function (k) { return '<button type="button" data-fk="' + k + '" aria-pressed="false">' + esc(T.fbKinds[k]) + "</button>"; }).join("") + '</div><textarea maxlength="1000" rows="2" placeholder="' + attr(T.fbPh) + '" aria-label="' + attr(T.fbPh) + '"></textarea><button type="button" class="go" data-fs>' + esc(T.fbSend) + '</button><p class="sf" role="status">' + esc(T.fbSafe) + "</p>";
+      box.hidden = false; box.setAttribute("aria-label", T.fbBtn);
+      box.style.top = Math.max(12, Math.min(q.bottom + 8, global.innerHeight - 380)) + "px";
+      box.style.left = Math.max(12, Math.min(q.right - 348, global.innerWidth - 360)) + "px";
+      (insp ? $(".ov") : $(".box")).classList.add("mking");
+      $("[data-fs]").focus({ preventScroll: true });
+    }
+    // 창이 열려 있는 동안 화면을 누르면 동작하지 않고 그 자리에 표시만 한다
+    root.addEventListener("click", function (e) {
+      if (!fb || fb.done || e.target.closest(".fbp") || e.target.closest("[data-fb]")) return;
+      var base = insp ? $(".dlg") : $(".box");
+      if (!base.contains(e.target)) { closeFb(); e.stopPropagation(); return; }
+      e.stopPropagation(); e.preventDefault();
+      var q = base.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top, el = e.target.closest("button,img,h4,p,li,td,span,em") || e.target;
+      var im = el.tagName === "IMG" ? el : null, bg = im && im.getBoundingClientRect();
+      fb.mark = { x: +(x / q.width * 100).toFixed(2), y: Math.round(y), text: nameOf(el), img: im ? (im.getAttribute("src") || "").split("/").pop().slice(0, 80) : null, imgAt: im ? [+((e.clientX - bg.left) / bg.width * 100).toFixed(1), +((e.clientY - bg.top) / bg.height * 100).toFixed(1)] : null };
+      $$(".fpin").forEach(function (n) { n.remove(); });
+      base.insertAdjacentHTML("beforeend", '<i class="fpin" style="left:' + x + "px;top:" + y + 'px"></i>');
+      var mk = $(".fbp .mk"); mk.textContent = T.fbMarked; mk.classList.add("on");
+    }, true);
+    root.addEventListener("pointerdown", function (e) { if (fb && !fb.done && !e.target.closest(".fbp")) e.stopPropagation(); }, true); // 표시하는 동안 끌기를 막는다
+    root.addEventListener("click", async function (e) {
+      var b = e.target.closest("button"), d = b && b.dataset;
+      if (!b) return;
+      if ("fb" in d) openFb(b);
+      else if ("fx" in d) { var back = fb && fb.back; closeFb(); if (back && back.isConnected) back.focus({ preventScroll: true }); }
+      else if (d.fk && fb) { fb.kind = fb.kind === d.fk ? null : d.fk; $$("[data-fk]").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.fk === fb.kind)); }); }
+      else if ("fs" in d && fb) {
+        b.disabled = true;
+        var me = fb, c = Object.assign({}, fb.at.context, { mark: fb.mark });
+        try {
+          var r = await req("POST", "/v1/opinion", { game_id: state.content.game.id, kind: fb.kind || undefined, note: $(".fbp textarea").value.trim() || undefined, place: fb.at.place, context: c, anonymous_key: isMember ? undefined : anonKey() });
+          if (fb !== me) return;
+          if (r.status !== 200) { $(".fbp .sf").textContent = r.status === 429 ? T.fbMany : T.fbFail; b.disabled = false; return; }
+          fb.done = 1; $$(".mking").forEach(function (x) { x.classList.remove("mking"); });
+          $(".fbp").innerHTML = '<p class="ok" role="status">' + esc(T.fbDone) + "</p>";
+          setTimeout(function () { if (fb === me) closeFb(); }, 2600);
+        } catch (err) { if (fb === me) { $(".fbp .sf").textContent = T.fbFail; b.disabled = false; } }
+      }
+    });
+    document.addEventListener("keydown", function (e) { if (fb && e.key === "Escape" && host.isConnected) { e.stopImmediatePropagation(); e.preventDefault(); closeFb(); } }, true);
+
+    // 받은 의견(context)대로 화면을 다시 만든다 (관리 페이지 RuleMaster.replay)
+    // context 는 누구나 보낼 수 있는 값이라 정해진 모양의 숫자와 이름만 쓴다
+    function replayAt(raw) {
+      var num = function (v) { return typeof v === "number" && isFinite(v) ? v : null; }, one = function (v, L) { return L.indexOf(v) >= 0 ? v : null; }, id = function (v) { return typeof v === "string" && /^[\w-]{1,80}$/.test(v) ? v : null; };
+      var c = { card: id(raw.card), side: num(raw.side) || 0, chapter: id(raw.chapter), step: num(raw.step) || 0, gal: id(raw.gal) };
+      state.tab = one(raw.tab, SECTIONS.map(function (x) { return x.key; })) || state.tab;
+      state.view = one(raw.view, ["turn", "end", "all"]); state.tag = num(raw.tag); state.count = id(raw.count);
+      if (num(raw.pin) !== null) c.pin = raw.pin;
+      if (num(raw.read) !== null) c.read = raw.read;
+      if (raw.insp && id(raw.insp.code)) c.insp = { code: raw.insp.code, tab: one(raw.insp.tab, ["spec", "rules", "src"]) || "spec", kind: id(raw.insp.kind) || "all" };
+      if (raw.mark && num(raw.mark.x) !== null && num(raw.mark.y) !== null) c.mark = { x: raw.mark.x, y: raw.mark.y };
+      var rl = raw.rail, n5 = rl && ui().rail && ui().rail.acts.length;
+      if (n5 && Array.isArray(rl.order) && rl.order.length === n5 && rl.order.every(function (i) { return num(i) !== null && i >= 0 && i < n5; })) c.rail = { order: rl.order.slice(), act: num(rl.act) !== null && rl.act >= 0 && rl.act < n5 ? rl.act : null, x: num(rl.x) || 0, step: num(rl.step) || 0, brk: num(rl.brk) || 0, used: num(rl.used) || 0 };
+      c.log = Array.isArray(raw.log) ? raw.log.filter(function (o) { return Array.isArray(o) && (o[0] === "c" ? Array.isArray(o[1]) && num(o[1][0]) !== null && num(o[1][1]) !== null : one(o[0], ["act", "out", "n", "p", "b"]) && (o[1] === undefined || num(o[1]) !== null)); }) : [];
+      state.openCard = c.card || null; state.side = c.side || 0; state.rail = c.rail || null; state.play = null; state.pin = c.pin === undefined ? null : c.pin;
+      if (c.read !== undefined) { var at = chapters().map(function (x) { return x.id; }).indexOf(c.chapter); state.read[state.tab] = at < 0 ? c.read : at; state.steps[c.chapter] = c.step || 0; state.galPick = c.gal || null; }
+      renderTabs(); renderPanel();
+      (state.play && c.log || []).forEach(function (o) {
+        if (o[0] === "act" || o[0] === "out") playGo(o[0], o[1], true); else if (o[0] === "n") playNext(); else if (o[0] === "p") playPick(o[1]);
+        else if (o[0] === "c") state.play.chose = o[1]; else if (o[0] === "b") { state.play.act = null; state.play.path = []; drawTry(); }
+      });
+      if (c.insp && state.content.assets[c.insp.code]) { inspect(c.insp.code); insp.tab = c.insp.tab; insp.kind = c.insp.kind; drawInspector(); }
+      if (c.mark) setTimeout(function () { var b = c.insp ? $(".dlg") : $(".box"), n = b.getBoundingClientRect(); b.insertAdjacentHTML("beforeend", '<i class="fpin" style="left:' + c.mark.x / 100 * n.width + "px;top:" + c.mark.y + 'px"></i>'); }, 60);
+    }
+
     // 함께 쓸 확장 칩: 이용자가 직접 켜고 끈다
     function renderExp(body) {
       var box = $(".exp"), avail = body.available_expansions || [], on = {};
@@ -1882,7 +2097,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       load();
     });
 
-    async function load() {
+    async function load(given) {
       renderTabs();
       if (!isMember && !opts.widgetKey) {
         state.error = lang === "en" ? "Widget key is missing." : "위젯 키가 없습니다. 관리 페이지 고객사 탭에서 만든 위젯 키(rmw_...)를 넣어 주세요.";
@@ -1891,7 +2106,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       }
       state.error = null;
       try {
-        var r = await req("GET", "/v1/content?" + gameQuery());
+        var r = given && given.sections ? { status: 200, body: given } : await req("GET", "/v1/content?" + gameQuery());
         if (r.status === 400 && state.expSel && !state.picked) { // 기억해 둔 확장이 더는 안 맞으면 고객사 기본값으로
           state.expSel = null;
           try { localStorage.removeItem(expKey); } catch (e) { /* 무시 */ }
@@ -1910,6 +2125,10 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
           var a = r.body.assets[k];
           if (a && /^\/v1\/image\//.test(a.image_url || "")) a.image_url = api + a.image_url;
         });
+        // 규칙서 그림에 따로 없던 작은 말들(ui.parts)을 구성물로 넣는다
+        var extraParts = {};
+        (ui().parts || []).forEach(function (p) { if (pic(p.img)) extraParts[p.code] = { title: p.name, desc: p.text, category: p.kind || "token", words: p.words, image_url: pic(p.img) }; });
+        r.body.assets = Object.assign(extraParts, r.body.assets);
         $(".title").textContent = r.body.game.title;
         if (ui().felt) host.style.setProperty("--rm-felt", ui().felt); else host.style.removeProperty("--rm-felt");
         if (!opts.accent && ui().accent) host.style.setProperty("--rm-accent", ui().accent);
@@ -2112,6 +2331,10 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       root.querySelectorAll("[data-report],[data-rel]").forEach(function (b) { b.disabled = true; });
       return { reload: function () {}, setGame: function () {} };
     }
+    if (opts.replay) { // 서버에 묻지 않고 받은 내용으로 의견 보낸 사람이 보던 화면을 그린다
+      load(opts.replay.content).then(function () { replayAt(opts.replay.context); if (opts.replay.done) opts.replay.done(whereNow()); });
+      return { reload: function () {}, setGame: function () {} };
+    }
     load();
     return {
       reload: load,
@@ -2131,5 +2354,9 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.6.2", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  // 관리 페이지: 의견 보낸 사람이 보던 화면. content = GET /v1/content 와 같은 모양, context = 의견에 담긴 것
+  function replay(target, content, context, o) {
+    return mount(target, Object.assign({ api: "about:blank", widgetKey: "replay", expansionPicker: false, wikiEdit: false }, o || {}, { gameId: content.game.id, replay: { content: content, context: context || {}, done: o && o.done } }));
+  }
+  global.RuleMaster = { mount: mount, previewCard: previewCard, replay: replay, version: "2.7.1", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);
