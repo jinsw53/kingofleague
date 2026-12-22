@@ -34,7 +34,7 @@
       all: "전체", askPh: "이럴 땐 어떻게 돼요? 예) ", prev: "이전", next: "다음", close: "닫기", bigger: "크게", smaller: "작게",
       players: "인원수", nPlayers: "인", whole: "전체 보기", start: "게임 시작", tableAlt: "준비가 끝난 테이블", pinHint: "내 테이블과 맞춰 보고, 번호를 눌러 보세요.",
       pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "규칙·Q&A", seenIn: "이 구성물이 나오는 글",
-      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", confusing: "헷갈리는 상황",
+      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", short: "{k} {n} 모자람", confusing: "헷갈리는 상황",
       noMatch: "맞는 답이 아직 없어요.", noMatch2: "질문하기를 누르면 규칙을 찾아 바로 답해 드려요.",
       ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
       empty: "아직 정리된 내용이 없습니다.", loading: "불러오는 중…", thinking: "규칙을 찾아보는 중…",
@@ -56,7 +56,7 @@
       all: "All", askPh: "What happens when…? e.g. ", prev: "Previous", next: "Next", close: "Close", bigger: "Zoom in", smaller: "Zoom out",
       players: "Players", nPlayers: "P", whole: "Whole table", start: "Start playing", tableAlt: "Finished setup", pinHint: "Compare with your table and tap a number.",
       pinSome: "{n} of {a} checked.", pinAll: "All checked.", howto: "Full setup", parts: "View component", part: "Component", rulesQa: "Rules & Q&A", seenIn: "Pages with this component",
-      kCard: "Cards", kBoard: "Boards", kToken: "Tokens & tiles", myTurn: "Try a turn", gameEnd: "Game end & scoring", allRules: "All rules", reset: "Reset", confusing: "Often confused",
+      kCard: "Cards", kBoard: "Boards", kToken: "Tokens & tiles", myTurn: "Try a turn", gameEnd: "Game end & scoring", allRules: "All rules", reset: "Reset", again: "Start over", other: "Pick another action", next: "Next", doIt: "Do this", short: "{n} {k} short", confusing: "Often confused",
       noMatch: "No saved ruling yet.", noMatch2: "Press Ask to get an answer from the rules.",
       ask: "Ask", placeholder: "Describe the situation. e.g. Can I play a temperature card when it is maxed?",
       empty: "Nothing here yet.", loading: "Loading…", thinking: "Checking the rules…",
@@ -243,6 +243,10 @@
     ".sd{background:var(--rm-bg);color:var(--rm-fg);padding:14px 22px;overflow-y:auto;position:relative}.sd .x{position:absolute;right:10px;top:12px}.sd .trk{margin:0 44px 16px 0}.sd p{margin:0 0 12px}.sd dl{margin:0 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px}.sd dt,.sd dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rm-line)}.sd dt{color:var(--rm-muted)}.sd dd{font-weight:600}.sd ol{margin:0;padding:0;list-style:none}.sd ol li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rm-line);line-height:1.45}.sd ol i{flex:none;font-style:normal;font-weight:750;color:var(--rm-accent);min-width:20px}",
     ".film{grid-column:1/-1;background:#0a1c1e;padding:10px 16px 12px;min-width:0}.film .trk{background:#ffffff14;margin-bottom:8px}.film .trk button{color:#c3d3d1;min-height:36px}.film .trk b{background:#ffffff22}.film .trk [aria-pressed=true]{background:#fff;color:#16201f}.film .trk [aria-pressed=true] b{background:#e7e3f7;color:#4b2ba6}",
     ".reel{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff44 transparent}.reel button{border:0;background:none;flex:none;width:112px;padding:6px;border-radius:10px;color:#c3d3d1;font-size:13px;line-height:1.3;cursor:pointer}.reel span{display:grid;place-items:center;height:60px;margin-bottom:4px}.reel img{max-width:100%;max-height:60px;border-radius:4px}.reel [aria-current=true]{background:#ffffff22;color:#fff;font-weight:700;box-shadow:inset 0 0 0 2px #a88bff}",
+    ".tray{scroll-margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 8px;max-width:1000px;margin:0 auto 14px;padding:0;list-style:none}.tray li{display:flex;align-items:center;gap:7px;position:relative;background:#0a1516b8;color:#fff;border-radius:8px;padding:5px 11px 5px 6px;font-size:14px;line-height:1.2}.tray li>span:first-child:not(.v){padding-left:5px}.tray img{height:24px;max-width:34px;object-fit:contain}.tray b{font-size:18px;font-variant-numeric:tabular-nums}.tray .up{animation:up .9s}.tray .dn{animation:dn .9s}.tray i{position:absolute;right:8px;top:-15px;font-style:normal;font-weight:700;font-size:15px;opacity:0;animation:pop 1.6s}@keyframes up{25%{background:#1f8a4c}}@keyframes dn{25%{background:#b8431f}}@keyframes pop{15%{opacity:1;transform:none}0%,100%{opacity:0;transform:translateY(8px)}70%{opacity:1}}",
+    ".pl{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;max-width:1000px;margin:auto}.eye{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1.36;background:#0004}.eye>div{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,.05,.2,1)}.eye>div>img:first-child{display:block;width:100%;height:100%;border-radius:4px}.eye .put{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #0009)}.eye .put.new{animation:drop .7s .55s both cubic-bezier(.3,.9,.4,1.15)}@keyframes drop{0%{opacity:0;transform:translate(-50%,-130%) scale(1.5)}}.eye .ring{position:absolute;border:3px solid var(--rm-pin);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 0 18px #000a;animation:ring 1.5s infinite}@keyframes ring{50%{box-shadow:0 0 0 7px #fff5,0 0 18px #000a}}",
+    ".pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}.many{grid-template-columns:repeat(3,minmax(0,1fr))}.many .pc img{height:70px}.pc{border:0;background:none;color:#fff;cursor:pointer;padding:4px;display:grid;gap:6px;justify-items:center;align-content:end;font-weight:650;font-size:14.5px;line-height:1.25;border-radius:10px;transition:transform .2s,opacity .25s}.pc img{height:84px;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0008)}.pc:hover{transform:translateY(-3px)}.pc small{display:block;font-weight:450;font-size:12.5px;color:#fffc}.pc.no img{opacity:.45}.pc[aria-pressed=true]{background:#ffffff24}.busy .pc:not([aria-pressed=true]){opacity:.45}.pc:focus-visible{outline-color:#fff}.pks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.pks button{border:1.5px solid var(--rm-line);background:var(--rm-bg);color:inherit;border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600;text-align:left}.pks button:hover:not(:disabled){border-color:var(--rm-fg)}.pks button:disabled{opacity:.5;cursor:default}.pks small{display:block;font-weight:450;color:var(--rm-muted)}.outs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}",
+    "@container (max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}.pcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.pcs.busy{display:none}.pc img{height:58px}.pc{font-size:13px}.tray li{padding:4px 9px 4px 5px;font-size:13px}.tray b{font-size:16px}}@media (prefers-reduced-motion:reduce){.eye *,.tray *{animation:none!important;transition:none!important}}",
     "@container (max-width:640px){.head{padding:6px 16px 0}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
     "@media (max-width:760px){.ov{grid-template:34% minmax(0,1fr) auto/minmax(0,1fr)}.vw h4{left:16px;top:12px;font-size:19px}.vw img{max-height:66%;margin-top:26px}.zm{right:10px;bottom:10px}.sd{padding:10px 16px}.film{padding:8px 10px}}",
     "@media (prefers-reduced-motion:reduce){*{transition:none!important}}",
@@ -810,7 +814,7 @@
     if (opts.theme) host.setAttribute("data-theme", opts.theme);
 
     var state = { tab: opts.startTab || "setup", content: null, error: null, steps: {}, answerScene: null, answerStep: 0,
-      read: {}, count: null, pin: null, seen: {}, pan: 0, view: null, rail: null, tag: null, openCard: null, galPick: null };
+      read: {}, count: null, pin: null, seen: {}, pan: 0, view: null, rail: null, play: null, tag: null, openCard: null, galPick: null };
     // 이용자가 고른 확장(룰 마스터 ID). null 이면 고객사가 넘긴 expansionIds 를 쓴다
     var picker = opts.expansionPicker !== false;
     var wikiEditOn = opts.wikiEdit !== false;
@@ -878,7 +882,7 @@
     if (typeof ResizeObserver !== "undefined") {
       new ResizeObserver(function () {
         var n = narrow();
-        if (wasNarrow !== null && n !== wasNarrow && state.content) renderPanel(); else fitStage();
+        if (wasNarrow !== null && n !== wasNarrow && state.content) renderPanel(); else { fitStage(); if (state.play && $(".eye")) drawCam(true); }
         wasNarrow = n;
       }).observe(host);
     }
@@ -1045,12 +1049,13 @@
     // ui.end  = 게임 끝 한눈에: { tab, img, title, text: [], path: [[제목, 설명]], more: { title, list } }
     function playHtml() {
       var u = ui(), v = [];
-      if (u.rail) v.push(["turn", T.myTurn]);
+      if (u.rail || u.play) v.push(["turn", T.myTurn]);
       if (u.end) v.push(["end", u.end.tab || T.gameEnd]);
       if (v.length) v.push(["all", T.allRules]);
       if (!state.view || !v.some(function (x) { return x[0] === state.view; })) state.view = v.length ? v[0][0] : "all";
-      return (v.length ? '<div class="bar"><div class="sx"><div class="trk" role="group">' + v.map(function (x) { return '<button type="button" data-view="' + x[0] + '" aria-pressed="' + (x[0] === state.view) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>" + (state.view === "turn" ? '<button type="button" class="lk" data-reset>' + esc(T.reset) + "</button>" : "") + "</div>" : "") +
-        (state.view === "turn" ? '<ol class="loop"></ol><div class="felt"><div class="rail"></div><div class="brk"></div></div><div class="res"></div>' :
+      return (v.length ? '<div class="bar"><div class="sx"><div class="trk" role="group">' + v.map(function (x) { return '<button type="button" data-view="' + x[0] + '" aria-pressed="' + (x[0] === state.view) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>" + (state.view === "turn" ? '<button type="button" class="lk" data-reset>' + esc(u.play ? T.again : T.reset) + "</button>" : "") + "</div>" : "") +
+        (state.view === "turn" && u.play ? '<ol class="loop"></ol><div class="felt" style="overflow:visible"><ul class="tray"></ul><div class="pl"><div class="eye"><div></div></div><div class="pcs"></div></div></div><div class="res"></div>' :
+          state.view === "turn" ? '<ol class="loop"></ol><div class="felt"><div class="rail"></div><div class="brk"></div></div><div class="res"></div>' :
           state.view === "end" ? '<div class="endv"></div>' : u.turn ? '<ol class="loop" style="padding-top:12px"></ol>' : "");
     }
     function drawPlay() {
@@ -1064,6 +1069,7 @@
           (e.more ? '<div class="six"><h4>' + esc(e.more.title) + "</h4><ol>" + e.more.list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol></div>" : "");
         return;
       }
+      if (u.play) { if (!state.play) playStart(); drawTry(true); return; }
       var r = u.rail, w = 100 / r.slots;
       if (!state.rail) state.rail = { order: r.order.slice(), act: null, x: 0, step: 0, brk: 0, used: 0 };
       $(".rail").innerHTML = r.order.map(function (_, i) { return '<div class="slot" style="left:' + (0.8 + i * (w - 0.1)) + "%;width:" + (w - 1.6) + '%"><b>' + (i + 1) + "</b></div>"; }).join("") +
@@ -1115,6 +1121,113 @@
       } else if (s.step === 3) { s.step = 4; s.brk = Math.min(tk.len, s.brk + (a.brk === "x" ? s.used : a.brk || 0)); }
       else { s.act = null; s.x = 0; s.step = 0; if (s.brk === tk.len) s.brk = 0; }
       drawRail();
+    }
+
+    // ui.play = 판 위에서 한 차례 해 보기 (모양은 widget/README.md '차례 해 보기')
+    //   판(board) 그림 위를 카메라가 옮겨 다니고, 수치판(counts)이 행동마다 바뀐다
+    function playStart() {
+      var v = {};
+      ui().play.counts.forEach(function (c) { v[c.k] = c.v; });
+      state.play = { v: v, diff: {}, act: null, out: null, path: [], i: 0, puts: (ui().play.puts || []).slice(), fresh: 0 };
+    }
+    // 수치 하나가 얼마나 바뀌나: 숫자이거나 "tr+mp" 처럼 다른 수치의 합
+    function amount(d, v) { return typeof d === "number" ? d : String(d).split("+").reduce(function (n, k) { return n + (k in v ? v[k] : +k || 0); }, 0); }
+    function applyStep(st, v) {
+      var o = {}, k; for (k in v) o[k] = v[k];
+      for (k in st.d || {}) o[k] = v[k] + amount(st.d[k], v);
+      for (k in st.set || {}) o[k] = st.set[k];
+      ui().play.counts.forEach(function (c) { if (c.max !== undefined && o[c.k] > c.max) o[c.k] = c.max; });
+      return o;
+    }
+    // 이 단계들을 끝까지 할 수 있나. 못 하면 모자란 것 { k, n }. 고르는 단계는 하나라도 되면 된다
+    function lacking(steps, v) {
+      for (var i = 0; i < steps.length; i++) {
+        var was = v; v = applyStep(steps[i], v);
+        for (var k in v) if (v[k] < 0 && v[k] < was[k]) return { k: k, n: -v[k] };
+        if (steps[i].pick) {
+          var all = steps[i].pick.map(function (o) { return lacking([o], v); });
+          if (all.every(Boolean)) return all[0];
+        }
+      }
+      return null;
+    }
+    function lackText(l) { var c = ui().play.counts.filter(function (x) { return x.k === l.k; })[0]; return c.spent ? c.spent : l.k === ui().play.per ? ui().play.spent : T.short.replace("{k}", c.name).replace("{n}", l.n); }
+    function costText(steps) { // 고르기 전에 보이는 비용
+      var u = ui().play, out = [];
+      steps.forEach(function (st) { for (var k in st.d || {}) if (st.d[k] < 0 && k !== u.per && !u.counts.filter(function (c) { return c.k === k; })[0].spent) out.push(u.counts.filter(function (c) { return c.k === k; })[0].name + " " + -st.d[k]); });
+      return out.join(", ");
+    }
+    function enterStep() {
+      var s = state.play, st = s.path[s.i], was = s.v;
+      s.v = applyStep(st, was); s.diff = {}; s.fresh = 0; s.spot = null;
+      for (var k in s.v) if (s.v[k] !== was[k]) s.diff[k] = s.v[k] - was[k];
+      (st.put || []).forEach(function (p) { // 같은 말을 또 놓으면 다음 자리(ats)에
+        var n = s.puts.filter(function (x) { return x.img === p.img; }).length, at = p.ats ? p.ats[n % p.ats.length] : p.at;
+        s.puts.push({ img: p.img, on: p.on || st.img, w: p.w, at: at }); s.fresh++; s.spot = at;
+      });
+    }
+    function playGo(kind, i) { // 행동(act) 이나 차례 끝(out) 고르기
+      var s = state.play;
+      s[kind] = i; s[kind === "act" ? "out" : "act"] = null; s.path = ui().play[kind === "act" ? "acts" : "outs"][i].steps.slice(); s.i = 0; s.diff = {}; s.fresh = 0;
+      if (kind === "out") enterStep();
+      drawTry(); bringRes();
+    }
+    function playNext() {
+      var s = state.play;
+      if (s.i < s.path.length - 1) { s.i++; enterStep(); } else { s.act = s.out = null; s.path = []; s.i = 0; s.diff = {}; s.fresh = 0; }
+      drawTry(); bringRes();
+    }
+    function playPick(n) {
+      var s = state.play, st = s.path[s.i];
+      s.path.splice(s.i + 1, 0, st.pick[n]); s.i++; enterStep(); drawTry(); bringRes();
+    }
+    function bringRes() { if (narrow()) $(".tray").scrollIntoView({ block: "start", behavior: "smooth" }); }
+    function drawCam(first) {
+      var u = ui().play, s = state.play, st = s.path[s.i] || {}, code = st.img || u.board, cam = $(".eye"), box = cam.firstChild, src = pic(code);
+      var im = box.querySelector("img"), view = !st.at && !st.z && !st.img && u.view || {}, at0 = st.at || (s.fresh ? s.spot : null);
+      if (!im || im.getAttribute("src") !== src) {
+        box.style.transition = "none"; box.innerHTML = '<img src="' + attr(src) + '" alt="">'; im = box.firstChild;
+      } else if (first) box.style.transition = "none";
+      $$(".put,.ring").forEach(function (e) { e.remove(); });
+      var html = "", n = s.puts.length;
+      s.puts.forEach(function (p, i) { if ((p.on || u.board) === code) html += '<img class="put' + (i >= n - s.fresh ? " new" : "") + '" src="' + attr(pic(p.img)) + '" alt="" style="left:' + p.at[0] + "%;top:" + p.at[1] + "%;width:" + p.w + '%">'; });
+      if (at0 && st.ring !== 0) html += '<span class="ring" style="left:' + at0[0] + "%;top:" + at0[1] + "%;width:" + (st.ring || 9) + '%;aspect-ratio:1"></span>';
+      box.insertAdjacentHTML("beforeend", html);
+      var place = function () {
+        if (!im.naturalWidth || !im.isConnected) return;
+        var W = cam.clientWidth, H = cam.clientHeight, q = im.naturalWidth / im.naturalHeight, w = Math.min(W, H * q), h = w / q, z = st.z || view.z || 1, at = at0 || view.at || [50, 50];
+        var pos = function (V, size, c) { return size * z <= V ? (V - size * z) / 2 : Math.min(0, Math.max(V - size * z, V / 2 - size * z * c / 100)); };
+        box.style.width = w + "px"; box.style.height = h + "px";
+        box.style.transform = "translate(" + pos(W, w, at[0]) + "px," + pos(H, h, at[1]) + "px) scale(" + z + ")";
+        requestAnimationFrame(function () { box.style.transition = ""; });
+      };
+      if (im.complete) place(); else im.onload = place;
+    }
+    function drawTry(first) {
+      var u = ui().play, s = state.play, st = s.path[s.i], busy = !!st, cur = s.act !== null ? u.acts[s.act] : null, last = s.i === s.path.length - 1;
+      $(".loop").innerHTML = u.loop.map(function (t, i) { var at = !busy ? 0 : st.l !== undefined ? st.l : s.out !== null ? 2 : 1; return '<li class="' + (i < at ? "done" : i === at ? "now" : "") + '">' + esc(t) + "</li>"; }).join("");
+      $(".tray").innerHTML = u.counts.filter(function (c) { return !c.hide; }).map(function (c) {
+        var d = s.diff[c.k], show = c.show ? c.show[s.v[c.k]] : s.v[c.k];
+        return '<li class="' + (d ? (d > 0 ? "up" : "dn") : "") + '">' + (c.img ? '<img src="' + attr(pic(c.img)) + '" alt="">' : "") + "<span>" + esc(c.name) + "</span><b>" + esc(show) + "</b>" + (d ? "<i>" + (d > 0 ? "+" : "−") + Math.abs(d) + "</i>" : "") + "</li>";
+      }).join("");
+      drawCam(first);
+      var pcs = $(".pcs"); pcs.classList.toggle("busy", busy); pcs.classList.toggle("many", u.acts.length > 6);
+      pcs.innerHTML = u.acts.map(function (a, i) {
+        var l = i === s.act && s.i ? null : lacking(a.steps, s.v);
+        return '<button type="button" class="pc' + (l && !busy ? " no" : "") + '" data-play="' + i + '" aria-pressed="' + (s.act === i) + '"' + (busy && s.i ? " disabled" : "") + '><img src="' + attr(pic(a.img)) + '" alt=""><span>' + esc(a.name) + "<small>" + esc(l && !busy ? lackText(l) : a.sub || costText(a.steps)) + "</small></span></button>";
+      }).join("");
+      var box = $(".res"), side = function (name, rules, tags) { var q = hasCards() ? railCards(tags || []) : ""; return "<div>" + (rules ? "<h5>" + esc(name) + "</h5><ul>" + rules.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") + (q ? "<h5>" + esc(T.confusing) + "</h5>" + q : "") + "</div>"; };
+      if (!busy) {
+        var none = u.per && s.v[u.per] < 1, t = none ? u.done : u.intro;
+        box.innerHTML = '<div aria-live="polite"><h4>' + esc(t[0]) + "</h4><p>" + esc(t[1]) + '</p><div class="outs">' + u.outs.map(function (o, i) { for (var k in o.unless || {}) if (s.v[k] === o.unless[k]) return ""; return '<button type="button" class="' + (none && !i ? "go" : "lk") + '" data-out="' + i + '">' + esc(o.name) + "</button>"; }).join("") + "</div></div>" + side(u.sideName || T.myTurn, u.rules, u.introTags);
+        return;
+      }
+      var owner = cur || u.outs[s.out], lack = cur && !s.i ? lacking(s.path, s.v) : null;
+      box.innerHTML = '<div aria-live="polite"><h4>' + esc(st.h) + "</h4>" + (st.p ? "<p>" + esc(st.p) + "</p>" : "") +
+        (st.pick ? '<div class="pks">' + st.pick.map(function (o, i) { var l = lacking([o], s.v), c = costText([o]); return '<button type="button" data-ppick="' + i + '"' + (l ? " disabled" : "") + ">" + esc(o.name) + (l || c ? "<small>" + esc(l ? lackText(l) : c) + "</small>" : "") + "</button>"; }).join("") + "</div>" : "") +
+        '<div class="ctl">' + (st.pick ? "" : '<button type="button" class="go" data-pnext' + (lack ? " disabled" : "") + ">" + esc(lack ? lackText(lack) : st.btn || (cur && !s.i ? T.doIt : last ? u.back : T.next)) + "</button>") +
+        (cur && !s.i ? '<button type="button" class="lk" data-pback>' + esc(T.other) + "</button>" : "") +
+        (owner.asset ? '<button type="button" class="lk" data-asset="' + attr(owner.asset) + '">' + esc(T.parts) + "</button>" : "") + "</div></div>" + side(owner.name, owner.rules, owner.tags);
     }
 
     // ------------------------------------------------ 헷갈리는 규칙: 판정이 먼저 보이는 목록
@@ -1370,7 +1483,12 @@
       else if (d.read) readAt(+d.read, narrow() || !b.closest(".rl"));
       else if (d.gal) { state.galPick = d.gal; redrawScene(b); }
       else if (d.view) { state.view = d.view; renderPanel(); }
-      else if ("reset" in d) { state.rail = null; drawPlay(); }
+      else if ("reset" in d) { state.rail = state.play = null; drawPlay(); }
+      else if (d.play) playGo("act", +d.play);
+      else if (d.out) playGo("out", +d.out);
+      else if (d.ppick) playPick(+d.ppick);
+      else if ("pnext" in d) playNext();
+      else if ("pback" in d) { state.play.act = null; state.play.path = []; drawTry(); }
       else if (d.turn) { var i = chapters().map(function (c) { return c.game_id === state.content.game.id ? c.step_order : -1; }).indexOf(+d.turn); if (i >= 0) readAt(i); }
       else if (d.act) { var s = state.rail; s.act = +d.act; s.x = 0; s.step = 1; drawRail(); }
       else if (d.x) { state.rail.x += +d.x; drawRail(); }
@@ -1681,7 +1799,7 @@
         if (g.api) api = String(g.api).replace(/\/$/, "");
         if (g.token) token = g.token;
         closeInspector();
-        state.content = null; state.error = null; state.steps = {}; state.read = {}; state.pin = null; state.seen = {}; state.rail = null; state.view = null; state.tag = null; state.openCard = null;
+        state.content = null; state.error = null; state.steps = {}; state.read = {}; state.pin = null; state.seen = {}; state.rail = null; state.play = null; state.view = null; state.tag = null; state.openCard = null;
         $(".out").innerHTML = ""; $("textarea").value = ""; load();
       },
     };
