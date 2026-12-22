@@ -1247,14 +1247,15 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     }
     function enterStep() {
       var s = state.play, st = s.path[s.i], was = s.v;
-      s.v = applyStep(st, was); s.diff = {}; s.fresh = 0; s.spot = null;
+      if (s.act !== null && s.i === 1) s.v = applyStep(s.path[0], was); // 첫 단계는 미리 보기라, 넘어올 때 비용을 낸다
+      s.v = applyStep(st, s.v); s.diff = {}; s.fresh = 0; s.spot = null;
       for (var k in s.v) if (s.v[k] !== was[k]) s.diff[k] = s.v[k] - was[k];
       if (st.wipe) s.puts = (ui().play.puts || []).slice(); // 말을 모두 거둔다
       (st.off || []).forEach(function (p) { // 그 자리의 말을 치운다
         for (var i = s.puts.length - 1, n = p.n || 1; i >= 0 && n; i--) if (s.puts[i].img === p.img && Math.abs(s.puts[i].at[0] - p.at[0]) + Math.abs(s.puts[i].at[1] - p.at[1]) < (p.r || 5)) { s.puts.splice(i, 1); n--; }
       });
-      (st.put || []).forEach(function (p) { // 같은 말을 또 놓으면 다음 자리(ats)에
-        var at = s.chose || freeAts(p)[0];
+      (st.put || []).forEach(function (p, i) { // 같은 말을 또 놓으면 다음 자리(ats)에
+        var at = !i && s.chose || freeAts(p)[0];
         if (p.move) s.puts = s.puts.filter(function (x) { return x.img !== p.img; }); // 하나뿐인 말은 옮긴다
         s.puts.push({ img: p.img, on: p.on || st.img, w: p.w, at: at }); s.fresh++; s.spot = at;
       });
@@ -1269,12 +1270,12 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     //   { at, w 폭 %, tag 이름표, img 놓을 말, pick 고르기 번호(없으면 다음 단계), no: [제목, 설명] 이면 안 되는 이유 }
     function playSpots() {
       var u = ui().play, s = state.play, st = s.path[s.i], out = [], on = st && (st.img || u.board);
-      if (!st || s.act === null) return out;
+      if (!st || s.act === null && !st.pick) return out;
       var from = function (o, pick, tag, no) {
         if (o.spot === 0) return;
         var p = (o.put || []).filter(function (x) { return (x.on || o.img || u.board) === on; })[0];
-        if (p) (o.one ? freeAts(p).slice(0, 1) : freeAts(p)).forEach(function (at) { out.push({ at: at, w: o.sw || p.w * 1.2, tag: tag, img: p.img, pick: pick, no: no }); });
-        else if (o.at && (o.img || u.board) === on && o.ring !== 0) out.push({ at: o.at, w: o.sw || Math.min(o.ring || 6, 9), tag: tag, pick: pick, no: no });
+        if (p) (o.one ? freeAts(p).slice(0, 1) : freeAts(p)).forEach(function (at) { out.push({ at: at, w: o.sw || p.w * 1.2, tag: tag, img: p.img, pick: pick, no: no, quiet: o.quiet }); });
+        else if (o.at && (o.img || u.board) === on && o.ring !== 0) out.push({ at: o.at, w: o.sw || Math.min(o.ring || 6, 9), tag: tag, pick: pick, no: no, quiet: o.quiet });
       };
       if (st.pick) {
         st.pick.forEach(function (o, i) { if (!fits(o, s.v)) return; var l = lacking([o], s.v), c = costText([o]); from(o, i, o.tag || o.name, l ? [lackText(l), o.name + (c ? ": " + c : "")] : null); });
@@ -1430,7 +1431,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       var owner = cur || u.outs[s.out], lack = cur && !s.i ? lacking(s.path, s.v) : null, sp = playSpots(), good = sp.filter(function (q) { return !q.no; });
       // 판 위에 자리가 없는 선택만 단추로 보인다
       var rest = (st.pick || []).map(function (o, i) { return !fits(o, s.v) || sp.some(function (q) { return q.pick === i; }) ? "" : pickBtn(o, i); }).join("");
-      say.innerHTML = '<div aria-live="polite"><h4>' + esc(s.bad ? s.bad[0] : st.h) + "</h4>" + (s.bad || st.p ? "<p>" + esc(s.bad ? s.bad[1] : st.p) + "</p>" : "") + (good.length && !s.bad ? '<p class="tap">' + esc(st.pick ? T.tapSpot : T.tapNext) + "</p>" : "") + "</div>" +
+      say.innerHTML = '<div aria-live="polite"><h4>' + esc(s.bad ? s.bad[0] : st.h) + "</h4>" + (s.bad || st.p ? "<p>" + esc(s.bad ? s.bad[1] : st.p) + "</p>" : "") + (good.length && !s.bad ? '<p class="tap">' + esc(st.pick ? T.tapSpot : T.tapNext) + "</p>" : !s.bad && st.pick && lack ? '<p class="tap">' + esc(lackText(lack)) + "</p>" : "") + "</div>" +
         '<div class="ctl">' + (cur && !s.i ? '<button type="button" class="lk" data-pback>' + esc(T.other) + "</button>" : "") +
         (st.pick ? "" : '<button type="button" class="go" data-pnext' + (lack ? " disabled" : "") + ">" + esc(lack ? lackText(lack) : st.btn || (cur && !s.i ? T.doIt : last ? u.back : T.next)) + "</button>") + "</div>" +
         (rest ? '<div class="pks">' + rest + "</div>" : "");
@@ -2092,5 +2093,5 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.4.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.5.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);
