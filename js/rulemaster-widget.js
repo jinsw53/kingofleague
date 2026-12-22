@@ -34,7 +34,7 @@
       all: "전체", askPh: "이럴 땐 어떻게 돼요? 예) ", prev: "이전", next: "다음", close: "닫기", bigger: "크게", smaller: "작게",
       players: "인원수", nPlayers: "인", whole: "전체 보기", start: "게임 시작", tableAlt: "준비가 끝난 테이블", pinHint: "내 테이블과 맞춰 보고, 번호를 눌러 보세요.",
       pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "연관 규칙·Q&A", spec: "구성물 스펙", srcTab: "출처", ruleCh: "연관 규칙", qna: "헷갈리는 질문", tagsT: "태그", full: "전체 화면", nParts: "구성물 {n}개", nRules: "규칙 {n}", srcOf: "이 구성물의 규칙과 답을 확인한 자료예요.",
-      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", short: "{k} {n} 모자람", confusing: "헷갈리는 상황",
+      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", tapSpot: "빛나는 곳을 누르거나, 말을 끌어다 놓으세요.", tapNext: "빛나는 곳을 누르면 바로 합니다.", short: "{k} {n} 모자람", confusing: "헷갈리는 상황",
       noMatch: "맞는 답이 아직 없어요.", noMatch2: "질문하기를 누르면 규칙을 찾아 바로 답해 드려요.",
       ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
       empty: "아직 정리된 내용이 없습니다.", loading: "불러오는 중…", thinking: "규칙을 찾아보는 중…",
@@ -56,7 +56,7 @@
       all: "All", askPh: "What happens when…? e.g. ", prev: "Previous", next: "Next", close: "Close", bigger: "Zoom in", smaller: "Zoom out",
       players: "Players", nPlayers: "P", whole: "Whole table", start: "Start playing", tableAlt: "Finished setup", pinHint: "Compare with your table and tap a number.",
       pinSome: "{n} of {a} checked.", pinAll: "All checked.", howto: "Full setup", parts: "View component", part: "Component", rulesQa: "Rules & Q&A", spec: "Specs", srcTab: "Sources", ruleCh: "Related rules", qna: "Q&A", tagsT: "Tags", full: "Full screen", nParts: "{n} components", nRules: "{n} rules", srcOf: "Where these rules and answers come from.",
-      kCard: "Cards", kBoard: "Boards", kToken: "Tokens & tiles", myTurn: "Try a turn", gameEnd: "Game end & scoring", allRules: "All rules", reset: "Reset", again: "Start over", other: "Pick another action", next: "Next", doIt: "Do this", short: "{n} {k} short", confusing: "Often confused",
+      kCard: "Cards", kBoard: "Boards", kToken: "Tokens & tiles", myTurn: "Try a turn", gameEnd: "Game end & scoring", allRules: "All rules", reset: "Reset", again: "Start over", other: "Pick another action", next: "Next", doIt: "Do this", tapSpot: "Tap a glowing spot, or drag the piece onto it.", tapNext: "Tap the glowing spot to do it.", short: "{n} {k} short", confusing: "Often confused",
       noMatch: "No saved ruling yet.", noMatch2: "Press Ask to get an answer from the rules.",
       ask: "Ask", placeholder: "Describe the situation. e.g. Can I play a temperature card when it is maxed?",
       empty: "Nothing here yet.", loading: "Loading…", thinking: "Checking the rules…",
@@ -251,8 +251,12 @@
     ".ov.big{padding:0}.ov.big .dlg{width:100%;height:100%;border:0;border-radius:0;padding:0;gap:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}.ov.big .dtop,.ov.big .sd,.ov.big .film{display:none}.ov.big .vbox{border:0;border-radius:0}.ov.big .vw img{max-height:96%}",
     ".tray{scroll-margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 8px;max-width:1000px;margin:0 auto 14px;padding:0;list-style:none}.tray li{display:flex;align-items:center;gap:7px;position:relative;background:#0a1516b8;color:#fff;border-radius:8px;padding:5px 11px 5px 6px;font-size:14px;line-height:1.2}.tray li>span:first-child:not(.v){padding-left:5px}.tray img{height:24px;max-width:34px;object-fit:contain}.tray b{font-size:18px;font-variant-numeric:tabular-nums}.tray .up{animation:up .9s}.tray .dn{animation:dn .9s}.tray i{position:absolute;right:8px;top:-15px;font-style:normal;font-weight:700;font-size:15px;opacity:0;animation:pop 1.6s}@keyframes up{25%{background:#1f8a4c}}@keyframes dn{25%{background:#b8431f}}@keyframes pop{15%{opacity:1;transform:none}0%,100%{opacity:0;transform:translateY(8px)}70%{opacity:1}}",
     ".pl{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;max-width:1000px;margin:auto}.eye{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1.36;background:#0004}.eye>div{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,.05,.2,1)}.eye>div>img:first-child{display:block;width:100%;height:100%;border-radius:4px}.eye .put{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #0009)}.eye .put.new{animation:drop .7s .55s both cubic-bezier(.3,.9,.4,1.15)}@keyframes drop{0%{opacity:0;transform:translate(-50%,-130%) scale(1.5)}}.eye .ring{position:absolute;border:3px solid var(--rm-pin);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 0 18px #000a;animation:ring 1.5s infinite}@keyframes ring{50%{box-shadow:0 0 0 7px #fff5,0 0 18px #000a}}",
-    ".pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}.many{grid-template-columns:repeat(3,minmax(0,1fr))}.many .pc img{height:70px}.pc{border:0;background:none;color:#fff;cursor:pointer;padding:4px;display:grid;gap:6px;justify-items:center;align-content:end;font-weight:650;font-size:14.5px;line-height:1.25;border-radius:10px;transition:transform .2s,opacity .25s}.pc img{height:84px;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0008)}.pc:hover{transform:translateY(-3px)}.pc small{display:block;font-weight:450;font-size:12.5px;color:#fffc}.pc.no img{opacity:.45}.pc[aria-pressed=true]{background:#ffffff24}.busy .pc:not([aria-pressed=true]){opacity:.45}.pc:focus-visible{outline-color:#fff}.pks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.pks button{border:1.5px solid var(--rm-line);background:var(--rm-bg);color:inherit;border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600;text-align:left}.pks button:hover:not(:disabled){border-color:var(--rm-fg)}.pks button:disabled{opacity:.5;cursor:default}.pks small{display:block;font-weight:450;color:var(--rm-muted)}.outs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}",
-    "@container (max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}.pcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.pcs.busy{display:none}.pc img{height:58px}.pc{font-size:13px}.tray li{padding:4px 9px 4px 5px;font-size:13px}.tray b{font-size:16px}}@media (prefers-reduced-motion:reduce){.eye *,.tray *{animation:none!important;transition:none!important}}",
+    ".pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}.many{grid-template-columns:repeat(3,minmax(0,1fr))}.many .pc img{height:70px}.pc{border:0;background:none;color:#fff;cursor:pointer;padding:4px;display:grid;gap:6px;justify-items:center;align-content:end;font-weight:650;font-size:14.5px;line-height:1.25;border-radius:10px;transition:transform .2s,opacity .25s}.pc img{height:84px;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0008)}.pc:hover{transform:translateY(-3px)}.pc small{display:block;font-weight:450;font-size:12.5px;color:#fffc}.pc.no img{opacity:.45}.pc{touch-action:none;padding:10px 6px;background:#ffffff14}.pc:hover{background:#ffffff2e}.pc.no{background:none}.pc[aria-pressed=true]{background:var(--rm-accent);color:var(--rm-onacc)}.pc img{pointer-events:none}.hold{position:absolute;z-index:99;width:84px;max-height:110px;object-fit:contain;transform:translate(-50%,-60%);pointer-events:none;filter:drop-shadow(0 14px 12px #000a)}.busy .pc:not([aria-pressed=true]){opacity:.45}.pc:focus-visible{outline-color:#fff}.pks{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}.pks button{border:0;background:var(--rm-accent);color:var(--rm-onacc);border-radius:11px;padding:10px 18px;min-height:50px;cursor:pointer;font-weight:700;text-align:left;box-shadow:0 0 0 2px #ffffff40}.pks button:hover:not(:disabled){box-shadow:0 0 0 3px #fff}.pks button:disabled{opacity:.45;cursor:default}.pks small{display:block;font-weight:500;opacity:.88}.outs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}",
+    ".say{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:1000px;min-height:84px;margin:0 auto 14px;color:#fff}.say>div:first-child{flex:1 1 300px}.say h4{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0}.say p{margin:3px 0 0;color:#ffffffd9;line-height:1.5}.say .tap{color:#ffd23f;font-weight:650}.say.bad h4{color:#ffb9ae}.say .ctl{margin:0;gap:8px 14px}.say .lk{color:#fff;text-decoration:underline;text-underline-offset:4px}.say .go{box-shadow:0 0 0 2px #ffffff40}.say .go:disabled{opacity:.5}",
+    // 판 위에서 누를 수 있는 자리. 판이 확대(--z)돼도 테두리와 글자 크기는 그대로
+    ".eye>div>img:first-child{transition:filter .3s}.dim>div>img:first-child{filter:brightness(.6)}.spot{--g:#ffd23f;position:absolute;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 0 calc(3px/var(--z)) var(--g),0 0 calc(20px/var(--z)) calc(5px/var(--z)) #ffd23f99;animation:glow 1.3s infinite alternate}.dim .spot:not(.no){backdrop-filter:brightness(1.7)}@keyframes glow{to{box-shadow:0 0 0 calc(4px/var(--z)) var(--g),0 0 calc(30px/var(--z)) calc(11px/var(--z)) #ffd23fbb}}.spot:hover,.spot.on,.spot:focus-visible{--g:#fff;z-index:4;outline:0}.spot img{width:84%;opacity:0;pointer-events:none;transition:opacity .15s}.spot:hover img,.spot.on img{opacity:.85}",
+    ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.show img{opacity:.8;width:96%}.spot.mum em{opacity:0}.spot.mum:hover em,.spot.mum.on em{opacity:1}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
+    "@container (max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}.pcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.pcs.busy{display:none}.pc img{height:58px}.pc{font-size:13px}.tray li{padding:4px 9px 4px 5px;font-size:13px}.tray b{font-size:16px}}@media (prefers-reduced-motion:reduce){.eye *,.eye .spot,.tray *{animation:none!important;transition:none!important}}",
     "@container (max-width:640px){.head{padding:6px 16px 0}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
     "@media (max-width:760px){.ov{padding:10px}.dlg{height:min(780px,100%);padding:0 10px 10px;gap:8px;grid-template:auto minmax(0,1fr) minmax(0,1.05fr) auto/minmax(0,1fr)}.dtop{flex-wrap:wrap;margin:0 -10px;padding:4px 4px 8px 14px;gap:0 8px}.dtop .sx{order:3;width:calc(100% - 10px)}.vbox h4{font-size:17px;padding:9px 12px}.vnav button{min-height:40px}.dtabs button{min-height:44px;font-size:14px;padding:0 4px}.sdb{padding:12px}.film p{display:none}.reel button{width:112px;font-size:13px;grid-template-rows:54px 1fr}.reel button>span{padding:5px}.reel img{max-height:44px}.reel em{padding:5px 8px}.reel small{display:none}.ov.big .dlg{padding:0}}",
     "@media (prefers-reduced-motion:reduce){*{transition:none!important}}",
@@ -1042,6 +1046,7 @@
       t.scrollTop = 0;
     }
     function pickPin(i) { state.pin = i; if (i !== null) state.seen[i] = true; drawPins(); camera(); drawTip(); }
+    dragPieces($(".panel"));
     (function () { // 좁은 화면에서 테이블을 옆으로 끌기
       var sx = null, sp = 0;
       $(".panel").addEventListener("pointerdown", function (e) { if (e.target.closest(".stage") && G && G.sm && state.pin === null) { sx = e.clientX; sp = state.pan; } });
@@ -1060,7 +1065,7 @@
       if (v.length) v.push(["all", T.allRules]);
       if (!state.view || !v.some(function (x) { return x[0] === state.view; })) state.view = v.length ? v[0][0] : "all";
       return (v.length ? '<div class="bar"><div class="sx"><div class="trk" role="group">' + v.map(function (x) { return '<button type="button" data-view="' + x[0] + '" aria-pressed="' + (x[0] === state.view) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>" + (state.view === "turn" ? '<button type="button" class="lk" data-reset>' + esc(u.play ? T.again : T.reset) + "</button>" : "") + "</div>" : "") +
-        (state.view === "turn" && u.play ? '<ol class="loop"></ol><div class="felt" style="overflow:visible"><ul class="tray"></ul><div class="pl"><div class="eye"><div></div></div><div class="pcs"></div></div></div><div class="res"></div>' :
+        (state.view === "turn" && u.play ? '<ol class="loop"></ol><div class="felt" style="overflow:visible"><ul class="tray"></ul><div class="say"></div><div class="pl"><div class="eye"><div></div></div><div class="pcs"></div></div></div><div class="res"></div>' :
           state.view === "turn" ? '<ol class="loop"></ol><div class="felt"><div class="rail"></div><div class="brk"></div></div><div class="res"></div>' :
           state.view === "end" ? '<div class="endv"></div>' : u.turn ? '<ol class="loop" style="padding-top:12px"></ol>' : "");
     }
@@ -1168,15 +1173,90 @@
       s.v = applyStep(st, was); s.diff = {}; s.fresh = 0; s.spot = null;
       for (var k in s.v) if (s.v[k] !== was[k]) s.diff[k] = s.v[k] - was[k];
       (st.put || []).forEach(function (p) { // 같은 말을 또 놓으면 다음 자리(ats)에
-        var n = s.puts.filter(function (x) { return x.img === p.img; }).length, at = p.ats ? p.ats[n % p.ats.length] : p.at;
+        var at = s.chose || freeAts(p)[0];
         s.puts.push({ img: p.img, on: p.on || st.img, w: p.w, at: at }); s.fresh++; s.spot = at;
       });
+      s.chose = s.bad = null;
     }
-    function playGo(kind, i) { // 행동(act) 이나 차례 끝(out) 고르기
+    // 이 말을 놓을 수 있는 빈 자리들. 다 찼으면 처음부터 다시
+    function freeAts(p) {
+      var all = p.ats || [p.at], free = all.filter(function (a) { return !state.play.puts.some(function (x) { return x.img === p.img && Math.abs(x.at[0] - a[0]) + Math.abs(x.at[1] - a[1]) < 1; }); });
+      return free.length ? free : all;
+    }
+    // 지금 단계에서 판 위에 바로 누를 수 있는 자리들
+    //   { at, w 폭 %, tag 이름표, img 놓을 말, pick 고르기 번호(없으면 다음 단계), no: [제목, 설명] 이면 안 되는 이유 }
+    function playSpots() {
+      var u = ui().play, s = state.play, st = s.path[s.i], out = [], on = st && (st.img || u.board);
+      if (!st || s.act === null) return out;
+      var from = function (o, pick, tag, no) {
+        if (o.spot === 0) return;
+        var p = (o.put || []).filter(function (x) { return (x.on || o.img || u.board) === on; })[0];
+        if (p) (o.one ? freeAts(p).slice(0, 1) : freeAts(p)).forEach(function (at) { out.push({ at: at, w: o.sw || p.w * 1.2, tag: tag, img: p.img, pick: pick, no: no }); });
+        else if (o.at && (o.img || u.board) === on && o.ring !== 0) out.push({ at: o.at, w: o.sw || Math.min(o.ring || 6, 9), tag: tag, pick: pick, no: no });
+      };
+      if (st.pick) {
+        st.pick.forEach(function (o, i) { var l = lacking([o], s.v), c = costText([o]); from(o, i, o.tag || o.name, l ? [lackText(l), o.name + (c ? ": " + c : "")] : null); });
+        // 두 선택이 같은 자리면 판에서는 가를 수 없으니 단추로 고른다
+        if (out.some(function (a, i) { return out.some(function (b, j) { return i !== j && a.pick !== b.pick && a.at[0] === b.at[0] && a.at[1] === b.at[1]; }); })) out = [];
+        (st.no || []).forEach(function (n) { n.ats.forEach(function (at) { out.push({ at: at, w: n.w || (out[0] || {}).w || 6, no: [n.h, n.p], name: n.name }); }); });
+      } else if (s.i < s.path.length - 1 && !(!s.i && lacking(s.path, s.v))) {
+        var nx = s.path[s.i + 1];
+        if (nx.put && (nx.img || u.board) === on) from(nx);
+        if (!out.length && st.at && st.ring !== 0) out.push({ at: st.at, w: st.ring || 9 });
+      }
+      // 놓는 말이 여러 가지면 말 그림으로 가르고, 이름표는 선택마다 한 번만
+      var kinds = {}, seen = {};
+      out.forEach(function (q) { if (q.img && !q.no) kinds[q.img] = 1; });
+      if (Object.keys(kinds).length > 1) out.forEach(function (q) { q.show = !!q.img; if (q.no) return; if (seen[q.pick]) q.quiet = 1; seen[q.pick] = 1; });
+      return out;
+    }
+    function playSpot(n) {
+      var s = state.play, q = playSpots()[n];
+      if (!q) return;
+      if (q.no) { s.bad = q.no; drawTry(); return; }
+      s.chose = q.img ? q.at : null;
+      if (q.pick === undefined) playNext(); else playPick(q.pick);
+    }
+    // 말을 끌어 판 위에 놓기. 놓은 곳에서 가장 가까운 자리를 고른다
+    function dragPieces(root) {
+      var g = null, ate = 0, near = function (e) {
+        var best = null, m = 1e9;
+        $$(".spot").forEach(function (b) { var q = b.getBoundingClientRect(), d = Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); if (d < Math.max(34, q.width * 0.8) && d < m) { m = d; best = b; } });
+        return best;
+      }, end = function (e) {
+        var was = g; g = null;
+        if (!was || !was.el) return;
+        was.el.remove(); ate = Date.now();
+        var b = e.type === "pointerup" ? near(e) : null;
+        var go = $(".say [data-pnext]"), eye = $(".eye").getBoundingClientRect(); // 자리가 따로 없는 행동은 판 위에 놓으면 바로 한다
+        if (b) playSpot(+b.dataset.spot);
+        else if (e.type === "pointerup" && go && !go.disabled && !$(".spot") && e.clientX > eye.left && e.clientX < eye.right && e.clientY > eye.top && e.clientY < eye.bottom) playNext();
+      };
+      root.addEventListener("click", function (e) { if (Date.now() - ate < 80) { e.stopPropagation(); e.preventDefault(); } }, true); // 끌기 끝의 클릭은 버린다
+      root.addEventListener("dragstart", function (e) { if (e.target.closest(".pc")) e.preventDefault(); });
+      root.addEventListener("pointerdown", function (e) {
+        var b = e.target.closest(".pc");
+        if (b && !b.disabled && !e.button) g = { i: +b.dataset.play, src: b.querySelector("img").src, x: e.clientX, y: e.clientY };
+      });
+      root.addEventListener("pointermove", function (e) {
+        if (!g) return;
+        if (!g.el) {
+          if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 8) return;
+          g.el = document.createElement("img"); g.el.className = "hold"; g.el.src = g.src; g.el.alt = "";
+          root.appendChild(g.el); root.setPointerCapture(e.pointerId);
+          playGo("act", g.i, true);
+        }
+        var f = root.getBoundingClientRect(); // 창 안에 떠 있어도 맞도록 판 기준으로 둔다
+        g.el.style.left = e.clientX - f.left + "px"; g.el.style.top = e.clientY - f.top + "px";
+        var b = near(e); $$(".spot").forEach(function (x) { x.classList.toggle("on", x === b); });
+      });
+      root.addEventListener("pointerup", end); root.addEventListener("pointercancel", end);
+    }
+    function playGo(kind, i, held) { // 행동(act) 이나 차례 끝(out) 고르기
       var s = state.play;
-      s[kind] = i; s[kind === "act" ? "out" : "act"] = null; s.path = ui().play[kind === "act" ? "acts" : "outs"][i].steps.slice(); s.i = 0; s.diff = {}; s.fresh = 0;
+      s[kind] = i; s[kind === "act" ? "out" : "act"] = null; s.path = ui().play[kind === "act" ? "acts" : "outs"][i].steps.slice(); s.i = 0; s.diff = {}; s.fresh = 0; s.bad = s.chose = null;
       if (kind === "out") enterStep();
-      drawTry(); bringRes();
+      drawTry(); if (!held) bringRes();
     }
     function playNext() {
       var s = state.play;
@@ -1194,20 +1274,52 @@
       if (!im || im.getAttribute("src") !== src) {
         box.style.transition = "none"; box.innerHTML = '<img src="' + attr(src) + '" alt="">'; im = box.firstChild;
       } else if (first) box.style.transition = "none";
-      $$(".put,.ring").forEach(function (e) { e.remove(); });
-      var html = "", n = s.puts.length;
+      $$(".put,.ring,.spot").forEach(function (e) { e.remove(); });
+      var html = "", n = s.puts.length, sp = playSpots();
+      cam.classList.toggle("dim", sp.some(function (q) { return q.pick !== undefined; }));
       s.puts.forEach(function (p, i) { if ((p.on || u.board) === code) html += '<img class="put' + (i >= n - s.fresh ? " new" : "") + '" src="' + attr(pic(p.img)) + '" alt="" style="left:' + p.at[0] + "%;top:" + p.at[1] + "%;width:" + p.w + '%">'; });
-      if (at0 && st.ring !== 0) html += '<span class="ring" style="left:' + at0[0] + "%;top:" + at0[1] + "%;width:" + (st.ring || 9) + '%;aspect-ratio:1"></span>';
+      sp.forEach(function (q, i) {
+        html += '<button type="button" class="spot' + (q.no ? " no" : "") + (q.show ? " show" : "") + '" data-spot="' + i + '" data-w="' + q.w + '" aria-label="' + attr(q.no ? (q.name || q.tag || "") + " " + q.no[0] : q.tag || T.doIt) + '" style="left:' + q.at[0] + "%;top:" + q.at[1] + '%">' + (q.img && !q.no ? '<img src="' + attr(pic(q.img)) + '" alt="">' : "") + (q.tag && !q.no && !q.quiet ? "<em>" + esc(q.tag) + "</em>" : "") + "</button>";
+      });
+      if (at0 && st.ring !== 0 && !sp.length) html += '<span class="ring" style="left:' + at0[0] + "%;top:" + at0[1] + "%;width:" + (st.ring || 9) + '%;aspect-ratio:1"></span>';
       box.insertAdjacentHTML("beforeend", html);
       var place = function () {
         if (!im.naturalWidth || !im.isConnected) return;
         var W = cam.clientWidth, H = cam.clientHeight, q = im.naturalWidth / im.naturalHeight, w = Math.min(W, H * q), h = w / q, z = st.z || view.z || 1, at = at0 || view.at || [50, 50];
+        var good = sp.filter(function (q) { return !q.no; });
+        if (good.length && good[0].pick !== undefined) { // 고를 자리가 모두 들어오게 가운데와 확대를 맞춘다
+          var xs = good.map(function (q) { return q.at[0]; }), ys = good.map(function (q) { return q.at[1]; }), x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+          at = [(x0 + x1) / 2, (y0 + y1) / 2]; z = Math.max(1, Math.min(z * (narrow() ? 1.8 : 1.4), (W - 84) / (w * (x1 - x0) / 100 || 1), (H - 96) / (h * (y1 - y0) / 100 || 1)));
+        }
         var pos = function (V, size, c) { return size * z <= V ? (V - size * z) / 2 : Math.min(0, Math.max(V - size * z, V / 2 - size * z * c / 100)); };
         box.style.width = w + "px"; box.style.height = h + "px";
         box.style.transform = "translate(" + pos(W, w, at[0]) + "px," + pos(H, h, at[1]) + "px) scale(" + z + ")";
+        box.style.setProperty("--z", z); tagSpots(w, h, z, pos(H, h, at[1]), H);
         requestAnimationFrame(function () { box.style.transition = ""; });
       };
       if (im.complete) place(); else im.onload = place;
+    }
+    // 자리 크기는 손가락에 맞추되 옆자리와 겹치지 않게 하고, 이름표는 빈 쪽(아래, 위, 한 줄 더 위)에 단다. 다 막히면 올렸을 때만 보인다
+    function tagSpots(w, h, z, top, H) {
+      var put = [], hit = function (a, c) { return a[0] < c[2] && a[2] > c[0] && a[1] < c[3] && a[3] > c[1]; };
+      var L = $$(".spot").map(function (b) { return { b: b, no: b.classList.contains("no"), x: parseFloat(b.style.left) / 100 * w * z, y: top + parseFloat(b.style.top) / 100 * h * z }; });
+      L.forEach(function (o) {
+        var gap = 1e9, d = o.b.dataset.w / 100 * w * z;
+        L.forEach(function (q) { if (q !== o && !q.no) gap = Math.min(gap, Math.hypot(q.x - o.x, q.y - o.y)); });
+        d = o.no ? d : Math.max(22, Math.min(Math.max(d, 38), gap - 5));
+        o.b.style.width = d / z + "px"; o.r = d / 2; o.box = [o.x - d * 0.4, o.y - d * 0.4, o.x + d * 0.4, o.y + d * 0.4];
+      });
+      L.forEach(function (o) {
+        var em = o.b.querySelector("em"), side = 0;
+        if (!em) return;
+        var t = em.offsetWidth * z / 2 + 1;
+        [[1, o.y + o.r + 5], [-1, o.y - o.r - 28], [-2, o.y - o.r - 54]].forEach(function (c) {
+          var box = [o.x - t, c[1], o.x + t, c[1] + 23];
+          if (side || box[1] < 2 || box[3] > H - 2 || put.some(function (q) { return hit(box, q); }) || L.some(function (q) { return q !== o && !q.no && hit(box, q.box); })) return;
+          put.push(box); side = c[0];
+        });
+        o.b.classList.toggle("up", side < 0); o.b.classList.toggle("up2", side === -2); o.b.classList.toggle("mum", !side);
+      });
     }
     function drawTry(first) {
       var u = ui().play, s = state.play, st = s.path[s.i], busy = !!st, cur = s.act !== null ? u.acts[s.act] : null, last = s.i === s.path.length - 1;
@@ -1222,18 +1334,27 @@
         var l = i === s.act && s.i ? null : lacking(a.steps, s.v);
         return '<button type="button" class="pc' + (l && !busy ? " no" : "") + '" data-play="' + i + '" aria-pressed="' + (s.act === i) + '"' + (busy && s.i ? " disabled" : "") + '><img src="' + attr(pic(a.img)) + '" alt=""><span>' + esc(a.name) + "<small>" + esc(l && !busy ? lackText(l) : a.sub || costText(a.steps)) + "</small></span></button>";
       }).join("");
-      var box = $(".res"), side = function (name, rules, tags) { var q = hasCards() ? railCards(tags || []) : ""; return "<div>" + (rules ? "<h5>" + esc(name) + "</h5><ul>" + rules.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") + (q ? "<h5>" + esc(T.confusing) + "</h5>" + q : "") + "</div>"; };
+      var say = $(".say"), side = function (name, rules, tags) { var q = hasCards() ? railCards(tags || []) : ""; $(".res").innerHTML = (rules ? "<div><h5>" + esc(name) + "</h5><ul>" + rules.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "") + (q ? "<div><h5>" + esc(T.confusing) + "</h5>" + q + "</div>" : ""); };
+      say.className = "say" + (s.bad ? " bad" : "");
       if (!busy) {
         var none = u.per && s.v[u.per] < 1, t = none ? u.done : u.intro;
-        box.innerHTML = '<div aria-live="polite"><h4>' + esc(t[0]) + "</h4><p>" + esc(t[1]) + '</p><div class="outs">' + u.outs.map(function (o, i) { for (var k in o.unless || {}) if (s.v[k] === o.unless[k]) return ""; return '<button type="button" class="' + (none && !i ? "go" : "lk") + '" data-out="' + i + '">' + esc(o.name) + "</button>"; }).join("") + "</div></div>" + side(u.sideName || T.myTurn, u.rules, u.introTags);
+        say.innerHTML = '<div aria-live="polite"><h4>' + esc(t[0]) + "</h4><p>" + esc(t[1]) + '</p></div><div class="ctl">' + u.outs.map(function (o, i) { for (var k in o.unless || {}) if (s.v[k] === o.unless[k]) return ""; return '<button type="button" class="' + (none && !i ? "go" : "lk") + '" data-out="' + i + '">' + esc(o.name) + "</button>"; }).join("") + "</div>";
+        side(u.sideName || T.myTurn, u.rules, u.introTags);
         return;
       }
-      var owner = cur || u.outs[s.out], lack = cur && !s.i ? lacking(s.path, s.v) : null;
-      box.innerHTML = '<div aria-live="polite"><h4>' + esc(st.h) + "</h4>" + (st.p ? "<p>" + esc(st.p) + "</p>" : "") +
-        (st.pick ? '<div class="pks">' + st.pick.map(function (o, i) { var l = lacking([o], s.v), c = costText([o]); return '<button type="button" data-ppick="' + i + '"' + (l ? " disabled" : "") + ">" + esc(o.name) + (l || c ? "<small>" + esc(l ? lackText(l) : c) + "</small>" : "") + "</button>"; }).join("") + "</div>" : "") +
-        '<div class="ctl">' + (st.pick ? "" : '<button type="button" class="go" data-pnext' + (lack ? " disabled" : "") + ">" + esc(lack ? lackText(lack) : st.btn || (cur && !s.i ? T.doIt : last ? u.back : T.next)) + "</button>") +
-        (cur && !s.i ? '<button type="button" class="lk" data-pback>' + esc(T.other) + "</button>" : "") +
-        (owner.asset ? '<button type="button" class="lk" data-asset="' + attr(owner.asset) + '">' + esc(T.parts) + "</button>" : "") + "</div></div>" + side(owner.name, owner.rules, owner.tags);
+      var owner = cur || u.outs[s.out], lack = cur && !s.i ? lacking(s.path, s.v) : null, sp = playSpots(), good = sp.filter(function (q) { return !q.no; });
+      // 판 위에 자리가 없는 선택만 단추로 보인다
+      var rest = (st.pick || []).map(function (o, i) { return sp.some(function (q) { return q.pick === i; }) ? "" : pickBtn(o, i); }).join("");
+      say.innerHTML = '<div aria-live="polite"><h4>' + esc(s.bad ? s.bad[0] : st.h) + "</h4>" + (s.bad || st.p ? "<p>" + esc(s.bad ? s.bad[1] : st.p) + "</p>" : "") + (good.length && !s.bad ? '<p class="tap">' + esc(st.pick ? T.tapSpot : T.tapNext) + "</p>" : "") + "</div>" +
+        '<div class="ctl">' + (cur && !s.i ? '<button type="button" class="lk" data-pback>' + esc(T.other) + "</button>" : "") +
+        (st.pick ? "" : '<button type="button" class="go" data-pnext' + (lack ? " disabled" : "") + ">" + esc(lack ? lackText(lack) : st.btn || (cur && !s.i ? T.doIt : last ? u.back : T.next)) + "</button>") + "</div>" +
+        (rest ? '<div class="pks">' + rest + "</div>" : "");
+      side(owner.name, owner.rules, owner.tags);
+      if (owner.asset && $(".res>div")) $(".res>div").insertAdjacentHTML("beforeend", '<button type="button" class="lk" data-asset="' + attr(owner.asset) + '">' + esc(T.parts) + "</button>");
+    }
+    function pickBtn(o, i) {
+      var v = state.play.v, l = lacking([o], v), c = costText([o]);
+      return '<button type="button" data-ppick="' + i + '"' + (l ? " disabled" : "") + ">" + esc(o.name) + (l || c ? "<small>" + esc(l ? lackText(l) : c) + "</small>" : "") + "</button>";
     }
 
     // ------------------------------------------------ 헷갈리는 규칙: 판정이 먼저 보이는 목록
@@ -1529,6 +1650,7 @@
       else if (d.play) playGo("act", +d.play);
       else if (d.out) playGo("out", +d.out);
       else if (d.ppick) playPick(+d.ppick);
+      else if (d.spot) playSpot(+d.spot);
       else if ("pnext" in d) playNext();
       else if ("pback" in d) { state.play.act = null; state.play.path = []; drawTry(); }
       else if (d.turn) { var i = chapters().map(function (c) { return c.game_id === state.content.game.id ? c.step_order : -1; }).indexOf(+d.turn); if (i >= 0) readAt(i); }
@@ -1852,5 +1974,5 @@
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.0.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.1.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);
