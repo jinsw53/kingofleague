@@ -1,15 +1,15 @@
 /**
- * 🌟 [신규 2026-11-28] 📖 룰 가이드 — 게시판 '공략' 탭 안에 깃뿔(룰 마스터) 위젯을 넣는다
+ * 🌟 [신규 2026-11-28] 📖 룰 가이드 — 게시판 '공략' 탭 에서 깃뿔(룰 마스터) 위젯을 연다
  *
  * - 공략 탭 게임 그리드: 깃뿔에 가이드가 있는 게임에 "📖 가이드" 표시, 공략글이 없어도 가이드가 있으면 목록에 나온다.
- * - 게임을 고르면 맨 위에 접힌 "룰 가이드" 카드 → 펼치면 깃뿔 위젯 (그 아래는 기존 공략글 목록).
+ * - 게임을 고르면 맨 위에 "룰 가이드" 카드 → 누르면 깃뿔 위젯 창 (그 아래는 기존 공략글 목록).
  * - 로그인 회원: rulemaster-proxy 의 wiki_token 으로 받은 회원 토큰을 위젯에 넘겨 위젯 안에서 바로 고친다 (기록엔 가명만).
  *   비로그인: 공개 위젯 키(허용 도메인 boakoarchive.co.kr)로 보기·질문만, 고치기는 로그인 안내(wiki_edit.js)로 간다.
  * - 위젯 파일은 깃뿔 서버(rulemaster-widget)에서 받아 위젯이 바뀌면 저절로 반영된다. 못 받으면 아카이브 사본으로 대신한다.
  * - 게임 맞추기: 깃뿔에 아카이브 games.id 를 고객사 게임 ID(external_game_id)로 연결해 둔 게임은 그 ID로 맞춘다
  *   (이름이 달라도 됨, 예: 헤게모니 ↔ "헤게모니: 당신의 사회 계층을…"). 연결 안 된 게임은 띄어쓰기·대소문자를 무시한 이름으로 맞춘다.
  * - 🌟 [2026-12-20] 게임 목록 화면에서도 "📖 룰 가이드" 버튼 → 창으로 바로 연다 (openModal).
- * - 🌟 [2026-12-22] 위젯 2.0(테이블 그림 화면)에 맞춰 창을 넓히고(1120px) 안쪽 여백을 줄임.
+ * - 🌟 [2026-12-22] 위젯 2.0(테이블 그림 화면)은 화면을 거의 다 쓰는 창에서 연다. 게시판 공략 탭도 본문 안에 펼치지 않고 같은 창으로.
  */
 Boako.RuleGuide = (() => {
     const BASE = 'https://jxunyqtfteynvuweafdy.supabase.co/functions/v1';
@@ -21,7 +21,6 @@ Boako.RuleGuide = (() => {
     const norm = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
 
     let gamesPromise = null;
-    const openState = {}; // 게임별 펼침 상태 (이번 방문 동안)
 
     // 깃뿔에 가이드가 있는 본판 목록 [{id, title, archiveId, name}] — 실패하면 빈 목록 (게시판은 그대로 동작)
     //   archiveId: 연결된 아카이브 games.id, name: 아카이브 게임 이름 (연결 안 됐으면 깃뿔 제목)
@@ -82,33 +81,21 @@ Boako.RuleGuide = (() => {
         return b.token;
     }
 
-    // 접힌 룰 가이드 카드를 el 안에 그린다
-    async function renderCard(el, game) {
+    // 게시판 공략 탭: 게임 소개 카드. 본문 칸이 좁아 룰 가이드는 그 안에 펼치지 않고 넓은 창으로 연다
+    function renderCard(el, game) {
         if (!el || !game) return;
-        const open = !!openState[game.id];
-        el.innerHTML = `<div style="background:#fff; border:1px solid #ddd6fe; border-radius:14px; margin-bottom:14px; overflow:hidden;">
-            <div style="display:flex; align-items:center; gap:14px; padding:14px 16px; flex-wrap:wrap;">
-                <span style="width:44px; height:44px; border-radius:12px; background:#f5f3ff; display:flex; align-items:center; justify-content:center; font-size:22px; flex:none;">📖</span>
-                <div style="flex:1; min-width:180px;">
-                    <div style="font-size:16px; font-weight:900; color:#1e293b;">${esc(game.title)} 룰 가이드</div>
-                    <div style="font-size:13px; color:#64748b; margin-top:2px;">규칙을 그림으로 보고, 헷갈리는 상황은 AI에게 물어보세요. AI는 정리된 규칙만 근거로 답해요.</div>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
-                        ${['게임 준비', '게임 방법', '헷갈리는 규칙', '게임 정보'].map((t) => `<span style="font-size:12px; font-weight:700; color:#6d28d9; background:#f5f3ff; padding:3px 9px; border-radius:999px;">${t}</span>`).join('')}
-                        <span style="font-size:12px; font-weight:700; color:#fff; background:#7c3aed; padding:3px 9px; border-radius:999px;">🤖 AI 규칙 질문</span>
-                    </div>
-                </div>
-                <button type="button" data-rg-toggle style="border:0; border-radius:10px; padding:10px 16px; font-weight:800; font-size:14px; cursor:pointer; white-space:nowrap; ${open ? 'background:#ede9fe; color:#5b21b6;' : 'background:#7c3aed; color:#fff;'}">${open ? '접기' : '📖 룰 가이드 펼치기'}</button>
+        el.innerHTML = `<div data-rg-open style="background:#fff; border:1px solid #ddd6fe; border-radius:14px; margin-bottom:14px; display:flex; align-items:center; gap:14px; padding:14px 16px; flex-wrap:wrap; cursor:pointer;">
+            <span style="width:44px; height:44px; border-radius:12px; background:#f5f3ff; display:flex; align-items:center; justify-content:center; font-size:22px; flex:none;">📖</span>
+            <div style="flex:1; min-width:180px;">
+                <div style="font-size:16px; font-weight:900; color:#1e293b;">${esc(game.title)} 룰 가이드</div>
+                <div style="font-size:13px; color:#64748b; margin-top:2px;">준비가 끝난 테이블과 차례를 그림으로 보고, 헷갈리는 상황은 바로 물어보세요.</div>
             </div>
-            <div data-rg-body style="border-top:1px solid #ede9fe; padding:8px;" ${open ? '' : 'hidden'}>
-                <div data-rg-widget><div style="color:#94a3b8; font-size:13px; padding:8px;">불러오는 중...</div></div>
-                <div data-rg-note style="font-size:12px; color:#64748b; padding:8px 4px 0;"></div>
-            </div>
+            <button type="button" style="border:0; border-radius:10px; padding:10px 16px; font-weight:800; font-size:14px; cursor:pointer; white-space:nowrap; background:#7c3aed; color:#fff;">크게 열기</button>
         </div>`;
-        el.querySelector('[data-rg-toggle]').onclick = () => { openState[game.id] = !open; renderCard(el, game); };
-        if (!open) return;
+        el.querySelector('[data-rg-open]').onclick = () => openModal(game.id);
+    }
 
-        const slot = el.querySelector('[data-rg-widget]');
-        const note = el.querySelector('[data-rg-note]');
+    async function mountWidget(slot, note, game) {
         try {
             await loadWidget();
             const { data: { session } } = await Boako.db.auth.getSession();
@@ -120,29 +107,37 @@ Boako.RuleGuide = (() => {
             if (session) opts.getToken = getToken;
             window.RuleMaster.mount(slot.firstChild, opts);
         } catch (e) {
-            slot.innerHTML = '<div style="color:#dc2626; font-size:13px; padding:8px;">룰 가이드를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>';
+            slot.innerHTML = '<div style="color:#dc2626; font-size:13px; padding:24px;">룰 가이드를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>';
         }
     }
 
-    // 게임 목록 화면: 창 하나에 룰 가이드를 펼친 채로 연다
+    // 화면을 거의 다 쓰는 창으로 룰 가이드를 연다 (게시판·게임 목록·통합 검색 공용)
     async function openModal(gameId) {
         const game = (await listGames()).find((g) => g.id === gameId);
         if (!game) return;
-        document.getElementById('rg-modal')?.remove();
+        document.getElementById('rg-modal')?.querySelector('[data-rg-close]').click();
+        const small = window.innerWidth < 700;
         const wrap = document.createElement('div');
         wrap.id = 'rg-modal';
-        wrap.style.cssText = 'position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.55); display:flex; align-items:flex-start; justify-content:center; padding:24px 8px; overflow-y:auto;';
-        wrap.innerHTML = `<div style="width:100%; max-width:1120px; position:relative;">
-            <button type="button" data-rg-close aria-label="닫기" style="position:absolute; top:-14px; right:-6px; z-index:1; width:34px; height:34px; border-radius:999px; border:0; background:#fff; color:#334155; font-size:20px; font-weight:900; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2);">×</button>
-            <div data-rg-slot></div>
+        wrap.setAttribute('role', 'dialog');
+        wrap.setAttribute('aria-modal', 'true');
+        wrap.setAttribute('aria-label', game.title + ' 룰 가이드');
+        wrap.style.cssText = `position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.62); display:flex; justify-content:center; padding:${small ? '0' : '20px 24px'};`;
+        wrap.innerHTML = `<div style="width:100%; max-width:1480px; height:100%; position:relative; background:#fff; border-radius:${small ? '0' : '16px'}; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.35);">
+            <div style="height:100%; overflow-y:auto; overscroll-behavior:contain;">
+                <div data-rg-widget><div style="color:#64748b; font-size:14px; padding:24px;">불러오는 중...</div></div>
+                <div data-rg-note style="font-size:12px; color:#64748b; padding:8px 20px 20px;"></div>
+            </div>
+            <button type="button" data-rg-close aria-label="닫기" style="position:absolute; top:6px; right:14px; z-index:1; width:40px; height:40px; border-radius:999px; border:0; background:#f1f5f9; color:#334155; font-size:22px; font-weight:800; line-height:1; cursor:pointer;">×</button>
         </div>`;
-        const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
+        const before = document.body.style.overflow;
+        const close = () => { wrap.remove(); document.body.style.overflow = before; document.removeEventListener('keydown', onKey); };
         const onKey = (e) => { if (e.key === 'Escape') close(); };
         wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.closest('[data-rg-close]')) close(); });
         document.addEventListener('keydown', onKey);
+        document.body.style.overflow = 'hidden';
         document.body.appendChild(wrap);
-        openState[game.id] = true;
-        renderCard(wrap.querySelector('[data-rg-slot]'), game);
+        mountWidget(wrap.querySelector('[data-rg-widget]'), wrap.querySelector('[data-rg-note]'), game);
     }
 
     return { listGames, findByName, match, renderCard, openModal };

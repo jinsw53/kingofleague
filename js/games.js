@@ -158,7 +158,7 @@ Boako.Games = {
     // 🌟 [2026-12-20] 깃뿔(룰 마스터)에 가이드가 있는 게임 줄에 "📖 룰 가이드" 버튼 — 누르면 창으로 연다. 실패해도 목록은 그대로
     addRuleGuideButtons: async function() {
         try {
-            if (!Boako.RuleGuide) await Boako.Util.loadScript('/js/rule_guide.js?v=20261222');
+            if (!Boako.RuleGuide) await Boako.Util.loadScript('/js/rule_guide.js?v=20261222b');
             const RG = Boako.RuleGuide;
             if (!RG) return;
             const guides = await RG.listGames();
