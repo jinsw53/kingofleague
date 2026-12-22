@@ -29,11 +29,26 @@
     { key: "clarification", ko: "헷갈리는 규칙", en: "Clarifications" },
     { key: "game_info", ko: "게임 정보", en: "Tips & info" },
   ];
+  // 헷갈리는 규칙의 분류. 카드 태그가 어느 낱말에 걸리는지로 정한다 (비기면 뒤쪽 분류)
+  var FAQ_KINDS = [
+    { ko: "행동·카드", en: "Actions", re: /행동|카드|능력|임무|권능|특전|아이템|지도자|동료|캐릭터|기술|연구$|이벤트|사건|태그|효과|근로자|요원|첩자|의제|계약|하우스|이동불가|낚아채기|협회|동물|대학|정찰|판매|기업|정부|주도권|속임수|속공|다한|잊기|반복|전략|정치|특수|사치품|1인|솔로|변형/ },
+    { ko: "전투·위협", en: "Conflict", re: /전투|공격|피해|병력|사상자|포위|후퇴|침공|방패|반격|명중|전쟁|군사|쿠데타|재정렬|사거리|치유|상처|상태|몬스터|초점|함정|범위공격|원거리|밀기|강제이동|포획|초레이저|전술|침략|약탈|방어|유리불리|전염|발병|돌연변이|공황|박멸|사냥|타락|나즈굴|모래벌레|두배보상|데프콘|핵전쟁|우주포|탈진|황폐|시위|파업|시야|소환|대상|퇴치|파괴/ },
+    { ko: "배치·이동", en: "Placement", re: /배치|건설|짓기|타일|녹지|도시|해양|인접|이웃|사육장|지도|네트워크|연결|이동|영토|거점|보드칸|칸$|수송|웜홀|광산|도달|테라포밍$|위성|매점|탐험|연구소|직항|전세기|통제|장애물|험지|지형|점프|문$|문열기|순간이동|존재|해안|행성|이상지대|메카톨|철도$|건물|불가사의|업그레이드|기지|부착|기업설립|격전지|영향력$|안내자|가이아포머|가이아프로젝트|활성화|비행|도약|벽/ },
+    { ko: "라운드·자원", en: "Rounds", re: /라운드|세대|세팅|준비|휴식|수입|생산|자원|돈|비용|대출|단계|순서|차례|시대|패스|에너지|파워|충전|시장|석탄|철$|맥주|메가크레딧|강철|티타늄|교역|교환|할인|스파이스|설득력|금화|손한도|손제한|성장|시간흐름|정비|자금|인구|음식|행복|부패|혁명|저장|임금|세금|재정|법안|정책|선거|즉시투표|헤드라인|사냥배정|행동주사위|카드줄|X토큰|큐아이씨|원소|턴/ },
+    { ko: "점수·끝", en: "Scoring", re: /점수|승점|동점|동률|게임끝|게임종료|종료|승리|패배|최종|목표|업적|기업상|TR$|분쟁보상|영향력$|동맹|보전|매력|탈락|실패|시나리오끝|번영도|지지도|경험치|평판|연맹|문화|기권/ },
+  ];
+  function faqKind(c) {
+    var v = FAQ_KINDS.map(function (k) { return (c.tags || []).reduce(function (m, t, i) { return m + (k.re.test(t) ? (i ? 1 : 1.1) : 0); }, 0); });
+    var m = Math.max.apply(null, v), q = String(c.question).replace(/\s/g, ""), i;
+    if (m) return v.lastIndexOf(m);
+    for (i = FAQ_KINDS.length - 1; i > 0; i--) if (FAQ_KINDS[i].re.test(q)) return i;
+    return 0;
+  }
   var TXT = {
     ko: {
       all: "전체", askPh: "이럴 땐 어떻게 돼요? 예) ", prev: "이전", next: "다음", close: "닫기", bigger: "크게", smaller: "작게",
       players: "인원수", nPlayers: "인", whole: "전체 보기", start: "게임 시작", tableAlt: "준비가 끝난 테이블", pinHint: "내 테이블과 맞춰 보고, 번호를 눌러 보세요.",
-      pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "연관 규칙·Q&A", spec: "구성물 스펙", srcTab: "출처", ruleCh: "연관 규칙", qna: "헷갈리는 질문", tagsT: "태그", full: "전체 화면", nParts: "구성물 {n}개", nRules: "규칙 {n}", srcOf: "이 구성물의 규칙과 답을 확인한 자료예요.",
+      pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", howtoRule: "규칙 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "연관 규칙·Q&A", spec: "구성물 스펙", srcTab: "출처", ruleCh: "연관 규칙", qna: "헷갈리는 질문", tagsT: "태그", full: "전체 화면", nParts: "구성물 {n}개", nRules: "규칙 {n}", srcOf: "이 구성물의 규칙과 답을 확인한 자료예요.",
       kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", tapSpot: "빛나는 곳을 누르거나, 말을 끌어다 놓으세요.", tapNext: "빛나는 곳을 누르면 바로 합니다.", short: "{k} {n} 모자람", confusing: "헷갈리는 상황",
       noMatch: "맞는 답이 아직 없어요.", noMatch2: "질문하기를 누르면 규칙을 찾아 바로 답해 드려요.",
       ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
@@ -50,12 +65,13 @@
       verdict: "판정", cardNo: "헷갈리기 쉬운 규칙 #", draft: "AI 임시 답 · 검수 전", caution: "주의", order: "처리 순서",
       differs: "확장에 따라 달라요", base: "본판", withExp: "{x} 사용 시", rule: "{x} 규칙", report: "오답 제보하기",
       reportPh: "어디가 틀렸는지 알려 주세요 (선택)", reported: "제보 고마워요. 확인할게요.", related: "관련 질문",
-      autoOn: "질문에 맞춰 자동으로 켰어요", noCards: "아직 정리된 판정 카드가 없어요.",
+      popular: "자주 묻는 질문", ruleSee: "{x} 규칙 보기", board: "공략게시판", write: "공략 쓰기", newest: "최신순", liked: "인기순", viewed: "조회순", likes: "추천", comments: "댓글", views: "조회", notice: "공지",
+      noPosts: "아직 이 게임의 공략글이 없어요.", noPosts2: "이 게임을 골라 쓴 글이 여기에 모입니다.", postFail: "글을 불러오지 못했어요.", primer: "처음 하는 사람에게", autoOn: "질문에 맞춰 자동으로 켰어요", noCards: "아직 정리된 판정 카드가 없어요.",
     },
     en: {
       all: "All", askPh: "What happens when…? e.g. ", prev: "Previous", next: "Next", close: "Close", bigger: "Zoom in", smaller: "Zoom out",
       players: "Players", nPlayers: "P", whole: "Whole table", start: "Start playing", tableAlt: "Finished setup", pinHint: "Compare with your table and tap a number.",
-      pinSome: "{n} of {a} checked.", pinAll: "All checked.", howto: "Full setup", parts: "View component", part: "Component", rulesQa: "Rules & Q&A", spec: "Specs", srcTab: "Sources", ruleCh: "Related rules", qna: "Q&A", tagsT: "Tags", full: "Full screen", nParts: "{n} components", nRules: "{n} rules", srcOf: "Where these rules and answers come from.",
+      pinSome: "{n} of {a} checked.", pinAll: "All checked.", howto: "Full setup", howtoRule: "Full rule", parts: "View component", part: "Component", rulesQa: "Rules & Q&A", spec: "Specs", srcTab: "Sources", ruleCh: "Related rules", qna: "Q&A", tagsT: "Tags", full: "Full screen", nParts: "{n} components", nRules: "{n} rules", srcOf: "Where these rules and answers come from.",
       kCard: "Cards", kBoard: "Boards", kToken: "Tokens & tiles", myTurn: "Try a turn", gameEnd: "Game end & scoring", allRules: "All rules", reset: "Reset", again: "Start over", other: "Pick another action", next: "Next", doIt: "Do this", tapSpot: "Tap a glowing spot, or drag the piece onto it.", tapNext: "Tap the glowing spot to do it.", short: "{n} {k} short", confusing: "Often confused",
       noMatch: "No saved ruling yet.", noMatch2: "Press Ask to get an answer from the rules.",
       ask: "Ask", placeholder: "Describe the situation. e.g. Can I play a temperature card when it is maxed?",
@@ -70,7 +86,8 @@
       locked: "This page is locked by the admin.", editLimit: "You have used today's edits.", saved: "Saved.",
       noHist: "No edits yet.", edited: "Edited by users", before: "Before", revert: "Revert",
       verdict: "Ruling", cardNo: "Clarification #", draft: "AI draft answer · not reviewed", caution: "Note", order: "Steps",
-      differs: "Depends on expansions", base: "Base game", withExp: "With {x}", rule: "{x} rule", report: "Report a mistake",
+popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide", newest: "Newest", liked: "Most liked", viewed: "Most viewed", likes: "Likes", comments: "Comments", views: "Views", notice: "Notice",
+      noPosts: "No guides for this game yet.", noPosts2: "Posts tagged with this game appear here.", postFail: "Could not load posts.", primer: "New to the game?",       differs: "Depends on expansions", base: "Base game", withExp: "With {x}", rule: "{x} rule", report: "Report a mistake",
       reportPh: "What is wrong? (optional)", reported: "Thanks. We will check it.", related: "Related",
       autoOn: "Turned on for your question", noCards: "No ruling cards yet.",
     },
@@ -231,11 +248,18 @@
     ".six{margin-top:30px}.six ol{margin:0;padding-left:22px;columns:2;column-gap:36px}.six li{margin-bottom:7px;break-inside:avoid}",
     // 헷갈리는 규칙
     ".ask.top{border:0;background:none;padding:20px 20px 0}.ask .row{align-items:stretch}.ask .row textarea{min-height:54px;height:54px;font-size:17px;border:2px solid var(--rm-fg);border-radius:14px;padding:12px 16px;resize:none;overflow:hidden}.ask .row textarea:focus{outline:0;border-color:var(--rm-accent)}",
-    ".fq{padding:14px 20px 28px}.q{border-bottom:1px solid var(--rm-line)}.q>button{border:0;background:none;width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) 20px;gap:2px 14px;text-align:left;padding:16px 0;align-items:start;cursor:pointer}",
+    ".fq{padding:14px 20px 28px}.q{border-bottom:1px solid var(--rm-line)}.q>button{border:0;background:none;width:100%;display:grid;grid-template-columns:86px minmax(0,1fr) 20px;gap:2px 14px;text-align:left;padding:16px 0;align-items:start;cursor:pointer}",
+    ".pop{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pop span{flex:none;color:var(--rm-muted);font-size:14px;font-weight:650;margin-right:4px}.pop button{flex:none;border:1px solid var(--rm-line);background:var(--rm-bg);border-radius:18px;min-height:36px;padding:0 14px;font-size:14.5px;cursor:pointer;white-space:nowrap}.pop button:hover{border-color:var(--rm-accent);color:var(--rm-accent)}",
+    ".q>button>.v{justify-self:start;margin-top:3px;display:inline-flex;align-items:center;gap:5px;font-size:14px;line-height:1;padding:7px 11px 7px 8px;border-radius:16px;white-space:nowrap;background:color-mix(in srgb,currentColor 13%,var(--rm-bg))}.q>button>.v i{font-style:normal;font-size:12px;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:currentColor}.q>button>.v i::first-letter{color:var(--rm-bg)}.jump{display:block;width:fit-content;align-self:start;justify-self:start;border:1.5px solid var(--rm-accent);color:var(--rm-accent);background:none;border-radius:10px;min-height:40px;padding:0 14px;font-weight:650;font-size:15px;margin:12px 0 4px;cursor:pointer}",
     ".v{font-weight:800;font-size:16px;line-height:1.5;color:var(--rm-ok)}.v.no{color:var(--rm-no)}.v.partial{color:var(--rm-warn)}.v.info{color:var(--rm-accent)}.q .t{display:block;color:var(--rm-muted);font-size:14.5px;line-height:1.5}.q .h{font-weight:680;font-size:17px;line-height:1.4;display:block}",
     ".q .ar{width:9px;height:9px;margin:8px 5px;border:solid var(--rm-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}.q.open .ar{transform:translateY(5px) rotate(225deg)}",
-    ".q .acard{border:0;border-radius:0;margin:0 0 20px 76px}.q .acard .ab{padding:0}.q .acard .tx{font-size:16px}.none{padding:40px 0;text-align:center}.none p{margin:0 0 6px}",
+    ".q .acard{border:0;border-radius:0;margin:0 0 20px 100px}.q .acard .ab{padding:0}.q .acard .tx{font-size:16px}.none{padding:40px 0;text-align:center}.none p{margin:0 0 6px}",
     ".acard .tx{font-size:16px}.acard .vr .vo,.acard .cau{font-size:14.5px}.acard .src,.acard .flt,.acard .fs span,.acard .rel .lab,.acard .rel button,.acard .am span{font-size:13px}.acard .fs{border:0}.acard .fl{border:0}",
+    // 게임 정보: 연동한 게시판 글
+    ".pst{padding:18px 20px 8px}.phd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:8px}.phd h4,.prm{font-size:20px;letter-spacing:-.02em;margin:0}.phd h4{margin-right:auto}.phd h4 b{color:var(--rm-accent);font-size:17px}.phd .go{min-height:44px}.prm{padding:22px 20px 0;border-top:1px solid var(--rm-line);margin-top:16px}",
+    ".po{border:0;background:none;width:100%;display:flex;gap:18px;align-items:center;text-align:left;padding:16px 0;border-bottom:1px solid var(--rm-line);cursor:pointer}.po .w{flex:1;min-width:0}.po i{font-style:normal;font-size:13px;font-weight:700;color:var(--rm-accent);background:color-mix(in srgb,var(--rm-accent) 12%,var(--rm-bg));border-radius:7px;padding:2px 8px;margin-right:8px}.po .nt{color:var(--rm-warn);background:color-mix(in srgb,var(--rm-warn) 14%,var(--rm-bg))}.po strong{font-size:17px;line-height:1.4}.po:hover strong{color:var(--rm-accent)}.po .w>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--rm-muted);font-size:15px;line-height:1.5;margin-top:4px}.po small{display:block;color:var(--rm-muted);font-size:13px;margin-top:6px}.po img{width:104px;height:78px;object-fit:cover;border-radius:10px;flex:none}",
+    // 차례 단계 툴팁
+    ".panel{position:relative}.ltip{position:absolute;z-index:6;width:min(360px,calc(100% - 24px));box-sizing:border-box;background:var(--rm-pop);color:var(--rm-fg);border-radius:14px;padding:16px 18px 12px;box-shadow:0 14px 40px #0006,0 0 0 1px var(--rm-line)}.ltip::before{content:'';position:absolute;top:-7px;left:var(--ax);width:14px;height:14px;margin-left:-7px;background:inherit;transform:rotate(45deg);box-shadow:-1px -1px 0 var(--rm-line)}.ltip h4{font-size:17px;margin:0 34px 6px 0}.ltip ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.55}.ltip .x{position:absolute;right:8px;top:8px;border:0;background:none;width:36px;height:36px;font-size:20px;cursor:pointer}.ltip .lk{min-height:36px}",
     // 구성물 자세히
     ".ov{position:fixed;inset:0;z-index:2147483000;background:#0a0f18b3;display:grid;place-items:center;padding:20px;overscroll-behavior:contain}.ov[hidden]{display:none}",
     ".dlg{--rm-bg:#1b2432;--rm-fg:#eef2f8;--rm-muted:#9fadc0;--rm-line:#324054;--rm-soft:#263245;--rm-accent:#7fb0ff;--rm-ok:#5fd394;--rm-no:#ff9289;--rm-warn:#f5c451;width:min(1040px,100%);height:min(760px,100%);background:#141b27;color:var(--rm-fg);border:1px solid var(--rm-line);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #000a;display:grid;gap:12px;padding:0 14px 14px;grid-template:auto minmax(0,1fr) auto/minmax(0,1.45fr) minmax(0,1fr);word-break:keep-all;overflow-wrap:break-word}",
@@ -257,7 +281,7 @@
     ".eye>div>img:first-child{transition:filter .3s}.dim>div>img:first-child{filter:brightness(.6)}.spot{--g:#ffd23f;position:absolute;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 0 calc(3px/var(--z)) var(--g),0 0 calc(20px/var(--z)) calc(5px/var(--z)) #ffd23f99;animation:glow 1.3s infinite alternate}.dim .spot:not(.no){backdrop-filter:brightness(1.7)}@keyframes glow{to{box-shadow:0 0 0 calc(4px/var(--z)) var(--g),0 0 calc(30px/var(--z)) calc(11px/var(--z)) #ffd23fbb}}.spot:hover,.spot.on,.spot:focus-visible{--g:#fff;z-index:4;outline:0}.spot img{width:84%;opacity:0;pointer-events:none;transition:opacity .15s}.spot:hover img,.spot.on img{opacity:.85}",
     ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.show img{opacity:.8;width:96%}.spot.mum em{opacity:0}.spot.mum:hover em,.spot.mum.on em{opacity:1}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
     "@container (max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}.pcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.pcs.busy{display:none}.pc img{height:58px}.pc{font-size:13px}.tray li{padding:4px 9px 4px 5px;font-size:13px}.tray b{font-size:16px}}@media (prefers-reduced-motion:reduce){.eye *,.eye .spot,.tray *{animation:none!important;transition:none!important}}",
-    "@container (max-width:640px){.head{padding:6px 16px 0}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
+    "@container (max-width:640px){.head{padding:6px 16px 0}.phd .trk{order:3}.pst,.prm{padding-inline:16px}.pst{padding-top:14px}.po img{width:84px;height:64px}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
     "@media (max-width:760px){.ov{padding:10px}.dlg{height:min(780px,100%);padding:0 10px 10px;gap:8px;grid-template:auto minmax(0,1fr) minmax(0,1.05fr) auto/minmax(0,1fr)}.dtop{flex-wrap:wrap;margin:0 -10px;padding:4px 4px 8px 14px;gap:0 8px}.dtop .sx{order:3;width:calc(100% - 10px)}.vbox h4{font-size:17px;padding:9px 12px}.vnav button{min-height:40px}.dtabs button{min-height:44px;font-size:14px;padding:0 4px}.sdb{padding:12px}.film p{display:none}.reel button{width:112px;font-size:13px;grid-template-rows:54px 1fr}.reel button>span{padding:5px}.reel img{max-height:44px}.reel em{padding:5px 8px}.reel small{display:none}.ov.big .dlg{padding:0}}",
     "@media (prefers-reduced-motion:reduce){*{transition:none!important}}",
   ].join("\n");
@@ -925,10 +949,39 @@
       var h = "";
       if (state.tab === "setup" && table()) h = stageHtml();
       if (state.tab === "how_to_play") h = playHtml();
+      if (state.tab === "game_info" && opts.posts) h = '<div class="pst"></div>' + (chapters().length ? '<h4 class="prm">' + esc(T.primer) + "</h4>" : "");
       p.innerHTML = h + (chapters().length ? '<div class="rd"></div>' : h ? "" : '<div class="empty" style="padding:20px">' + esc(T.empty) + "</div>");
       if (state.tab === "setup" && table()) { fitStage(); drawTip(); }
       if (state.tab === "how_to_play") drawPlay();
+      if ($(".pst")) loadPosts();
       renderReader();
+    }
+
+    // ------------------------------------------------ 게임 정보: 고객사 게시판의 글 (opts.posts)
+    // 글은 룰 마스터가 저장하지 않는다. 고객사 페이지가 list() 로 건네준 목록을 보여 주고, 누르면 open() 으로 돌려준다
+    async function loadPosts() {
+      var of = state.content;
+      drawPosts();
+      try {
+        var L = await opts.posts.list(of.game);
+        if (state.content !== of) return;
+        state.posts = L || [];
+      } catch (e) { state.posts = state.posts || "fail"; }
+      drawPosts();
+    }
+    $(".panel").addEventListener("error", function (e) { if (e.target.closest(".po")) e.target.remove(); }, true); // 깨진 글 그림은 뺀다
+    function drawPosts() {
+      var box = $(".pst"), P = state.posts, by = state.psort || "date";
+      if (!box) return;
+      var ok = Array.isArray(P), L = ok ? P.slice().sort(function (a, b) { return (b.notice ? 1 : 0) - (a.notice ? 1 : 0) || (by === "date" ? new Date(b.date) - new Date(a.date) : (b[by] || 0) - (a[by] || 0)) || new Date(b.date) - new Date(a.date); }) : [];
+      box.innerHTML = '<div class="phd"><h4>' + esc(opts.posts.name || T.board) + (ok ? " <b>" + P.length + "</b>" : "") + "</h4>" +
+        (L.length > 1 ? '<div class="trk" role="group">' + [["date", T.newest], ["likes", T.liked], ["views", T.viewed]].map(function (o) { return '<button type="button" data-psort="' + o[0] + '" aria-pressed="' + (o[0] === by) + '">' + esc(o[1]) + "</button>"; }).join("") + "</div>" : "") +
+        (opts.posts.write ? '<button type="button" class="go" data-pwrite>' + esc(T.write) + "</button>" : "") + "</div>" +
+        (!ok ? '<p class="muted">' + esc(P === "fail" ? T.postFail : T.loading) + "</p>" : L.map(function (p) {
+          var meta = [p.author, p.date ? new Date(p.date).toLocaleDateString(lang === "en" ? "en-US" : "ko-KR") : ""].concat([["likes", p.likes], ["comments", p.comments], ["views", p.views]].map(function (m) { return m[1] ? T[m[0]] + " " + m[1] : ""; })).filter(Boolean);
+          return '<button type="button" class="po" data-post="' + attr(p.id) + '"><span class="w">' + (p.notice || p.category ? '<i class="' + (p.notice ? "nt" : "") + '">' + esc(p.notice ? T.notice : p.category) + "</i>" : "") + "<strong>" + esc(p.title) + "</strong>" +
+            (p.summary ? "<span>" + esc(p.summary) + "</span>" : "") + "<small>" + meta.map(esc).join(" · ") + "</small></span>" + (/^https:\/\//.test(p.image || "") ? '<img src="' + attr(p.image) + '" alt="" loading="lazy">' : "") + "</button>";
+        }).join("") || '<div class="none"><p><b>' + esc(T.noPosts) + "</b></p><p>" + esc(T.noPosts2) + "</p></div>");
     }
 
     // ------------------------------------------------ 읽기: 정리 글 목록 + 그림 (게임 준비·방법·정보 공용)
@@ -1094,6 +1147,24 @@
       var c = chapters()[readIdx()], cur = c && c.game_id === state.content.game.id ? c.step_order : -1;
       box.innerHTML = t.map(function (s) { return '<li class="' + (s.ch === cur ? "now" : "") + '"><button type="button" data-turn="' + s.ch + '">' + esc(s.t) + "</button></li>"; }).join("");
     }
+    // 차례 단계를 누르면 그때 챙길 규칙만 짧게 (tips: 단계마다 [문장, ...], 끝에 숫자가 있으면 정리 글 번호)
+    function tipsOf(i) { var p = ui().play || ui().rail; return (p && p.tips && p.tips[i]) || null; }
+    function loopLi(t, i, cls) {
+      return '<li class="' + cls + '">' + (tipsOf(i) ? '<button type="button" data-lstep="' + i + '" aria-expanded="' + (state.lstep === i) + '">' + esc(t) + "</button>" : esc(t)) + "</li>";
+    }
+    function drawLtip() {
+      var L = $(".loop"), old = $(".ltip"), i = state.lstep, tp = tipsOf(i);
+      if (old) old.remove();
+      $$(".loop [data-lstep]").forEach(function (b) { b.setAttribute("aria-expanded", +b.dataset.lstep === i); });
+      if (!L || !tp || state.view !== "turn") return;
+      var ch = tp.filter(function (x) { return typeof x === "number"; })[0], n = L.children.length, w = L.parentNode.clientWidth, box = document.createElement("div");
+      box.className = "ltip";
+      box.innerHTML = '<button type="button" class="x" data-lclose aria-label="' + T.close + '">×</button><h4>' + esc(L.children[i].textContent) + "</h4><ul>" + tp.filter(function (x) { return typeof x === "string"; }).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        (ch ? '<button type="button" class="lk" data-goto="how_to_play|' + chapters("how_to_play").findIndex(function (c) { return c.game_id === state.content.game.id && c.step_order === ch; }) + '">' + esc(T.howtoRule) + "</button>" : "");
+      L.insertAdjacentElement("afterend", box);
+      var x = 20 + (w - 40) * (i + 0.5) / n, bw = box.offsetWidth, l = Math.max(12, Math.min(x - bw / 2, w - bw - 12));
+      box.style.left = l + "px"; box.style.top = L.offsetTop + L.offsetHeight - 4 + "px"; box.style.setProperty("--ax", x - l + "px");
+    }
     function railCards(tags) {
       return (hasCards() ? state.content.cards : []).map(function (c) { return { c: c, n: tags.reduce(function (m, t, i) { return (c.tags || []).indexOf(t) >= 0 ? m + tags.length - i : m; }, 0) }; })
         .filter(function (o) { return o.n; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3)
@@ -1101,7 +1172,7 @@
     }
     function drawRail() {
       var r = ui().rail, s = state.rail, w = 100 / r.slots, a = r.acts[s.act], tk = r.track;
-      $(".loop").innerHTML = r.loop.map(function (t, i) { return '<li class="' + (i < s.step ? "done" : i === s.step ? "now" : "") + '">' + esc(t) + "</li>"; }).join("");
+      $(".loop").innerHTML = r.loop.map(function (t, i) { return loopLi(t, i, i < s.step ? "done" : i === s.step ? "now" : ""); }).join(""); drawLtip();
       $(".rail").classList.toggle("has", !!a && s.step < 4);
       $$(".act").forEach(function (b) { var id = +b.getAttribute("data-act"); b.style.left = 0.8 + s.order.indexOf(id) * (w - 0.1) + "%"; b.classList.toggle("on", id === s.act && s.step < 4); });
       if (tk) $(".tk").style.left = tk.start - s.brk * tk.step + "%";
@@ -1323,7 +1394,7 @@
     }
     function drawTry(first) {
       var u = ui().play, s = state.play, st = s.path[s.i], busy = !!st, cur = s.act !== null ? u.acts[s.act] : null, last = s.i === s.path.length - 1;
-      $(".loop").innerHTML = u.loop.map(function (t, i) { var at = !busy ? 0 : st.l !== undefined ? st.l : s.out !== null ? 2 : 1; return '<li class="' + (i < at ? "done" : i === at ? "now" : "") + '">' + esc(t) + "</li>"; }).join("");
+      $(".loop").innerHTML = u.loop.map(function (t, i) { var at = !busy ? 0 : st.l !== undefined ? st.l : s.out !== null ? 2 : 1; return loopLi(t, i, i < at ? "done" : i === at ? "now" : ""); }).join(""); drawLtip();
       $(".tray").innerHTML = u.counts.filter(function (c) { return !c.hide; }).map(function (c) {
         var d = s.diff[c.k], show = c.show ? c.show[s.v[c.k]] : s.v[c.k];
         return '<li class="' + (d ? (d > 0 ? "up" : "dn") : "") + '">' + (c.img ? '<img src="' + attr(pic(c.img)) + '" alt="">' : "") + "<span>" + esc(c.name) + "</span><b>" + esc(show) + "</b>" + (d ? "<i>" + (d > 0 ? "+" : "−") + Math.abs(d) + "</i>" : "") + "</li>";
@@ -1369,26 +1440,52 @@
       var need = words.length < 3 ? 1 : Math.ceil(words.length * 0.6);
       return state.content.cards.map(function (c) { return { c: c, n: matchScore(c, words) }; }).filter(function (o) { return o.n >= need; }).sort(function (a, b) { return b.n - a.n; }).map(function (o) { return o.c; });
     }
-    function topTags() {
-      var n = {};
-      state.content.cards.forEach(function (c) { (c.tags || []).forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
-      return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 8);
+    // 글이 몇 개 안 되는 분류는 첫 분류에 합친다
+    function kindsOf() {
+      if (kindsOf.of !== state.content) {
+        var by = {}, n = {};
+        state.content.cards.forEach(function (c) { by[c.id] = faqKind(c); n[by[c.id]] = (n[by[c.id]] || 0) + 1; });
+        Object.keys(by).forEach(function (id) { if (n[by[id]] < 3) by[id] = 0; });
+        kindsOf.of = state.content; kindsOf.by = by;
+      }
+      return kindsOf.by;
+    }
+    // 많이 물어본 순서, 아직 기록이 없으면 분류마다 하나씩
+    function popular() {
+      var K = kindsOf(), L = state.content.cards, out = L.filter(function (c) { return c.asks > 1; }).sort(function (a, b) { return b.asks - a.asks; }).slice(0, 4);
+      FAQ_KINDS.forEach(function (_, i) {
+        var c = L.filter(function (x) { return K[x.id] === i && x.question.length < 28 && out.indexOf(x) < 0; })[0];
+        if (c && out.length < 4) out.push(c);
+      });
+      return out;
+    }
+    // 이 판정과 이어지는 정리 글: 제목에 태그가 들어 있는 글
+    function chapterFor(c) {
+      var best = null;
+      ["how_to_play", "setup"].forEach(function (sec) {
+        chapters(sec).forEach(function (x, i) {
+          var t = x.title.replace(/\s/g, ""), n = (c.tags || []).reduce(function (m, w, k) { return m + (w.length > 1 && t.indexOf(w) >= 0 ? 5 - Math.min(k, 3) : 0); }, 0);
+          if (n && x.game_id === c.game_id && (!best || n > best.n)) best = { n: n, sec: sec, i: i, title: x.title };
+        });
+      });
+      return best;
     }
     function renderFaq() {
       var box = $(".fq");
       if (!box) return;
-      var base = found(), tag = state.tag, has = function (t) { return base.filter(function (c) { return (c.tags || []).indexOf(t) >= 0; }); };
-      var tags = topTags();
-      if (tag && tags.indexOf(tag) < 0) tag = state.tag = null;
-      var L = tag ? has(tag) : base, old = $(".fq .sx"), left = old ? old.scrollLeft : 0;
-      box.innerHTML = '<div class="sx"><div class="trk" role="group">' + [null].concat(tags.filter(function (t) { return t === tag || has(t).length; })).map(function (t) {
-        return '<button type="button" data-tag="' + attr(t || "") + '" aria-pressed="' + (t === tag) + '">' + esc(t || T.all) + "<b>" + (t ? has(t) : base).length + "</b></button>";
-      }).join("") + "</div></div>" + (L.map(function (c) {
+      var base = found(), K = kindsOf(), has = function (i) { return base.filter(function (c) { return K[c.id] === i; }); };
+      var tag = state.tag, L = tag !== null ? has(tag) : base, old = $(".fq .trk"), left = old ? old.parentNode.scrollLeft : 0;
+      var pop = $(".ask textarea").value.trim() ? [] : popular();
+      var kinds = FAQ_KINDS.map(function (_, i) { return i; }).filter(function (i) { return i === tag || has(i).length; });
+      box.innerHTML = (pop.length ? '<div class="sx pop"><span>' + esc(T.popular) + "</span>" + pop.map(function (c) { return '<button type="button" data-faq="' + attr(c.id) + '">' + esc(c.question) + "</button>"; }).join("") + "</div>" : "") +
+        '<div class="sx"><div class="trk" role="group">' + [null].concat(kinds).map(function (i) {
+          return '<button type="button" data-tag="' + (i === null ? "" : i) + '" aria-pressed="' + (i === tag) + '">' + esc(i === null ? T.all : FAQ_KINDS[i][lang]) + "<b>" + (i === null ? base : has(i)).length + "</b></button>";
+        }).join("") + "</div></div>" + (L.map(function (c) {
         var o = state.openCard === c.id;
-        return '<div class="q' + (o ? " open" : "") + '" data-qid="' + attr(c.id) + '"><button type="button" data-q="' + attr(c.id) + '" aria-expanded="' + o + '"><span class="v ' + esc(c.verdict) + '">' + esc(VL[c.verdict] || VL.info) + '</span><span class="w"><span class="t">' + esc(c.question) +
+        return '<div class="q' + (o ? " open" : "") + '" data-qid="' + attr(c.id) + '"><button type="button" data-q="' + attr(c.id) + '" aria-expanded="' + o + '"><span class="v ' + esc(c.verdict) + '"><i aria-hidden="true">' + esc(VI[c.verdict] || "i") + "</i>" + esc(VL[c.verdict] || VL.info) + '</span><span class="w"><span class="t">' + esc(c.question) +
           (c.is_expansion ? " · " + esc(shortTitle(c.game_title)) : "") + '</span><span class="h">' + esc(headOf(c)) + '</span></span><span class="ar" aria-hidden="true"></span></button>' + (o ? cardBlock(c, null, true) : "") + "</div>";
       }).join("") || '<div class="none"><p><b>' + esc(T.noMatch) + "</b></p><p>" + esc(T.noMatch2) + "</p></div>");
-      $(".fq .sx").scrollLeft = left;
+      $(".fq .trk").parentNode.scrollLeft = left;
     }
     function openFaq(id) {
       closeInspector();
@@ -1442,7 +1539,7 @@
       }
       var rel = related(c).map(function (r) { return '<button type="button" data-rel="' + attr(r.id) + '">' + esc(r.question) + "</button>"; }).join("");
       var head = ov.expFirst ? ov.list[0] : c;
-      var verdict = ov.expFirst ? (ov.list[0].verdict || c.verdict) : c.verdict;
+      var verdict = ov.expFirst ? (ov.list[0].verdict || c.verdict) : c.verdict, jump;
       return '<div class="acard" data-card="' + attr(c.id) + '">' +
         (bare ? "" : '<div class="vband ' + esc(verdict) + '"><span class="vi">' + esc(vtag(verdict)) + "</span><span>" + esc(head.headline) + "</span></div>") +
         '<div class="ab">' + (meta.length ? '<div class="am">' + meta.join("") + "</div>" : "") +
@@ -1452,6 +1549,7 @@
         fl + vr +
         '<div class="src"><span>' + (c.source_ref ? esc(T.source) + ": " + esc(c.source_ref) : "") + '</span><button type="button" data-report="' + attr(c.id) + '">' + esc(T.report) + "</button></div>" +
         '<div class="rpbox"></div>' +
+        (bare && (jump = chapterFor(c)) ? '<button type="button" class="jump" data-goto="' + jump.sec + "|" + jump.i + '">' + esc(T.ruleSee.replace("{x}", jump.title)) + " →</button>" : "") +
         (rel ? '<div class="rel"><span class="lab">' + esc(T.related) + "</span>" + rel + "</div>" : "") +
         "</div></div>";
     }
@@ -1659,8 +1757,14 @@
       else if ("rnext" in d) railNext();
       else if ("rback" in d) { state.rail.step = 1; drawRail(); }
       else if (d.asset) inspect(d.asset);
+      else if (d.goto) { var g = d.goto.split("|"); goChapter(g[0], +g[1]); }
+      else if (d.post) opts.posts.open(state.posts.filter(function (x) { return String(x.id) === d.post; })[0]);
+      else if (d.psort) { state.psort = d.psort; drawPosts(); }
+      else if ("pwrite" in d) opts.posts.write(state.content.game);
+      else if (d.lstep) { state.lstep = state.lstep === +d.lstep ? null : +d.lstep; drawLtip(); }
+      else if ("lclose" in d) { state.lstep = null; drawLtip(); }
       else if (d.faq) openFaq(d.faq);
-      else if ("tag" in d) { state.tag = d.tag || null; state.openCard = null; renderFaq(); }
+      else if ("tag" in d) { state.tag = d.tag ? +d.tag : null; state.openCard = null; renderFaq(); }
       else if (d.q) { state.openCard = state.openCard === d.q ? null : d.q; renderFaq(); var q = $('[data-q="' + d.q + '"]'); if (q) q.focus({ preventScroll: true }); }
     });
     function redrawScene(el) {
@@ -1741,7 +1845,7 @@
           r = await req("GET", "/v1/content?" + gameQuery());
         }
         if (r.status !== 200) throw new Error(r.body.message || T.fail);
-        state.content = r.body;
+        state.content = r.body; state.posts = null;
         // 켠 확장에 맞춰 본판 그림에 확장 단계를 끼우거나 뺀다
         var active = {};
         (r.body.expansions || []).forEach(function (e) { active[e.id] = true; });
@@ -1974,5 +2078,5 @@
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.1.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.2.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);

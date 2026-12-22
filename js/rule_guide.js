@@ -10,6 +10,8 @@
  *   (이름이 달라도 됨, 예: 헤게모니 ↔ "헤게모니: 당신의 사회 계층을…"). 연결 안 된 게임은 띄어쓰기·대소문자를 무시한 이름으로 맞춘다.
  * - 🌟 [2026-12-20] 게임 목록 화면에서도 "📖 룰 가이드" 버튼 → 창으로 바로 연다 (openModal).
  * - 🌟 [2026-12-22] 위젯 2.0(테이블 그림 화면)은 화면을 거의 다 쓰는 창에서 연다. 게시판 공략 탭도 본문 안에 펼치지 않고 같은 창으로.
+ * - 🌟 [2026-12-22] 위젯 '게임 정보' 탭에 게시판 '공략' 글 가운데 그 게임(game_name)으로 쓴 글을 연동한다 (postsFor).
+ *   글은 아카이브에만 있고 깃뿔로 보내지 않는다. 글을 누르면 창을 닫고 게시판의 그 글로 간다.
  */
 Boako.RuleGuide = (() => {
     const BASE = 'https://jxunyqtfteynvuweafdy.supabase.co/functions/v1';
@@ -95,6 +97,54 @@ Boako.RuleGuide = (() => {
         el.querySelector('[data-rg-open]').onclick = () => openModal(game.id);
     }
 
+    // '게임 정보' 탭에 보일 공략글. 게시판과 같은 조건(공략, 삭제·임시글 제외)으로 읽고, 게임 이름은 띄어쓰기를 무시해 맞춘다
+    function postsFor(game) {
+        const plain = (html) => {
+            const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+            const img = doc.querySelector('img');
+            doc.querySelectorAll('style,script,iframe').forEach((n) => n.remove());
+            return { text: (doc.body.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140), image: img ? img.getAttribute('src') : null };
+        };
+        const list = async () => {
+            const { data: tags, error } = await Boako.db.from('board_posts').select('id, game_name')
+                .eq('category', '공략').eq('is_deleted', false).eq('is_draft', false).not('game_name', 'is', null);
+            if (error) throw error;
+            const mine = [norm(game.name), norm(game.title)];
+            const ids = (tags || []).filter((p) => mine.includes(norm(p.game_name))).map((p) => p.id).sort((a, b) => b - a).slice(0, 50);
+            if (!ids.length) return [];
+            const [{ data: posts, error: e2 }, { data: comments }] = await Promise.all([
+                Boako.db.from('board_posts').select('id, author_id, title, content, is_notice, view_count, like_count, created_at').in('id', ids),
+                Boako.db.from('board_comments').select('post_id').eq('is_deleted', false).in('post_id', ids),
+            ]);
+            if (e2) throw e2;
+            const { data: people } = await Boako.db.from('profiles').select('id, full_name').in('id', [...new Set(posts.map((p) => p.author_id))]);
+            const names = Object.fromEntries((people || []).map((p) => [p.id, p.full_name]));
+            return posts.map((p) => {
+                const c = plain(p.content);
+                return { id: p.id, title: p.title, summary: c.text, image: c.image, author: names[p.author_id] || '익명', date: p.created_at,
+                    likes: p.like_count, views: p.view_count, comments: (comments || []).filter((x) => x.post_id === p.id).length, notice: p.is_notice };
+            });
+        };
+        const board = async () => {
+            document.querySelector('#rg-modal [data-rg-close]')?.click();
+            if (Boako.MobileShell && document.getElementById('mobile-content-area')) await Boako.MobileShell.openBoard();
+            else await Boako.View.render('board');
+            await new Promise((ok) => setTimeout(ok, 150));
+        };
+        return {
+            name: '공략게시판',
+            list,
+            open: async (p) => { await board(); Boako.Board.openDetail(p.id); },
+            write: async () => {
+                await board();
+                await Boako.Board.openGuideForGame(game.name);
+                await Boako.Board.openWriteModal();
+                const input = document.getElementById('board-input-game-search'); // 로그인 전이면 글쓰기가 열리지 않는다
+                if (input) { input.value = game.name; Boako.Board.State.selectedGameName = game.name; }
+            },
+        };
+    }
+
     async function mountWidget(slot, note, game) {
         try {
             await loadWidget();
@@ -103,7 +153,7 @@ Boako.RuleGuide = (() => {
                 ? '로그인한 회원이라 글마다 ✎ 고치기가 바로 열려요. 고친 기록에는 이름 대신 가명만 남아요.'
                 : '틀린 내용이 있으면 ✎ 고치기를 눌러 로그인하고 고칠 수 있어요.';
             slot.innerHTML = '<div></div>';
-            const opts = { api: API, gameId: game.id, widgetKey: WIDGET_KEY, brand: '룰 가이드', accent: '#7c3aed' };
+            const opts = { api: API, gameId: game.id, widgetKey: WIDGET_KEY, brand: '룰 가이드', accent: '#7c3aed', posts: postsFor(game) };
             if (session) opts.getToken = getToken;
             window.RuleMaster.mount(slot.firstChild, opts);
         } catch (e) {
