@@ -31,6 +31,11 @@
   ];
   var TXT = {
     ko: {
+      all: "전체", askPh: "이럴 땐 어떻게 돼요? 예) ", prev: "이전", next: "다음", close: "닫기", bigger: "크게", smaller: "작게",
+      players: "인원수", nPlayers: "인", whole: "전체 보기", start: "게임 시작", tableAlt: "준비가 끝난 테이블", pinHint: "내 테이블과 맞춰 보고, 번호를 눌러 보세요.",
+      pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "규칙·Q&A", seenIn: "이 구성물이 나오는 글",
+      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", confusing: "헷갈리는 상황",
+      noMatch: "맞는 답이 아직 없어요.", noMatch2: "질문하기를 누르면 규칙을 찾아 바로 답해 드려요.",
       ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
       empty: "아직 정리된 내용이 없습니다.", loading: "불러오는 중…", thinking: "규칙을 찾아보는 중…",
       helpful: "도움 됐어요", wrong: "틀렸어요", sendFix: "보내기", fixPh: "어디가 틀렸는지 알려 주세요 (선택)",
@@ -48,6 +53,11 @@
       autoOn: "질문에 맞춰 자동으로 켰어요", noCards: "아직 정리된 판정 카드가 없어요.",
     },
     en: {
+      all: "All", askPh: "What happens when…? e.g. ", prev: "Previous", next: "Next", close: "Close", bigger: "Zoom in", smaller: "Zoom out",
+      players: "Players", nPlayers: "P", whole: "Whole table", start: "Start playing", tableAlt: "Finished setup", pinHint: "Compare with your table and tap a number.",
+      pinSome: "{n} of {a} checked.", pinAll: "All checked.", howto: "Full setup", parts: "View component", part: "Component", rulesQa: "Rules & Q&A", seenIn: "Pages with this component",
+      kCard: "Cards", kBoard: "Boards", kToken: "Tokens & tiles", myTurn: "Try a turn", gameEnd: "Game end & scoring", allRules: "All rules", reset: "Reset", confusing: "Often confused",
+      noMatch: "No saved ruling yet.", noMatch2: "Press Ask to get an answer from the rules.",
       ask: "Ask", placeholder: "Describe the situation. e.g. Can I play a temperature card when it is maxed?",
       empty: "Nothing here yet.", loading: "Loading…", thinking: "Checking the rules…",
       helpful: "Helpful", wrong: "Wrong", sendFix: "Send", fixPh: "What is wrong? (optional)",
@@ -67,32 +77,17 @@
   };
 
   var CSS = [
-    ":host{all:initial;display:block;--rm-accent:#3b6fd8;--rm-bg:#fff;--rm-fg:#1d2330;--rm-muted:#667085;--rm-line:#e4e7ec;--rm-soft:#f5f7fb;--rm-warn:#9a6700;--rm-warn-bg:#fff8e6;--rm-ok:#1d8a4e;--rm-no:#c0362c;--rm-hi:#f5b400;",
-    "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Segoe UI',sans-serif;font-size:15px;line-height:1.6;color:var(--rm-fg)}",
-    "@media (prefers-color-scheme:dark){:host(:not([data-theme=light])){--rm-bg:#171a21;--rm-fg:#e8eaf0;--rm-muted:#98a2b3;--rm-line:#2c313c;--rm-soft:#1f232c;--rm-warn:#f5c451;--rm-warn-bg:#2b2616;--rm-ok:#4fd08a;--rm-no:#ff8a80}}",
-    ":host([data-theme=dark]){--rm-bg:#171a21;--rm-fg:#e8eaf0;--rm-muted:#98a2b3;--rm-line:#2c313c;--rm-soft:#1f232c;--rm-warn:#f5c451;--rm-warn-bg:#2b2616;--rm-ok:#4fd08a;--rm-no:#ff8a80}",
+    ":host{all:initial;display:block;--rm-accent:#3b6fd8;--rm-bg:#fff;--rm-fg:#1d2330;--rm-muted:#667085;--rm-line:#e4e7ec;--rm-soft:#f5f7fb;--rm-warn:#9a6700;--rm-warn-bg:#fff8e6;--rm-ok:#1d8a4e;--rm-no:#c0362c;--rm-hi:#f5b400;--rm-felt:#1b474b;--rm-pop:#fff;--rm-pin:#6d3be0;--rm-onacc:#fff;",
+    "font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Segoe UI',sans-serif;font-size:16px;line-height:1.55;color:var(--rm-fg)}",
+    "@media (prefers-color-scheme:dark){:host(:not([data-theme=light])){--rm-bg:#171a21;--rm-fg:#e8eaf0;--rm-muted:#98a2b3;--rm-line:#2c313c;--rm-soft:#1f232c;--rm-warn:#f5c451;--rm-warn-bg:#2b2616;--rm-ok:#4fd08a;--rm-no:#ff8a80;--rm-pop:#1f242d}}",
+    ":host([data-theme=dark]){--rm-bg:#171a21;--rm-fg:#e8eaf0;--rm-muted:#98a2b3;--rm-line:#2c313c;--rm-soft:#1f232c;--rm-warn:#f5c451;--rm-warn-bg:#2b2616;--rm-ok:#4fd08a;--rm-no:#ff8a80;--rm-pop:#1f242d}",
     "*{box-sizing:border-box}",
-    ".box{background:var(--rm-bg);border:1px solid var(--rm-line);border-radius:14px;overflow:hidden}",
-    ".head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 16px 0}",
-    ".title{font-size:17px;font-weight:700;margin:0}.brand{font-size:12px;color:var(--rm-muted)}",
-    ".exp{padding:2px 16px 0;font-size:12px;color:var(--rm-muted)}",
-    ".exp.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 16px 8px}",
     ".exp .lab{font-size:12px;color:var(--rm-muted);margin-right:2px}",
     ".exp .chip{border:1px solid var(--rm-line);background:var(--rm-bg);color:var(--rm-muted);border-radius:999px;font:inherit;font-size:12.5px;padding:5px 11px;cursor:pointer;min-height:30px;display:inline-flex;align-items:center;gap:5px}",
     ".exp .chip::before{content:'';width:9px;height:9px;border-radius:3px;border:1.5px solid currentColor;box-sizing:border-box}",
     ".exp .chip[aria-pressed=true]{border-color:var(--rm-accent);color:var(--rm-fg);background:color-mix(in srgb,var(--rm-accent) 12%,var(--rm-bg))}",
     ".exp .chip[aria-pressed=true]::before{background:var(--rm-accent);border-color:var(--rm-accent)}",
     ".exp .chip:disabled{opacity:.6;cursor:progress}",
-    ".tabs{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rm-line)}",
-    ".tabs::-webkit-scrollbar{display:none}",
-    ".tab{flex:none;border:0;background:none;color:var(--rm-muted);font:inherit;font-size:14px;padding:8px 10px 10px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}",
-    ".tab[aria-selected=true]{color:var(--rm-fg);font-weight:700;border-bottom-color:var(--rm-accent)}",
-    ".tab .n{font-size:11px;color:var(--rm-muted);margin-left:3px;font-weight:400}",
-    ".panel{padding:6px 16px 14px;max-height:var(--rm-panel-max,420px);overflow-y:auto}",
-    "details{border-bottom:1px solid var(--rm-line);padding:10px 0}details:last-child{border-bottom:0}",
-    "summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:8px;align-items:baseline}summary::-webkit-details-marker{display:none}",
-    "summary:before{content:'›';color:var(--rm-muted);transition:transform .15s;display:inline-block;width:10px}details[open] summary:before{transform:rotate(90deg)}",
-    ".from{font-size:11px;color:var(--rm-muted);font-weight:400}",
     ".md{padding:6px 0 0 18px}.md p{margin:0 0 8px}.md ul,.md ol{margin:0 0 8px;padding-left:20px}.md code{background:var(--rm-soft);padding:1px 4px;border-radius:4px;font-size:13px}",
     ".empty,.muted{color:var(--rm-muted);font-size:14px;padding:12px 0}",
     ".ask{border-top:1px solid var(--rm-line);padding:12px 16px 14px;background:var(--rm-soft)}",
@@ -113,7 +108,7 @@
     ".fix{display:flex;gap:6px;margin-top:8px}.fix textarea{min-height:38px}",
     ".err{margin-top:10px;font-size:14px;color:var(--rm-warn)}",
     ".wiki{margin-top:12px;border-top:1px dashed var(--rm-line);padding-top:10px}",
-    ".wiki .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}",
+    ".wiki .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start;padding:0}",
     ".wiki .bar button,.wiki a.away{border:1px solid var(--rm-line);background:var(--rm-bg);color:var(--rm-fg);border-radius:8px;font:inherit;font-size:13px;padding:5px 10px;cursor:pointer}",
     ".wiki a.away{text-decoration:none;display:inline-block}",
     ".wiki .bar .note,.wiki .hint{font-size:12px;color:var(--rm-muted)}",
@@ -145,33 +140,8 @@
     ".co li{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.45}",
     ".co .cn{flex:none;width:21px;height:21px;border-radius:50%;background:var(--rm-bg);color:var(--rm-fg);border:2px solid var(--rm-fg);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}",
     ".co .cd{color:var(--rm-muted)}",
-    ".cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:8px 0 2px}",
-    ".card{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--rm-bg);border:1px solid var(--rm-line);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}",
-    ".card:hover,.card:focus-visible{border-color:var(--rm-accent);box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-1px);outline:0}",
-    ".card .th{height:118px;background:var(--rm-soft);border-bottom:1px solid var(--rm-line);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}",
-    ".card .th svg{width:100%;height:100%;display:block}",
-    ".card .ct{padding:9px 11px 11px;display:flex;flex-direction:column;gap:3px}",
-    ".card .ctt{font-weight:700;font-size:14px;line-height:1.4}",
-    ".card .sum{font-size:12.5px;color:var(--rm-muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-    ".card.nopic .sum{-webkit-line-clamp:5}",
-    ".card .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.card .tg span{font-size:11px;color:var(--rm-muted);border:1px solid var(--rm-line);border-radius:999px;padding:0 7px}",
-    ".card .tg .pic{color:var(--rm-accent);border-color:var(--rm-accent)}",
-    ".ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,14,22,.5);display:flex;align-items:center;justify-content:center;padding:16px;animation:rmFade .15s ease-out}",
-    ".ov[hidden]{display:none}",
-    ".sheet{background:var(--rm-bg);color:var(--rm-fg);border-radius:16px;width:100%;max-width:780px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:rmUp .18s ease-out}",
-    ".sh-head{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--rm-line)}",
-    ".sh-head .st{flex:1;min-width:0}.sh-head .st b{display:block;font-size:17px;line-height:1.4}.sh-head .st span{font-size:12px;color:var(--rm-muted)}",
-    ".sh-head .x{flex:none;border:0;background:var(--rm-soft);color:var(--rm-fg);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}",
-    ".sh-body{overflow-y:auto;padding:4px 16px 12px}.sh-body .md{padding:6px 2px 0}",
-    ".sh-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--rm-line);font-size:13px;color:var(--rm-muted)}",
-    ".sh-foot button{border:1px solid var(--rm-line);background:var(--rm-bg);color:var(--rm-fg);border-radius:10px;font:inherit;font-size:13px;padding:7px 12px;cursor:pointer;max-width:46%;text-align:left;line-height:1.35;white-space:normal;word-break:keep-all}",
-    ".sh-foot button:disabled{visibility:hidden}.sh-foot button[data-nav=\"1\"]{text-align:right}",
-    "@keyframes rmFade{from{opacity:0}}@keyframes rmUp{from{transform:translateY(12px);opacity:0}}",
-    "@media (max-width:560px){.ov{align-items:flex-end;padding:0}.sheet{max-height:92vh;border-radius:16px 16px 0 0}.cards{grid-template-columns:1fr 1fr}.card .th{height:96px}}",
-    "@media (prefers-reduced-motion:reduce){.ov,.sheet,.card{animation:none;transition:none}}",
     ".ii{white-space:nowrap}.ii img{height:1.35em;width:auto;vertical-align:-.3em;margin:0 3px 0 1px;border-radius:3px}",
     ".acard{margin-top:12px;background:var(--rm-bg);border:1px solid var(--rm-line);border-radius:14px;overflow:hidden}",
-    ".sheet .acard{margin:8px 0 4px}",
     ".vband{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;font-weight:700;font-size:15.5px;line-height:1.45;color:#fff;background:var(--rm-ok)}",
     ".vband .vi{flex:none;border-radius:999px;background:rgba(255,255,255,.25);padding:1px 10px;font-size:13px;white-space:nowrap;margin-top:1px}",
     ".vband.no{background:var(--rm-no)}.vband.partial{background:#c27c0e}.vband.info{background:var(--rm-accent)}",
@@ -201,16 +171,81 @@
     ".acard .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acard .rel .lab{font-size:12px;color:var(--rm-muted)}",
     ".acard .rel button{border:1px solid var(--rm-line);background:var(--rm-soft);color:var(--rm-fg);border-radius:999px;font:inherit;font-size:12.5px;padding:4px 11px;cursor:pointer;text-align:left}",
     ".acard .rel button:hover{border-color:var(--rm-accent)}",
-    ".clist{display:flex;flex-direction:column;gap:8px;padding:8px 0 2px}",
-    ".citem{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;color:inherit;background:var(--rm-bg);border:1px solid var(--rm-line);border-radius:12px;padding:10px 12px;cursor:pointer}",
-    ".citem:hover,.citem:focus-visible{border-color:var(--rm-accent);outline:0}",
-    ".citem .cv{flex:none;min-width:58px;border-radius:999px;color:#fff;font-weight:700;font-size:12px;padding:3px 9px;text-align:center;white-space:nowrap;background:var(--rm-ok)}",
-    ".citem .cv.no{background:var(--rm-no)}.citem .cv.partial{background:#c27c0e}.citem .cv.info{background:var(--rm-accent)}",
-    ".citem .cq{display:flex;flex-direction:column;gap:2px;min-width:0}.citem .cq b{font-size:14px;line-height:1.4}.citem .cq span{font-size:12.5px;color:var(--rm-muted)}",
-    ".citem .cq i{font-style:normal;font-size:11px;color:var(--rm-accent)}",
     ".exp .chip.auto{border-style:dashed;border-color:var(--rm-hi)}.exp .chip.auto::after{content:'자동';font-size:10px;color:var(--rm-warn);margin-left:2px}",
     ".exp .note{font-size:11.5px;color:var(--rm-warn);width:100%}",
-    ".ask.top{border-top:0;border-bottom:1px solid var(--rm-line);padding-top:10px}",
+    // ─────────────── 화면 틀 (v2: 카드 틀 없이 테이블 그림·목록 중심)
+    ".box{background:var(--rm-bg);border-radius:14px;overflow:clip;container-type:inline-size;word-break:keep-all;overflow-wrap:break-word}",
+    "button,input,textarea{color:inherit;font:inherit}:focus-visible{outline:2px solid var(--rm-accent);outline-offset:2px}[hidden]{display:none!important}",
+    ".head{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;padding:8px 20px 0}",
+    ".title{font-size:21px;line-height:1.3;font-weight:750;letter-spacing:-.02em;margin:6px 0}",
+    ".tabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}",
+    ".tab{flex:none;border:0;background:none;padding:0;min-height:46px;color:var(--rm-muted);font-weight:550;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}",
+    ".tab[aria-selected=true]{color:var(--rm-fg);font-weight:700;border-color:var(--rm-accent)}",
+    ".exp{padding:0 20px;font-size:13px;color:var(--rm-muted)}.exp.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 20px 10px}",
+    ".lk{border:0;background:none;padding:0;color:var(--rm-accent);font-weight:650;min-height:44px;text-align:left;cursor:pointer}.lk:hover{text-decoration:underline;text-underline-offset:4px}",
+    "button.go{border-radius:12px;padding:0 20px;min-height:46px;font-size:15px;font-weight:700;color:var(--rm-onacc)}",
+    ".seg{display:flex;background:#081a1ccc;border-radius:12px;padding:4px}.seg button{border:0;background:none;min-height:38px;padding:0 14px;color:#dbe6e5;border-radius:9px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:#fff;color:#16201f}",
+    ".trk{display:inline-flex;background:var(--rm-soft);border-radius:12px;padding:4px;gap:2px}.trk button{border:0;background:none;min-height:38px;padding:0 13px;border-radius:9px;color:var(--rm-muted);font-weight:550;white-space:nowrap;display:flex;align-items:center;gap:7px;cursor:pointer}",
+    ".trk button[aria-pressed=true]{background:var(--rm-bg);color:var(--rm-fg);font-weight:700;box-shadow:0 1px 4px #0003}.trk b{font-size:13px;font-weight:650;background:var(--rm-line);border-radius:9px;padding:0 7px;line-height:20px}.trk [aria-pressed=true] b{background:color-mix(in srgb,var(--rm-accent) 15%,var(--rm-bg));color:var(--rm-accent)}",
+    ".sx{overflow-x:auto;scrollbar-width:none}.sx::-webkit-scrollbar{display:none}",
+    // 테이블
+    ".stage{position:relative;height:clamp(440px,58cqw,680px);background:var(--rm-felt);overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}",
+    ".cam{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.75,.2,1)}.cam.drag{transition:none}",
+    ".cam>img{position:absolute;display:block;max-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}",
+    ".pin{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;transition:transform .7s cubic-bezier(.3,.75,.2,1)}",
+    ".pin i{font:700 14px/1 inherit;font-style:normal;font-weight:700;font-size:14px;line-height:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#16201f;box-shadow:0 0 0 2px #16201f33,0 3px 8px #0008}",
+    ".pin.seen i{background:#cfdad8;color:#40504e}.pin:hover i{transform:scale(1.15)}.pin.on i{background:var(--rm-pin);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--rm-pin) 35%,transparent),0 3px 8px #0008}.pin:focus-visible{outline-color:#fff;border-radius:50%}.sq .pin i{border-radius:8px}",
+    ".hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:10px;pointer-events:none;padding:14px 16px}.hud>*{pointer-events:auto}",
+    ".ghost{border:0;background:#081a1ccc;color:#fff;border-radius:12px;padding:0 16px;min-height:46px;font-weight:600;cursor:pointer}",
+    ".tip{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:min(350px,43%);max-height:calc(100% - 90px);overflow-y:auto;background:var(--rm-pop);color:var(--rm-fg);border-radius:18px;padding:20px 22px 12px;box-shadow:0 18px 50px #0009;user-select:text;-webkit-user-select:text}",
+    ".tip h4{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:0 34px 8px 0}.tip p{margin:0 0 7px}.tip .md{padding:0}",
+    ".x{border:0;background:none;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:var(--rm-muted);cursor:pointer}.x:hover{background:var(--rm-soft)}.tip .x{position:absolute;right:8px;top:8px}",
+    ".tip footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:6px;border-top:1px solid var(--rm-line)}.tip footer div{display:flex;flex-wrap:wrap;gap:0 16px}.stp{display:flex;flex:none}.stp button{border:0;background:none;width:42px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}.stp button:hover{background:var(--rm-soft)}",
+    ".foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px 18px}.foot p{margin:0;color:var(--rm-muted)}",
+    // 읽기: 왼쪽 목록 + 오른쪽 그림
+    ".rd{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:0 28px;padding:20px 20px 28px;scroll-margin-top:12px}",
+    ".rl{position:relative;list-style:none;margin:0;padding:0 8px 0 0;max-height:560px;overflow-y:auto;scrollbar-width:thin;align-self:start}.rl button{border:0;background:none;width:100%;text-align:left;cursor:pointer;padding:10px 12px;line-height:1.4;color:var(--rm-muted);border-radius:10px}",
+    ".rl button:hover{color:var(--rm-fg)}.rl [aria-current=true]{background:color-mix(in srgb,var(--rm-accent) 12%,var(--rm-bg));color:var(--rm-fg);font-weight:700}.rl small{display:block;font-size:13px;font-weight:400;color:var(--rm-muted)}",
+    ".rb h4{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}.rb .md{padding:12px 0 0;max-width:68ch}.rb .from{display:block;font-size:13px;color:var(--rm-muted);font-weight:500;letter-spacing:0}",
+    ".rb .scene{border:0;border-radius:14px;margin:0;padding:14px}",
+    ".gal{margin:0;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--rm-felt) 80%,#fff),var(--rm-felt) 75%);border-radius:14px;color:#eef5f4;overflow:hidden}",
+    ".gal .big{height:clamp(240px,40cqw,430px);display:grid;place-items:center;padding:22px;position:relative;cursor:zoom-in}.gal .big img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:8px;filter:drop-shadow(0 12px 18px #0007)}",
+    ".gal figcaption{background:#0005;padding:12px 18px;display:flex;align-items:center;gap:12px;min-height:58px}.gal figcaption p{margin:0;flex:1;font-weight:600;line-height:1.45}.gal .stp button{color:#fff}.gal .stp button:hover{background:#fff2}.gal .stp button:disabled{opacity:.3;cursor:default}",
+    ".gal .th{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none;background:#0003}.gal .th button{border:0;background:none;color:#cfdedc;flex:none;width:96px;padding:5px;border-radius:9px;font-size:13px;line-height:1.3;cursor:pointer}.gal .th span{display:grid;place-items:center;height:50px;margin-bottom:3px}.gal .th img{max-width:100%;max-height:50px;border-radius:4px}.gal .th [aria-pressed=true]{background:#fff2;color:#fff;font-weight:700}",
+    ".pn{display:flex;justify-content:space-between;gap:16px;margin-top:14px;border-top:1px solid var(--rm-line);padding-top:4px}.pn button{max-width:48%;line-height:1.35}.pn button:last-child{text-align:right;margin-left:auto}",
+    // 차례 순서
+    ".bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 4px}",
+    ".loop{list-style:none;margin:10px 0 0;padding:0 20px 14px;display:flex}.loop li{flex:1;position:relative;text-align:center;color:var(--rm-muted);font-weight:550;padding-top:28px;font-size:14px;line-height:1.3}",
+    ".loop li::before{content:'';position:absolute;left:50%;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--rm-bg);border:2px solid var(--rm-line);box-sizing:border-box;z-index:1}.loop li+li::after{content:'';position:absolute;right:50%;top:12px;width:100%;height:2px;background:var(--rm-line)}",
+    ".loop button{border:0;background:none;padding:28px 4px 6px;margin-top:-28px;width:100%;position:relative;z-index:2;cursor:pointer;line-height:1.3}.loop .done::before{background:var(--rm-muted);border-color:var(--rm-muted)}.loop .now{color:var(--rm-fg);font-weight:700}.loop .now::before{background:var(--rm-accent);border-color:var(--rm-accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--rm-accent) 18%,var(--rm-bg))}",
+    ".felt{background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--rm-felt) 86%,#fff),var(--rm-felt));padding:22px 20px 20px;overflow-x:auto;scrollbar-width:none}.rail{position:relative;max-width:1000px;margin:auto;aspect-ratio:3.25}",
+    ".slot{position:absolute;top:0;text-align:center}.slot b{display:inline-grid;place-items:center;width:30px;height:30px;background:#0a1516;color:#fff;border-radius:6px;font-size:17px}",
+    ".act{position:absolute;top:14%;border:0;padding:0;background:none;cursor:pointer;transition:left .65s cubic-bezier(.4,.1,.2,1),transform .35s,filter .25s;filter:drop-shadow(0 6px 10px #0007)}.act img{display:block;width:100%;border-radius:7%/5%}.act:hover{transform:translateY(-5px)}.act.on{transform:translateY(6%);filter:drop-shadow(0 0 12px #cbb8ff) drop-shadow(0 8px 14px #0008)}.act.on img{outline:4px solid var(--rm-pin);outline-offset:2px}.has .act:not(.on){filter:brightness(.72)}.act:focus-visible{outline-color:#fff}",
+    ".brk{max-width:1000px;margin:18px auto 0;display:flex;align-items:center;gap:14px;color:#dbe6e5;font-size:14px}.brk span{flex:none}.brk div{position:relative;flex:1}.brk img{display:block;width:100%;border-radius:4px}.brk .tk{position:absolute;width:5.2%;top:-22%;border-radius:0;transition:left .6s;filter:drop-shadow(0 3px 4px #0009)}",
+    ".res{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 40px;padding:24px 20px 30px}.res h4,.endv h4{font-size:26px;line-height:1.2;letter-spacing:-.025em;margin:0 0 8px}.res p{margin:0 0 12px}.res h5{font-size:15px;margin:0 0 4px}.res ul{margin:0 0 16px;padding-left:20px}",
+    ".ctl{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:14px}.xs{display:flex;align-items:center;gap:4px;font-weight:600}.xs img{height:26px;margin-right:4px;background:#fff;border-radius:6px;padding:2px}.xs button{border:0;width:42px;height:42px;border-radius:50%;background:var(--rm-soft);font-size:20px;cursor:pointer}.xs button:disabled{opacity:.4}",
+    ".res .opts{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:0 0 12px}.opts li{display:flex;gap:8px;align-items:center;font-weight:650}.opts .off{color:var(--rm-muted);font-weight:450;text-decoration:line-through;opacity:.7}.opts b{width:26px;height:26px;background:#0a1516;color:#fff;border-radius:5px;display:grid;place-items:center;font-size:15px}",
+    ".ql{border:0;background:none;display:block;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--rm-line);line-height:1.4;cursor:pointer}.ql:hover{color:var(--rm-accent)}",
+    ".endv{padding:16px 20px 30px}.meet{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 36px;align-items:center;padding-bottom:30px}.meet img{width:100%;border-radius:14px;display:block}.meet p{margin:0 0 8px}",
+    ".path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--rm-fg)}.path li{padding:14px 18px 0 0;position:relative}.path li::before{content:'';position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--rm-fg)}.path b{display:block;font-size:17px}.path span{color:var(--rm-muted);font-size:15px}",
+    ".six{margin-top:30px}.six ol{margin:0;padding-left:22px;columns:2;column-gap:36px}.six li{margin-bottom:7px;break-inside:avoid}",
+    // 헷갈리는 규칙
+    ".ask.top{border:0;background:none;padding:20px 20px 0}.ask .row{align-items:stretch}.ask .row textarea{min-height:54px;height:54px;font-size:17px;border:2px solid var(--rm-fg);border-radius:14px;padding:12px 16px;resize:none;overflow:hidden}.ask .row textarea:focus{outline:0;border-color:var(--rm-accent)}",
+    ".fq{padding:14px 20px 28px}.q{border-bottom:1px solid var(--rm-line)}.q>button{border:0;background:none;width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) 20px;gap:2px 14px;text-align:left;padding:16px 0;align-items:start;cursor:pointer}",
+    ".v{font-weight:800;font-size:16px;line-height:1.5;color:var(--rm-ok)}.v.no{color:var(--rm-no)}.v.partial{color:var(--rm-warn)}.v.info{color:var(--rm-accent)}.q .t{display:block;color:var(--rm-muted);font-size:14.5px;line-height:1.5}.q .h{font-weight:680;font-size:17px;line-height:1.4;display:block}",
+    ".q .ar{width:9px;height:9px;margin:8px 5px;border:solid var(--rm-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}.q.open .ar{transform:translateY(5px) rotate(225deg)}",
+    ".q .acard{border:0;border-radius:0;margin:0 0 20px 76px}.q .acard .ab{padding:0}.q .acard .tx{font-size:16px}.none{padding:40px 0;text-align:center}.none p{margin:0 0 6px}",
+    ".acard .tx{font-size:16px}.acard .vr .vo,.acard .cau{font-size:14.5px}.acard .src,.acard .flt,.acard .fs span,.acard .rel .lab,.acard .rel button,.acard .am span{font-size:13px}.acard .fs{border:0}.acard .fl{border:0}",
+    // 구성물 자세히
+    ".ov{position:fixed;inset:0;z-index:2147483000;background:#11292c;color:#eef5f4;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) min(400px,38vw)}.ov[hidden]{display:none}",
+    ".vw{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--rm-felt) 78%,#fff),var(--rm-felt));display:grid;place-items:center;cursor:zoom-in;touch-action:none}.vw.z{cursor:grab}.vw img{max-width:84%;max-height:74%;min-height:0;border-radius:6px;filter:drop-shadow(0 18px 24px #0007);user-select:none;-webkit-user-drag:none}",
+    ".vw h4{position:absolute;left:26px;top:20px;right:26px;margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2;text-shadow:0 1px 6px #0008}.zm{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}.zm button{border:0;width:46px;height:46px;border-radius:50%;background:#081a1ccc;color:#fff;font-size:21px;cursor:pointer}",
+    ".sd{background:var(--rm-bg);color:var(--rm-fg);padding:14px 22px;overflow-y:auto;position:relative}.sd .x{position:absolute;right:10px;top:12px}.sd .trk{margin:0 44px 16px 0}.sd p{margin:0 0 12px}.sd dl{margin:0 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px}.sd dt,.sd dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rm-line)}.sd dt{color:var(--rm-muted)}.sd dd{font-weight:600}.sd ol{margin:0;padding:0;list-style:none}.sd ol li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rm-line);line-height:1.45}.sd ol i{flex:none;font-style:normal;font-weight:750;color:var(--rm-accent);min-width:20px}",
+    ".film{grid-column:1/-1;background:#0a1c1e;padding:10px 16px 12px;min-width:0}.film .trk{background:#ffffff14;margin-bottom:8px}.film .trk button{color:#c3d3d1;min-height:36px}.film .trk b{background:#ffffff22}.film .trk [aria-pressed=true]{background:#fff;color:#16201f}.film .trk [aria-pressed=true] b{background:#e7e3f7;color:#4b2ba6}",
+    ".reel{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff44 transparent}.reel button{border:0;background:none;flex:none;width:112px;padding:6px;border-radius:10px;color:#c3d3d1;font-size:13px;line-height:1.3;cursor:pointer}.reel span{display:grid;place-items:center;height:60px;margin-bottom:4px}.reel img{max-width:100%;max-height:60px;border-radius:4px}.reel [aria-current=true]{background:#ffffff22;color:#fff;font-weight:700;box-shadow:inset 0 0 0 2px #a88bff}",
+    "@container (max-width:640px){.head{padding:6px 16px 0}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
+    "@media (max-width:760px){.ov{grid-template:34% minmax(0,1fr) auto/minmax(0,1fr)}.vw h4{left:16px;top:12px;font-size:19px}.vw img{max-height:66%;margin-top:26px}.zm{right:10px;bottom:10px}.sd{padding:10px 16px}.film{padding:8px 10px}}",
+    "@media (prefers-reduced-motion:reduce){*{transition:none!important}}",
   ].join("\n");
 
   function esc(s) {
@@ -774,7 +809,8 @@
     if (opts.accent) host.style.setProperty("--rm-accent", opts.accent);
     if (opts.theme) host.setAttribute("data-theme", opts.theme);
 
-    var state = { tab: opts.startTab || "setup", content: null, error: null, steps: {}, answerScene: null, answerStep: 0 };
+    var state = { tab: opts.startTab || "setup", content: null, error: null, steps: {}, answerScene: null, answerStep: 0,
+      read: {}, count: null, pin: null, seen: {}, pan: 0, view: null, rail: null, tag: null, openCard: null, galPick: null };
     // 이용자가 고른 확장(룰 마스터 ID). null 이면 고객사가 넘긴 expansionIds 를 쓴다
     var picker = opts.expansionPicker !== false;
     var wikiEditOn = opts.wikiEdit !== false;
@@ -827,70 +863,307 @@
 
     root.innerHTML = "<style>" + CSS + "</style>" +
       '<div class="box" part="box">' +
-      '<div class="head"><h3 class="title"></h3><span class="brand"></span></div>' +
-      '<div class="ask top"><form class="row"><textarea rows="2" maxlength="500" aria-label="' + esc(T.ask) + '" placeholder="' + esc(T.placeholder) + '"></textarea>' +
-      '<button class="go" type="submit">' + esc(T.ask) + "</button></form><div class=\"out\" aria-live=\"polite\"></div></div>" +
+      '<div class="head"><h3 class="title"></h3><div class="tabs" role="tablist"></div></div>' +
       '<div class="exp"></div>' +
-      '<div class="tabs" role="tablist"></div>' +
-      '<div class="panel" role="tabpanel"><div class="muted">' + esc(T.loading) + "</div></div></div>" +
-      '<div class="ov" hidden><div class="sheet" role="dialog" aria-modal="true"><div class="sh-head"><div class="st"><b></b><span></span></div>' +
-      '<button type="button" class="x" aria-label="' + (lang === "en" ? "Close" : "닫기") + '">×</button></div>' +
-      '<div class="sh-body"></div><div class="sh-foot"><button type="button" data-nav="-1"></button><span class="pos"></span><button type="button" data-nav="1"></button></div></div></div>';
+      '<div class="ask top" hidden><form class="row"><textarea rows="1" maxlength="500" aria-label="' + esc(T.ask) + '"></textarea>' +
+      '<button class="go" type="submit">' + esc(T.ask) + "</button></form><div class=\"out\" aria-live=\"polite\"></div></div>" +
+      '<div class="panel" role="tabpanel"><div class="muted" style="padding:20px">' + esc(T.loading) + "</div></div></div>" +
+      '<div class="ov" role="dialog" aria-modal="true" hidden></div>';
 
     var $ = function (s) { return root.querySelector(s); };
-    var narrow = function () { return (host.getBoundingClientRect().width || 600) < 560; };
-    // 화면 폭이 좁음↔넓음으로 바뀌면 그림을 다시 그린다
+    var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+    var narrow = function () { return (host.getBoundingClientRect().width || 600) <= 640; };
+    // 폭이 바뀌면 테이블을 다시 맞추고, 좁음↔넓음이 바뀌면 그림도 다시 그린다
     var wasNarrow = null;
     if (typeof ResizeObserver !== "undefined") {
       new ResizeObserver(function () {
         var n = narrow();
-        if (wasNarrow !== null && n !== wasNarrow && state.content) renderPanel();
+        if (wasNarrow !== null && n !== wasNarrow && state.content) renderPanel(); else fitStage();
         wasNarrow = n;
       }).observe(host);
     }
-    $(".brand").textContent = opts.brand || (lang === "en" ? "Rule Master" : "룰 마스터");
+    $(".box").setAttribute("aria-label", opts.brand || (lang === "en" ? "Rule Master" : "룰 마스터"));
+
+    function ui() { return (state.content && state.content.ui) || {}; }
+    // 준비가 끝난 테이블 (그림이 아직 안 올라온 게임이면 없음)
+    function table() { var t = ui().table; return t && pic(t.images ? t.images[Object.keys(t.images)[0]] : t.image) ? t : null; }
+    // 게임별 화면 설정(ui) 속 그림: "ui_table" 처럼 화면용 그림 코드이거나 구성물 코드
+    function pic(code) {
+      var im = ui().images || {};
+      return im[code] || imageOf((state.content && state.content.assets) || {}, code) || "";
+    }
+    function chapters(sec) { return (state.content && state.content.sections[sec || state.tab]) || []; }
 
     function renderTabs() {
-      var sec = (state.content && state.content.sections) || {};
       $(".tabs").innerHTML = SECTIONS.map(function (s) {
-        var n = s.key === "clarification" && hasCards() ? state.content.cards.length : (sec[s.key] || []).length;
-        return '<button class="tab" role="tab" data-k="' + s.key + '" aria-selected="' + (state.tab === s.key) + '">' +
-          esc(s[lang]) + (state.content ? '<span class="n">' + n + "</span>" : "") + "</button>";
+        return '<button type="button" class="tab" role="tab" data-k="' + s.key + '" aria-selected="' + (state.tab === s.key) + '">' + esc(s[lang]) + "</button>";
       }).join("");
     }
 
     function renderPanel() {
       var p = $(".panel");
-      if (state.error) { p.innerHTML = '<div class="empty">' + esc(state.error) + "</div>"; return; }
-      if (!state.content) { p.innerHTML = '<div class="muted">' + esc(T.loading) + "</div>"; return; }
-      if (state.tab === "clarification" && hasCards()) {
-        p.innerHTML = '<div class="clist">' + state.content.cards.map(function (c, i) {
-          return '<button type="button" class="citem" data-acard="' + i + '"><span class="cv ' + esc(c.verdict) + '">' + esc(vtag(c.verdict)) + "</span>" +
-            '<span class="cq"><i>#' + c.card_no + (c.is_expansion ? " · " + esc(shortTitle(c.game_title)) : "") + "</i><b>" + esc(c.question) + "</b><span>" + esc(c.headline) + "</span></span></button>";
-        }).join("") + "</div>";
-        p.scrollTop = 0;
-        return;
+      $(".ask").hidden = state.tab !== "clarification" || !state.content;
+      if (state.error) { p.innerHTML = '<div class="empty" style="padding:20px">' + esc(state.error) + "</div>"; return; }
+      if (!state.content) { p.innerHTML = '<div class="muted" style="padding:20px">' + esc(T.loading) + "</div>"; return; }
+      var first = hasCards() && state.content.cards[0];
+      $(".ask textarea").placeholder = first && !narrow() ? T.askPh + first.question : T.askPh.replace(/\s*\S+\)\s*$/, "");
+      if (state.tab === "clarification" && hasCards()) { p.innerHTML = '<div class="fq"></div>'; renderFaq(); return; }
+      var h = "";
+      if (state.tab === "setup" && table()) h = stageHtml();
+      if (state.tab === "how_to_play") h = playHtml();
+      p.innerHTML = h + (chapters().length ? '<div class="rd"></div>' : h ? "" : '<div class="empty" style="padding:20px">' + esc(T.empty) + "</div>");
+      if (state.tab === "setup" && table()) { fitStage(); drawTip(); }
+      if (state.tab === "how_to_play") drawPlay();
+      renderReader();
+    }
+
+    // ------------------------------------------------ 읽기: 정리 글 목록 + 그림 (게임 준비·방법·정보 공용)
+    function readIdx() { return Math.max(0, Math.min(chapters().length - 1, state.read[state.tab] || 0)); }
+    // 장면 속 구성물이 모두 그림이면 도식 대신 그림을 크게 보여 준다 (단계 = 그림 한 장과 설명)
+    function isGallery(s) {
+      var a = state.content.assets;
+      return !!(isScene(s) && s.type === "layout" && !s.verdict && Array.isArray(s.items) && s.items.length && s.items.length <= 6 &&
+        s.items.every(function (i) { return i.asset_code && imageOf(a, i.asset_code) && !i.mark; }) && !stepsOf(s).some(function (x) { return x.add && x.add.length; }));
+    }
+    function galleryHtml(s, step) {
+      var st = stepsOf(s), n = st.length, cur = st[step] || {}, on = (cur.focus && cur.focus[0]) || s.items[Math.min(step, s.items.length - 1)].id;
+      if (state.galPick) on = state.galPick;
+      var it = s.items.filter(function (i) { return i.id === on; })[0] || s.items[0], a = state.content.assets;
+      return '<figure class="gal"><div class="big" data-asset="' + attr(it.asset_code) + '"><img src="' + attr(imageOf(a, it.asset_code)) + '" alt="' + attr(it.label) + '"></div>' +
+        (s.items.length > 1 ? '<div class="th">' + s.items.map(function (i) {
+          return '<button type="button" data-gal="' + attr(i.id) + '" aria-pressed="' + (i.id === it.id) + '"><span><img src="' + attr(imageOf(a, i.asset_code)) + '" alt=""></span>' + esc(i.label) + "</button>";
+        }).join("") + "</div>" : "") +
+        (cur.text || n > 1 ? "<figcaption><p>" + esc(cur.text || "") + "</p>" + (n > 1 ? '<span class="stp"><button type="button" data-sstep="' + (step - 1) + '"' + (step ? "" : " disabled") + ' aria-label="' + T.prev + '">←</button><button type="button" data-sstep="' + (step + 1) + '"' + (step < n - 1 ? "" : " disabled") + ' aria-label="' + T.next + '">→</button></span>' : "") + "</figcaption>" : "") + "</figure>";
+    }
+    function sceneHtml(c) {
+      if (!isScene(c.highlight_scene)) return "";
+      var st = state.steps[c.id] || 0;
+      return isGallery(c.highlight_scene) ? galleryHtml(c.highlight_scene, st) : sceneBlock(c.highlight_scene, st, state.content.assets, "s" + c.id.slice(0, 6), lang, narrow());
+    }
+    function renderReader() {
+      var box = $(".rd"), list = chapters();
+      if (!box || !list.length) return;
+      var i = readIdx(), c = list[i], base = state.content.game.id, old = $(".rl"), top = old ? old.scrollTop : 0;
+      state.galPick = null;
+      var from = function (x, tag) { return x.game_id !== base ? "<" + tag + (tag === "span" ? ' class="from"' : "") + ">" + esc(shortTitle(x.game_title)) + "</" + tag + ">" : ""; };
+      box.innerHTML = '<ol class="rl">' + list.map(function (x, k) {
+        return '<li><button type="button" data-read="' + k + '"' + (k === i ? ' aria-current="true"' : "") + ">" + esc(x.title) + from(x, "small") + "</button></li>";
+      }).join("") + '</ol><article class="rb"><h4>' + from(c, "span") + esc(c.title) + '</h4><div data-scene="' + attr(c.id) + '">' + sceneHtml(c) + '</div><div class="md">' + inlineIcons(md(c.content_md), state.content.assets) + '</div><div class="w"></div><div class="pn">' +
+        (list[i - 1] ? '<button type="button" class="lk" data-read="' + (i - 1) + '">← ' + esc(list[i - 1].title) + "</button>" : "") +
+        (list[i + 1] ? '<button type="button" class="lk" data-read="' + (i + 1) + '">' + esc(list[i + 1].title) + " →</button>" : "") + "</div></article>";
+      $(".rl").scrollTop = top;
+      wikiBox($(".rb .w"), { type: "chapter", id: c.id, title: c.title, text: c.content_md, locked: c.locked, edited_at: c.edited_at }, function (v) {
+        c.title = v.title; c.content_md = v.text; c.edited_at = v.edited_at;
+        renderReader();
+      });
+    }
+    function readAt(i, scroll) {
+      state.read[state.tab] = i;
+      renderReader();
+      drawLoop();
+      if (scroll) $(".rb").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+
+    // ------------------------------------------------ 게임 준비: 준비가 끝난 테이블 그림 + 번호
+    // ui.table = { images: {"2": 코드, "3": 코드, ...} 또는 image: 코드, ratio: 세로/가로, pins: [{ x, y | pos: {"2":[x,y]}, name, ch: 정리 글 번호, asset: 구성물 코드, text: [..] 또는 {"2":[..]} }] }
+    var TILT = 24 * Math.PI / 180, G = null;
+    function pinsNow() { return (ui().table && ui().table.pins) || []; }
+    function counts() { var t = ui().table; return t && t.images ? Object.keys(t.images) : []; }
+    function countNow() { var c = counts(); return c.indexOf(state.count) >= 0 ? state.count : c[0]; }
+    function pinPos(p) { return p.pos ? p.pos[countNow()] || [50, 50] : [p.x, p.y]; }
+    function chapterOf(p) { return chapters("setup").filter(function (c) { return c.game_id === state.content.game.id && c.step_order === p.ch; })[0]; }
+    function pinName(p) { var c = chapterOf(p); return p.name || (c && c.title) || ""; }
+    // 설명은 정리 글에서 바로 가져온다 (이용자가 글을 고치면 여기도 바뀐다). 따로 적어 둔 text 가 있으면 그것
+    function pinText(p) {
+      if (p.text) return (Array.isArray(p.text) ? p.text : p.text[countNow()] || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+      var c = chapterOf(p);
+      return c ? '<div class="md">' + md(c.content_md) + "</div>" : "";
+    }
+    function stageHtml() {
+      var c = counts(), t = ui().table;
+      return '<div class="stage' + (t.tag ? " " + t.tag : "") + '"><div class="cam"><img src="' + attr(pic(t.images ? t.images[countNow()] : t.image)) + '" alt="' + attr(T.tableAlt) + '" draggable="false"><div class="pins"></div></div>' +
+        '<div class="hud">' + (c.length > 1 ? '<div class="seg" role="group" aria-label="' + T.players + '">' + c.map(function (n) { return '<button type="button" data-count="' + n + '" aria-pressed="' + (n === countNow()) + '">' + n + T.nPlayers + "</button>"; }).join("") + "</div>" : "<span></span>") +
+        '<button type="button" class="ghost" data-whole hidden>' + esc(T.whole) + '</button></div><div class="tip" hidden></div></div>' +
+        '<div class="foot"><p></p><button type="button" class="go" data-start>' + esc(T.start) + "</button></div>";
+    }
+    function project(px, py) { // 테이블 % → 무대 좌표
+      var x = (px / 100 - 0.5) * G.w, y = (py / 100 - 0.5) * G.h, k = G.p / (G.p - y * Math.sin(TILT));
+      return [G.cx + x * k, G.cy + y * Math.cos(TILT) * k];
+    }
+    function fitStage() {
+      var s = $(".stage");
+      if (!s || !s.clientWidth) return;
+      var W = s.clientWidth, H = s.clientHeight, r = ui().table.ratio || 0.5412, sm = W <= 640;
+      var w = sm ? H * 0.9 / r : Math.min(W * 0.97, H * 0.93 / r / Math.cos(TILT));
+      G = { W: W, H: H, w: w, h: w * r, p: w * 1.7, cx: sm ? w * 0.52 : W / 2, cy: sm ? H * 0.54 : H * 0.5, sm: sm };
+      var im = $(".cam>img");
+      im.style.cssText = "width:" + w + "px;height:" + G.h + "px;left:" + (G.cx - w / 2) + "px;top:" + (G.cy - G.h / 2) + "px;transform:perspective(" + G.p + "px) rotateX(" + TILT + "rad)";
+      drawPins(); camera();
+    }
+    function camera(drag) {
+      var z = 1, x = 0, y = 0, P = pinsNow(), cam = $(".cam");
+      if (state.pin === null) { state.pan = Math.min(0, Math.max(-Math.max(0, G.w * 1.06 - G.W), state.pan)); if (G.sm) x = state.pan; }
+      else {
+        var q = project.apply(null, pinPos(P[state.pin]));
+        z = P[state.pin].zoom || (G.sm ? 1.5 : 2);
+        x = G.W * (G.sm ? 0.5 : 0.3) - q[0] * z; y = G.H * (G.sm ? 0.28 : 0.5) - q[1] * z;
+        if (!G.sm) y = Math.min(G.H * 0.12, Math.max(G.H * 0.9 - G.H * z, y));
       }
-      var list = state.content.sections[state.tab] || [];
-      if (!list.length) { p.innerHTML = '<div class="empty">' + esc(T.empty) + "</div>"; return; }
-      var base = state.content.game.id;
-      if (opts.layout !== "list") {
-        p.innerHTML = '<div class="cards">' + list.map(function (c, i) { return cardHtml(c, i, base); }).join("") + "</div>";
-        p.scrollTop = 0;
-        return;
-      }
-      p.innerHTML = list.map(function (c, i) {
-        var from = c.game_id !== base ? ' <span class="from">' + esc(c.game_title) + "</span>" : "";
-        var sc = isScene(c.highlight_scene) ? '<div data-scene="' + esc(c.id) + '">' + sceneBlock(c.highlight_scene, state.steps[c.id] || 0, state.content.assets, "c" + i, lang, narrow()) + "</div>" : "";
-        return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(c.title) + from + "</summary>" + sc + '<div class="md">' + md(c.content_md) + "</div></details>";
+      cam.classList.toggle("drag", !!drag);
+      cam.style.transform = "translate(" + x + "px," + y + "px) scale(" + z + ")";
+      $$(".pin").forEach(function (b) { b.style.transform = "scale(" + 1 / z + ")"; });
+    }
+    function drawPins() {
+      $(".pins").innerHTML = pinsNow().map(function (p, i) {
+        var q = project.apply(null, pinPos(p));
+        return '<button type="button" class="pin' + (state.pin === i ? " on" : state.seen[i] ? " seen" : "") + '" data-pin="' + i + '" style="left:' + q[0] + "px;top:" + q[1] + 'px" aria-label="' + (i + 1) + ". " + attr(pinName(p)) + '" title="' + attr(pinName(p)) + '"><i>' + (i + 1) + "</i></button>";
       }).join("");
-      p.scrollTop = 0;
+      var n = Object.keys(state.seen).length, all = pinsNow().length;
+      $(".foot p").textContent = !n ? T.pinHint : n < all ? T.pinSome.replace("{a}", all).replace("{n}", n) : T.pinAll;
+    }
+    function drawTip() {
+      var t = $(".tip"), p = pinsNow()[state.pin];
+      $("[data-whole]").hidden = t.hidden = !p;
+      if (!p) return;
+      t.innerHTML = '<button type="button" class="x" data-tip="close" aria-label="' + T.close + '">×</button><h4>' + esc(pinName(p)) + "</h4>" + pinText(p) +
+        "<footer><div>" + (chapterOf(p) ? '<button type="button" class="lk" data-tip="read">' + esc(T.howto) + "</button>" : "") +
+        (p.asset && state.content.assets[p.asset] ? '<button type="button" class="lk" data-tip="asset">' + esc(T.parts) + "</button>" : "") + "</div>" +
+        '<span class="stp"><button type="button" data-tip="prev" aria-label="' + T.prev + '">←</button><button type="button" data-tip="next" aria-label="' + T.next + '">→</button></span></footer>';
+      t.scrollTop = 0;
+    }
+    function pickPin(i) { state.pin = i; if (i !== null) state.seen[i] = true; drawPins(); camera(); drawTip(); }
+    (function () { // 좁은 화면에서 테이블을 옆으로 끌기
+      var sx = null, sp = 0;
+      $(".panel").addEventListener("pointerdown", function (e) { if (e.target.closest(".stage") && G && G.sm && state.pin === null) { sx = e.clientX; sp = state.pan; } });
+      $(".panel").addEventListener("pointermove", function (e) { if (sx !== null && $(".stage")) { state.pan = sp + e.clientX - sx; camera(true); } });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { $(".panel").addEventListener(t, function () { sx = null; }); });
+    })();
+
+    // ------------------------------------------------ 게임 방법
+    // ui.turn = [{ t: 이름, ch: 정리 글 번호 }]  차례 순서 한 줄. 누르면 아래 글이 그 단계로 간다
+    // ui.rail = 카드를 칸에 놓고 미는 게임(아크 노바): { slots, order, acts: [{name, img, res: [[제목, 설명] × 세기], opts, rules, tags, brk, asset}], track, boost, loop }
+    // ui.end  = 게임 끝 한눈에: { tab, img, title, text: [], path: [[제목, 설명]], more: { title, list } }
+    function playHtml() {
+      var u = ui(), v = [];
+      if (u.rail) v.push(["turn", T.myTurn]);
+      if (u.end) v.push(["end", u.end.tab || T.gameEnd]);
+      if (v.length) v.push(["all", T.allRules]);
+      if (!state.view || !v.some(function (x) { return x[0] === state.view; })) state.view = v.length ? v[0][0] : "all";
+      return (v.length ? '<div class="bar"><div class="sx"><div class="trk" role="group">' + v.map(function (x) { return '<button type="button" data-view="' + x[0] + '" aria-pressed="' + (x[0] === state.view) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>" + (state.view === "turn" ? '<button type="button" class="lk" data-reset>' + esc(T.reset) + "</button>" : "") + "</div>" : "") +
+        (state.view === "turn" ? '<ol class="loop"></ol><div class="felt"><div class="rail"></div><div class="brk"></div></div><div class="res"></div>' :
+          state.view === "end" ? '<div class="endv"></div>' : u.turn ? '<ol class="loop" style="padding-top:12px"></ol>' : "");
+    }
+    function drawPlay() {
+      var u = ui();
+      if (state.view === "all") { drawLoop(); return; }
+      var rd = $(".rd"); if (rd) rd.remove();
+      if (state.view === "end") {
+        var e = u.end;
+        $(".endv").innerHTML = '<div class="meet">' + (pic(e.img) ? '<img src="' + attr(pic(e.img)) + '" alt="">' : "") + "<div><h4>" + esc(e.title) + "</h4>" + e.text.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + '</div></div><ol class="path">' +
+          e.path.map(function (p) { return "<li><b>" + esc(p[0]) + "</b><span>" + esc(p[1]) + "</span></li>"; }).join("") + "</ol>" +
+          (e.more ? '<div class="six"><h4>' + esc(e.more.title) + "</h4><ol>" + e.more.list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol></div>" : "");
+        return;
+      }
+      var r = u.rail, w = 100 / r.slots;
+      if (!state.rail) state.rail = { order: r.order.slice(), act: null, x: 0, step: 0, brk: 0, used: 0 };
+      $(".rail").innerHTML = r.order.map(function (_, i) { return '<div class="slot" style="left:' + (0.8 + i * (w - 0.1)) + "%;width:" + (w - 1.6) + '%"><b>' + (i + 1) + "</b></div>"; }).join("") +
+        r.acts.map(function (a, i) { return '<button type="button" class="act" data-act="' + i + '" style="width:' + (w - 1.6) + '%" aria-label="' + attr(a.name) + '"><img src="' + attr(pic(a.img)) + '" alt=""></button>'; }).join("");
+      $(".brk").innerHTML = r.track ? "<span>" + esc(r.track.label) + '</span><div><img src="' + attr(pic(r.track.img)) + '" alt=""><img class="tk" src="' + attr(pic(r.track.token)) + '" alt=""></div>' : "";
+      drawRail();
+    }
+    function drawLoop() {
+      var box = $(".loop"), t = ui().turn;
+      if (!box || !t || state.view !== "all" || state.tab !== "how_to_play") return;
+      var c = chapters()[readIdx()], cur = c && c.game_id === state.content.game.id ? c.step_order : -1;
+      box.innerHTML = t.map(function (s) { return '<li class="' + (s.ch === cur ? "now" : "") + '"><button type="button" data-turn="' + s.ch + '">' + esc(s.t) + "</button></li>"; }).join("");
+    }
+    function railCards(tags) {
+      return (hasCards() ? state.content.cards : []).map(function (c) { return { c: c, n: tags.reduce(function (m, t, i) { return (c.tags || []).indexOf(t) >= 0 ? m + tags.length - i : m; }, 0) }; })
+        .filter(function (o) { return o.n; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3)
+        .map(function (o) { return '<button type="button" class="ql" data-faq="' + attr(o.c.id) + '">' + esc(o.c.question) + "</button>"; }).join("");
+    }
+    function drawRail() {
+      var r = ui().rail, s = state.rail, w = 100 / r.slots, a = r.acts[s.act], tk = r.track;
+      $(".loop").innerHTML = r.loop.map(function (t, i) { return '<li class="' + (i < s.step ? "done" : i === s.step ? "now" : "") + '">' + esc(t) + "</li>"; }).join("");
+      $(".rail").classList.toggle("has", !!a && s.step < 4);
+      $$(".act").forEach(function (b) { var id = +b.getAttribute("data-act"); b.style.left = 0.8 + s.order.indexOf(id) * (w - 0.1) + "%"; b.classList.toggle("on", id === s.act && s.step < 4); });
+      if (tk) $(".tk").style.left = tk.start - s.brk * tk.step + "%";
+      var felt = $(".felt"), over = felt.scrollWidth - felt.clientWidth;
+      if (over > 0 && a) felt.scrollTo({ left: over * (s.step === 4 ? 1 : s.order.indexOf(s.act) / (r.slots - 1)), behavior: "smooth" }); // 좁은 화면: 움직이는 것을 따라간다
+      var box = $(".res");
+      if (!a) { box.innerHTML = "<div><h4>" + esc(r.intro[0]) + "</h4><p>" + esc(r.intro[1]) + "</p></div><div><h5>" + esc(T.confusing) + "</h5>" + railCards(r.introTags) + "</div>"; return; }
+      var x = s.step > 2 ? s.used : s.order.indexOf(s.act) + 1 + s.x, res = a.res[Math.min(x, a.res.length) - 1], can = res[2] !== 0;
+      var fill = function (t) { return esc(String(t).replace(/\{x\}/g, x)); };
+      var mv = a.brk === "x" ? x : a.brk || 0, full = tk && s.brk === tk.len;
+      var h = [0, fill(a.name + " " + r.power), fill(res[0]), esc(r.push[0]), full ? esc(tk.full[0]) : mv ? esc(tk.moved.replace("{n}", mv)) : esc(tk.still)][s.step];
+      var p = [0, x > r.slots ? esc(r.boost.over) : esc(r.boost.text.replace("{n}", s.order.indexOf(s.act) + 1)), fill(res[1]), esc(r.push[1]), esc(full ? tk.full[1] : tk.note)][s.step];
+      box.innerHTML = '<div aria-live="polite"><h4>' + h + "</h4>" +
+        (a.opts && s.step === 2 && can ? '<ul class="opts">' + a.opts.map(function (o) { return '<li class="' + (o[0] > x ? "off" : "") + '"><b>' + o[0] + "</b>" + esc(o[1]) + "</li>"; }).join("") + "</ul>" : "") +
+        (p ? "<p>" + p + "</p>" : "") + '<div class="ctl">' +
+        (s.step === 1 ? '<span class="xs"><img src="' + attr(pic(r.boost.img)) + '" alt="' + attr(r.boost.name) + '"><button type="button" data-x="-1" aria-label="' + attr(r.boost.name) + ' −"' + (s.x ? "" : " disabled") + ">−</button>" + s.x + r.boost.unit + '<button type="button" data-x="1" aria-label="' + attr(r.boost.name) + ' +"' + (s.x < r.boost.max ? "" : " disabled") + ">+</button></span>" : "") +
+        '<button type="button" class="go" data-rnext' + (s.step === 2 && !can ? " disabled" : "") + ">" + fill(r.btn[s.step]) + "</button>" +
+        (s.step === 2 && !can ? '<button type="button" class="lk" data-rback>' + esc(r.back) + "</button>" : "") +
+        (a.asset ? '<button type="button" class="lk" data-asset="' + attr(a.asset) + '">' + esc(T.parts) + "</button>" : "") + "</div></div>" +
+        "<div><h5>" + esc(a.name) + "</h5><ul>" + a.rules.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul><h5>" + esc(T.confusing) + "</h5>" + railCards(a.tags) + "</div>";
+    }
+    function railNext() {
+      var r = ui().rail, s = state.rail, a = r.acts[s.act], tk = r.track;
+      if (s.step === 1) s.step = 2;
+      else if (s.step === 2) { // 카드 밀기: 쓴 카드를 1번 칸으로, 왼쪽에 있던 카드는 한 칸씩 오른쪽으로
+        s.used = s.order.indexOf(s.act) + 1 + s.x; s.step = 3;
+        s.order = [s.act].concat(s.order.filter(function (i) { return i !== s.act; }));
+      } else if (s.step === 3) { s.step = 4; s.brk = Math.min(tk.len, s.brk + (a.brk === "x" ? s.used : a.brk || 0)); }
+      else { s.act = null; s.x = 0; s.step = 0; if (s.brk === tk.len) s.brk = 0; }
+      drawRail();
+    }
+
+    // ------------------------------------------------ 헷갈리는 규칙: 판정이 먼저 보이는 목록
+    // 입력 칸은 적는 동안 목록을 걸러 주고, 보내면 AI 에게 묻는다
+    function matchScore(c, words) {
+      var s = (c.question + " " + c.headline + " " + (c.body || "") + " " + (c.tags || []).join(" ")).toLowerCase();
+      return words.reduce(function (n, w) { return n + (s.indexOf(w) >= 0 || (w.length > 2 && s.indexOf(w.slice(0, -1)) >= 0) ? 1 : 0); }, 0);
+    }
+    function found() {
+      var words = $(".ask textarea").value.toLowerCase().split(/[\s?!.,]+/).filter(function (w) { return w.length > 1; });
+      if (!words.length) return state.content.cards;
+      var need = words.length < 3 ? 1 : Math.ceil(words.length * 0.6);
+      return state.content.cards.map(function (c) { return { c: c, n: matchScore(c, words) }; }).filter(function (o) { return o.n >= need; }).sort(function (a, b) { return b.n - a.n; }).map(function (o) { return o.c; });
+    }
+    function topTags() {
+      var n = {};
+      state.content.cards.forEach(function (c) { (c.tags || []).forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
+      return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 8);
+    }
+    function renderFaq() {
+      var box = $(".fq");
+      if (!box) return;
+      var base = found(), tag = state.tag, has = function (t) { return base.filter(function (c) { return (c.tags || []).indexOf(t) >= 0; }); };
+      var tags = topTags();
+      if (tag && tags.indexOf(tag) < 0) tag = state.tag = null;
+      var L = tag ? has(tag) : base, old = $(".fq .sx"), left = old ? old.scrollLeft : 0;
+      box.innerHTML = '<div class="sx"><div class="trk" role="group">' + [null].concat(tags.filter(function (t) { return t === tag || has(t).length; })).map(function (t) {
+        return '<button type="button" data-tag="' + attr(t || "") + '" aria-pressed="' + (t === tag) + '">' + esc(t || T.all) + "<b>" + (t ? has(t) : base).length + "</b></button>";
+      }).join("") + "</div></div>" + (L.map(function (c) {
+        var o = state.openCard === c.id;
+        return '<div class="q' + (o ? " open" : "") + '" data-qid="' + attr(c.id) + '"><button type="button" data-q="' + attr(c.id) + '" aria-expanded="' + o + '"><span class="v ' + esc(c.verdict) + '">' + esc(VL[c.verdict] || VL.info) + '</span><span class="w"><span class="t">' + esc(c.question) +
+          (c.is_expansion ? " · " + esc(shortTitle(c.game_title)) : "") + '</span><span class="h">' + esc(headOf(c)) + '</span></span><span class="ar" aria-hidden="true"></span></button>' + (o ? cardBlock(c, null, true) : "") + "</div>";
+      }).join("") || '<div class="none"><p><b>' + esc(T.noMatch) + "</b></p><p>" + esc(T.noMatch2) + "</p></div>");
+      $(".fq .sx").scrollLeft = left;
+    }
+    function openFaq(id) {
+      closeInspector();
+      state.tab = "clarification"; state.tag = null; state.openCard = id;
+      $(".ask textarea").value = "";
+      renderTabs(); renderPanel();
+      var q = $('[data-qid="' + id + '"]');
+      if (q) q.scrollIntoView({ block: "center" });
     }
 
     // ------------------------------------------------ 답변 카드 (질문 답과 '헷갈리는 규칙' 탭 공용)
     var VI = { yes: "✓", no: "✕", partial: "△", info: "i" };
-    var VL = lang === "en" ? { yes: "Yes", no: "No", partial: "Depends", info: "Info" } : { yes: "가능", no: "불가", partial: "조건부", info: "설명" };
+    var VL = lang === "en" ? { yes: "Yes", no: "No", partial: "Depends", info: "Info" } : { yes: "네", no: "아니요", partial: "조건부", info: "설명" };
     function vtag(v) { return (VI[v] || "i") + " " + (VL[v] || VL.info); }
+    function headOf(c) { var m = /^(네|아니요|아니오)[,.]\s*(?=\S)/.exec(c.headline); return m && VL[c.verdict] === m[1].replace("오", "요") ? c.headline.slice(m[0].length) : c.headline; } // 판정 글자와 겹치는 첫머리는 뺀다
     function hasCards() { return !!(state.content && Array.isArray(state.content.cards) && state.content.cards.length); }
     function shortTitle(t) {
       var base = state.content && state.content.game && state.content.game.title;
@@ -904,7 +1177,8 @@
       var first = vs.length && q.indexOf(shortTitle(vs[0].game_title)) >= 0;
       return { list: vs, expFirst: !!first };
     }
-    function cardBlock(c, question) {
+    // bare: 목록에서 펼칠 때. 판정과 결론은 줄에 이미 보이므로 뺀다
+    function cardBlock(c, question, bare) {
       var assets = (state.content && state.content.assets) || {};
       var meta = [];
       if (c.verified && c.card_no) meta.push('<span class="no">' + esc(T.cardNo) + c.card_no + "</span>");
@@ -930,7 +1204,7 @@
       var head = ov.expFirst ? ov.list[0] : c;
       var verdict = ov.expFirst ? (ov.list[0].verdict || c.verdict) : c.verdict;
       return '<div class="acard" data-card="' + attr(c.id) + '">' +
-        '<div class="vband ' + esc(verdict) + '"><span class="vi">' + esc(vtag(verdict)) + "</span><span>" + esc(head.headline) + "</span></div>" +
+        (bare ? "" : '<div class="vband ' + esc(verdict) + '"><span class="vi">' + esc(vtag(verdict)) + "</span><span>" + esc(head.headline) + "</span></div>") +
         '<div class="ab">' + (meta.length ? '<div class="am">' + meta.join("") + "</div>" : "") +
         (question && question !== c.question ? '<div class="aq">' + esc(c.question) + "</div>" : "") +
         '<div class="tx">' + inlineIcons(md(c.body), assets) + "</div>" +
@@ -976,8 +1250,7 @@
       if (rel) {
         var c = findCardById(rel.getAttribute("data-rel"));
         if (!c) return;
-        if (rel.closest(".sheet")) { openAnswerCard(state.content.cards.indexOf(c)); return; }
-        showCard(c, null);
+        openFaq(c.id);
       }
     });
     function showCard(c, question) {
@@ -985,92 +1258,133 @@
       $(".out").innerHTML = cardBlock(c, question);
     }
 
-    // 카드: 그림 미리보기(배치도는 마지막 단계 = 다 차린 모습) + 제목 + 요약. 누르면 큰 카드로 띄운다
-    function plain(src) {
-      return String(src || "").replace(/```[\s\S]*?```/g, " ").replace(/[#>*_`|\[\]]/g, " ").replace(/^\s*[-+]\s+/gm, "").replace(/\s+/g, " ").trim();
+    // ------------------------------------------------ 구성물 자세히 (전체 화면)
+    var KINDS = [["all", T.all], ["card", T.kCard], ["board", T.kBoard], ["token", T.kToken]];
+    function kindOf(a) { return /card/.test(a.category) ? "card" : /board/.test(a.category) ? "board" : "token"; }
+    var insp = null, lastFocus = null, off = [0, 0], drag = null, moved = false;
+    function assetList(kind) {
+      var A = state.content.assets;
+      return Object.keys(A).filter(function (k) { return imageOf(A, k) && (kind === "all" || kindOf(A[k]) === kind); });
     }
-    function cardHtml(c, i, base) {
-      var th = "", tags = [];
-      if (isScene(c.highlight_scene)) {
-        var st = stepsOf(c.highlight_scene), last = c.highlight_scene.type === "layout" ? st.length - 1 : 0;
-        try { th = '<div class="th" aria-hidden="true">' + renderScene(c.highlight_scene, last, state.content.assets, "t" + i, false) + "</div>"; } catch (e) { th = ""; }
-        if (st.length > 1) tags.push('<span class="pic">' + (lang === "en" ? st.length + " steps" : "그림 " + st.length + "단계") + "</span>");
-      }
-      if (c.game_id !== base) tags.push("<span>" + esc(String(c.game_title || "").replace(/^.*:\s*/, "")) + "</span>");
-      var sum = plain(c.content_md);
-      return '<button type="button" class="card' + (th ? "" : " nopic") + '" data-open="' + i + '">' + th +
-        '<span class="ct"><span class="ctt">' + esc(c.title) + "</span>" + (sum ? '<span class="sum">' + esc(sum.slice(0, 160)) + "</span>" : "") +
-        (tags.length ? '<span class="tg">' + tags.join("") + "</span>" : "") + "</span></button>";
+    function inspect(code) {
+      if (!state.content.assets[code]) return;
+      if (!insp) lastFocus = root.activeElement;
+      insp = { code: code, tab: "spec", kind: (insp && insp.kind === kindOf(state.content.assets[code]) && insp.kind) || "all", zoom: 1 };
+      drawInspector();
+      var b = $('.reel [aria-current=true]');
+      if (b) b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.clientWidth / 2 + 56;
+      $(".sd .x").focus({ preventScroll: true });
     }
-    var openIdx = -1, lastFocus = null;
-    function openCard(i) {
-      var list = (state.content && state.content.sections[state.tab]) || [], c = list[i];
-      if (!c) return;
-      if (openIdx < 0) lastFocus = root.activeElement;
-      openIdx = i; sheetCards = false;
-      var base = state.content.game.id;
-      $(".sh-head b").textContent = c.title;
-      $(".sh-head span").textContent = c.game_id !== base ? c.game_title : "";
-      var sc = isScene(c.highlight_scene) ? '<div data-scene="' + esc(c.id) + '">' + sceneBlock(c.highlight_scene, state.steps[c.id] || 0, state.content.assets, "s" + c.id.slice(0, 6), lang, narrow()) + "</div>" : "";
-      $(".sh-body").innerHTML = sc + '<div class="md">' + md(c.content_md) + '</div><div class="w"></div>';
-      wikiBox($(".sh-body .w"), { type: "chapter", id: c.id, title: c.title, text: c.content_md, locked: c.locked, edited_at: c.edited_at }, function (v) {
-        c.title = v.title; c.content_md = v.text; c.edited_at = v.edited_at;
-        renderPanel(); openCard(i);
+    // 이 구성물을 다루는 판정과 정리 글
+    function aboutAsset(code) {
+      var a = state.content.assets[code], w = (a.words || []).concat([String(a.title || "").replace(/\s*[(（].*$/, "")]).filter(function (x) { return x && x.length > 1; });
+      var cards = (hasCards() ? state.content.cards : []).map(function (c) {
+        var n = w.reduce(function (m, x) { return m + ((c.tags || []).indexOf(x) >= 0 ? 3 : 0) + ((c.question + c.headline).indexOf(x) >= 0 ? 2 : 0) + (String(c.body).indexOf(x) >= 0 ? 1 : 0); }, 0);
+        return { c: c, n: n };
+      }).filter(function (o) { return o.n > 1; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 6).map(function (o) { return o.c; });
+      var ch = [];
+      SECTIONS.forEach(function (s) {
+        chapters(s.key).forEach(function (c, i) { var sc = c.highlight_scene; if (sc && (sc.items || []).some(function (x) { return x.asset_code === code; })) ch.push({ sec: s.key, i: i, title: c.title }); });
       });
-      $(".sh-body").scrollTop = 0;
-      var prev = list[i - 1], next = list[i + 1], pb = $('[data-nav="-1"]'), nb = $('[data-nav="1"]');
-      pb.disabled = !prev; pb.textContent = prev ? "‹ " + prev.title : "";
-      nb.disabled = !next; nb.textContent = next ? next.title + " ›" : "";
-      $(".pos").textContent = (i + 1) + " / " + list.length;
-      $(".ov").hidden = false;
-      $(".x").focus();
+      return { cards: cards, ch: ch.slice(0, 6) };
     }
-    var sheetCards = false;
-    function openAnswerCard(i) {
-      var list = hasCards() ? state.content.cards : [], c = list[i];
-      if (!c) return;
-      if (openIdx < 0) lastFocus = root.activeElement;
-      openIdx = i; sheetCards = true;
-      $(".sh-head b").textContent = c.question;
-      $(".sh-head span").textContent = c.is_expansion ? c.game_title : "";
-      $(".sh-body").innerHTML = cardBlock(c, null);
-      $(".sh-body").scrollTop = 0;
-      var prev = list[i - 1], next = list[i + 1], pb = $('[data-nav="-1"]'), nb = $('[data-nav="1"]');
-      pb.disabled = !prev; pb.textContent = prev ? "‹ #" + prev.card_no : "";
-      nb.disabled = !next; nb.textContent = next ? "#" + next.card_no + " ›" : "";
-      $(".pos").textContent = (i + 1) + " / " + list.length;
-      $(".ov").hidden = false;
-      $(".x").focus();
-    }
-    function openAt(i) { if (sheetCards) openAnswerCard(i); else openCard(i); }
-    function closeCard() {
-      if (openIdx < 0) return;
-      openIdx = -1;
-      $(".ov").hidden = true;
-      if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) { /* 무시 */ }
-    }
-    $(".panel").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-open]");
-      if (b) openCard(Number(b.getAttribute("data-open")));
-      var a = e.target.closest("[data-acard]");
-      if (a) openAnswerCard(Number(a.getAttribute("data-acard")));
-    });
-    $(".ov").addEventListener("click", function (e) {
-      if (e.target === e.currentTarget || e.target.closest(".x")) { closeCard(); return; }
-      var n = e.target.closest("[data-nav]");
-      if (n && !n.disabled) openAt(openIdx + Number(n.getAttribute("data-nav")));
-    });
-    // 그림 단계를 넘기면 버튼이 다시 그려져 초점이 밖으로 나가므로 문서 전체에서 키를 받는다
-    document.addEventListener("keydown", function (e) {
-      if (openIdx < 0 || !host.isConnected) return;
-      var t = (e.composedPath && e.composedPath()[0]) || e.target;
-      var typing = /TEXTAREA|INPUT|SELECT/.test((t && t.tagName) || "") || (t && t.isContentEditable);
-      if (e.key === "Escape") { e.preventDefault(); closeCard(); }
-      else if (!typing && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-        var d = e.key === "ArrowRight" ? 1 : -1, nb = $('[data-nav="' + d + '"]');
-        if (!nb.disabled) openAt(openIdx + d);
+    function drawInspector() {
+      var A = state.content.assets, a = A[insp.code], about = aboutAsset(insp.code), n = about.cards.length + about.ch.length, spec = ((ui().spec || {})[insp.code]) || [];
+      var reel = $(".reel"), left = reel ? reel.scrollLeft : 0, body;
+      if (insp.tab === "spec") {
+        body = (a.desc ? "<p>" + esc(a.desc) + "</p>" : "") + (spec.length ? "<dl>" + spec.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" : "") +
+          (a.callouts ? "<ol>" + a.callouts.map(function (c) { return "<li><i>" + esc(String(c.n)) + "</i><span><b>" + esc(c.label || "") + "</b>" + (c.desc ? "<br>" + esc(c.desc) : "") + "</span></li>"; }).join("") + "</ol>" : "");
+      } else {
+        body = about.cards.map(function (c) { return '<button type="button" class="ql" data-faq="' + attr(c.id) + '"><span class="v ' + esc(c.verdict) + '">' + esc(VL[c.verdict] || VL.info) + "</span> " + esc(headOf(c)) + "</button>"; }).join("") +
+          (about.ch.length ? '<h5 style="margin:20px 0 2px;font-size:15px">' + esc(T.seenIn) + "</h5>" + about.ch.map(function (c) { return '<button type="button" class="ql" data-goto="' + c.sec + "|" + c.i + '">' + esc(c.title) + "</button>"; }).join("") : "") || '<p class="muted">' + esc(T.empty) + "</p>";
       }
+      var ov = $(".ov");
+      ov.innerHTML = '<div class="vw"><h4>' + esc(a.title || "") + '</h4><img src="' + attr(imageOf(A, insp.code)) + '" alt="' + attr(a.title || "") + '" draggable="false"><div class="zm"><button type="button" data-z="-1" aria-label="' + T.smaller + '">−</button><button type="button" data-z="1" aria-label="' + T.bigger + '">+</button></div></div>' +
+        '<div class="sd"><button type="button" class="x" data-iclose aria-label="' + T.close + '">×</button><div class="trk"><button type="button" data-it="spec" aria-pressed="' + (insp.tab === "spec") + '">' + esc(T.part) + '</button><button type="button" data-it="rules" aria-pressed="' + (insp.tab === "rules") + '">' + esc(T.rulesQa) + "<b>" + n + "</b></button></div>" + body + "</div>" +
+        '<div class="film"><div class="sx"><div class="trk">' + KINDS.map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === insp.kind) + '">' + esc(k[1]) + "<b>" + assetList(k[0]).length + "</b></button>"; }).join("") + '</div></div><div class="reel">' +
+        assetList(insp.kind).map(function (k) { return '<button type="button" data-comp="' + attr(k) + '"' + (k === insp.code ? ' aria-current="true"' : "") + '><span><img src="' + attr(imageOf(A, k)) + '" alt="" loading="lazy"></span>' + esc(A[k].title || k) + "</button>"; }).join("") + "</div></div>";
+      ov.hidden = false;
+      $(".reel").scrollLeft = left;
+      zoom();
+    }
+    function zoom() {
+      if (insp.zoom === 1) off = [0, 0];
+      $(".vw img").style.transform = "translate(" + off[0] + "px," + off[1] + "px) scale(" + insp.zoom + ")";
+      $(".vw").classList.toggle("z", insp.zoom > 1);
+    }
+    function closeInspector() {
+      if (!insp) return;
+      insp = null; drag = null;
+      $(".ov").hidden = true; $(".ov").innerHTML = "";
+      if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+    }
+    $(".ov").addEventListener("click", function (e) {
+      var b = e.target.closest("button"), d = b && b.dataset;
+      if (!b) { if (e.target.closest(".vw") && !moved) { insp.zoom = insp.zoom > 1 ? 1 : 2.4; zoom(); } return; }
+      if ("iclose" in d) closeInspector();
+      else if (d.z) { insp.zoom = Math.min(4, Math.max(1, insp.zoom + d.z * 0.7)); if (insp.zoom < 1.05) insp.zoom = 1; zoom(); }
+      else if (d.it) { insp.tab = d.it; drawInspector(); }
+      else if (d.kind) { insp.kind = d.kind; var L = assetList(d.kind); if (L.length && L.indexOf(insp.code) < 0) { insp.code = L[0]; insp.zoom = 1; } drawInspector(); }
+      else if (d.comp) { insp.code = d.comp; insp.zoom = 1; drawInspector(); }
+      else if (d.faq) openFaq(d.faq);
+      else if (d.goto) { var g = d.goto.split("|"); closeInspector(); goChapter(g[0], +g[1]); }
     });
+    $(".ov").addEventListener("pointerdown", function (e) { moved = false; if (insp && insp.zoom > 1 && e.target.closest(".vw") && !e.target.closest("button")) drag = [e.clientX - off[0], e.clientY - off[1]]; });
+    $(".ov").addEventListener("pointermove", function (e) { if (drag && insp) { moved = true; off = [e.clientX - drag[0], e.clientY - drag[1]]; zoom(); } });
+    ["pointerup", "pointercancel"].forEach(function (t) { $(".ov").addEventListener(t, function () { drag = null; }); });
+    document.addEventListener("keydown", function (e) {
+      if (!host.isConnected) return;
+      if (insp) {
+        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeInspector(); }
+        else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          var L = assetList(insp.kind), n = L.indexOf(insp.code) + (e.key === "ArrowRight" ? 1 : -1);
+          if (L[n]) { insp.code = L[n]; insp.zoom = 1; drawInspector(); }
+        }
+      } else if (e.key === "Escape" && state.pin !== null && $(".stage")) { e.stopPropagation(); pickPin(null); }
+    }, true);
+
+    function goChapter(sec, i, order) {
+      state.tab = sec;
+      if (order != null) chapters(sec).forEach(function (c, k) { if (c.game_id === state.content.game.id && c.step_order === order) i = k; });
+      state.read[sec] = i;
+      if (sec === "how_to_play") state.view = "all";
+      renderTabs(); renderPanel();
+      var rb = $(".rb"); if (rb) rb.scrollIntoView({ block: "start" });
+    }
+
+    $(".panel").addEventListener("click", function (e) {
+      var b = e.target.closest("button,[data-asset]"), d = b && b.dataset;
+      if (!b || b.disabled) return;
+      if (d.pin) pickPin(state.pin === +d.pin ? null : +d.pin);
+      else if (d.count) { state.count = d.count; renderPanel(); }
+      else if ("whole" in d) pickPin(null);
+      else if (d.tip) {
+        var p = pinsNow()[state.pin], n = pinsNow().length;
+        if (d.tip === "close") pickPin(null);
+        else if (d.tip === "next") pickPin((state.pin + 1) % n);
+        else if (d.tip === "prev") pickPin((state.pin + n - 1) % n);
+        else if (d.tip === "asset") inspect(p.asset);
+        else readAt(chapters().indexOf(chapterOf(p)), true);
+      }
+      else if ("start" in d) { state.tab = "how_to_play"; renderTabs(); renderPanel(); $(".head").scrollIntoView({ block: "nearest" }); }
+      else if (d.read) readAt(+d.read, narrow() || !b.closest(".rl"));
+      else if (d.gal) { state.galPick = d.gal; redrawScene(b); }
+      else if (d.view) { state.view = d.view; renderPanel(); }
+      else if ("reset" in d) { state.rail = null; drawPlay(); }
+      else if (d.turn) { var i = chapters().map(function (c) { return c.game_id === state.content.game.id ? c.step_order : -1; }).indexOf(+d.turn); if (i >= 0) readAt(i); }
+      else if (d.act) { var s = state.rail; s.act = +d.act; s.x = 0; s.step = 1; drawRail(); }
+      else if (d.x) { state.rail.x += +d.x; drawRail(); }
+      else if ("rnext" in d) railNext();
+      else if ("rback" in d) { state.rail.step = 1; drawRail(); }
+      else if (d.asset) inspect(d.asset);
+      else if (d.faq) openFaq(d.faq);
+      else if ("tag" in d) { state.tag = d.tag || null; state.openCard = null; renderFaq(); }
+      else if (d.q) { state.openCard = state.openCard === d.q ? null : d.q; renderFaq(); var q = $('[data-q="' + d.q + '"]'); if (q) q.focus({ preventScroll: true }); }
+    });
+    function redrawScene(el) {
+      var h = el.closest("[data-scene]"), c = h && chapters().filter(function (x) { return x.id === h.getAttribute("data-scene"); })[0];
+      if (c) h.innerHTML = sceneHtml(c);
+    }
 
     // 그림 단계 넘기기 (정리 글과 AI 답 공용)
     root.addEventListener("click", function (e) {
@@ -1084,17 +1398,14 @@
         host_.innerHTML = sceneBlock(state.answerScene, step, state.content && state.content.assets, "ans", lang, narrow());
         return;
       }
-      var ch = ((state.content && state.content.sections[state.tab]) || []).filter(function (c) { return c.id === key; })[0];
-      if (!ch) return;
-      state.steps[key] = step;
-      host_.innerHTML = sceneBlock(ch.highlight_scene, step, state.content.assets, "s" + key.slice(0, 6), lang, narrow());
+      state.steps[key] = step; state.galPick = null;
+      redrawScene(b);
     });
 
     $(".tabs").addEventListener("click", function (e) {
       var b = e.target.closest(".tab");
       if (!b) return;
       state.tab = b.getAttribute("data-k");
-      closeCard();
       renderTabs();
       renderPanel();
     });
@@ -1127,7 +1438,7 @@
       try { localStorage.setItem(expKey, JSON.stringify(state.expSel)); } catch (err) { /* 기억 못 해도 이번 화면엔 반영 */ }
       root.querySelectorAll(".exp .chip").forEach(function (c) { c.disabled = true; });
       b.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
-      closeCard();
+      closeInspector();
       state.steps = {};
       load();
     });
@@ -1161,6 +1472,8 @@
           if (a && /^\/v1\/image\//.test(a.image_url || "")) a.image_url = api + a.image_url;
         });
         $(".title").textContent = r.body.game.title;
+        if (ui().felt) host.style.setProperty("--rm-felt", ui().felt); else host.style.removeProperty("--rm-felt");
+        if (!opts.accent && ui().accent) host.style.setProperty("--rm-accent", ui().accent);
         renderExp(r.body);
         if (state.lastCard && $(".out .acard")) showCard(state.lastCard, state.lastQuestion);
         // 첫 탭이 비어 있으면 내용 있는 탭으로
@@ -1351,6 +1664,7 @@
     $("textarea").addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); }
     });
+    $("textarea").addEventListener("input", function () { state.openCard = null; if (state.content && hasCards()) renderFaq(); });
 
     // 관리 페이지 미리보기: 서버에 묻지 않고 받은 카드 하나를 이용자 화면과 똑같이 그린다 (RuleMaster.previewCard)
     if (opts.preview) {
@@ -1366,7 +1680,9 @@
         Object.assign(opts, g);
         if (g.api) api = String(g.api).replace(/\/$/, "");
         if (g.token) token = g.token;
-        state.content = null; state.error = null; state.steps = {}; $(".out").innerHTML = ""; load();
+        closeInspector();
+        state.content = null; state.error = null; state.steps = {}; state.read = {}; state.pin = null; state.seen = {}; state.rail = null; state.view = null; state.tag = null; state.openCard = null;
+        $(".out").innerHTML = ""; $("textarea").value = ""; load();
       },
     };
   }
@@ -1376,5 +1692,5 @@
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "1.9.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.0.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);

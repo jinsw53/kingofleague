@@ -9,6 +9,7 @@
  * - 게임 맞추기: 깃뿔에 아카이브 games.id 를 고객사 게임 ID(external_game_id)로 연결해 둔 게임은 그 ID로 맞춘다
  *   (이름이 달라도 됨, 예: 헤게모니 ↔ "헤게모니: 당신의 사회 계층을…"). 연결 안 된 게임은 띄어쓰기·대소문자를 무시한 이름으로 맞춘다.
  * - 🌟 [2026-12-20] 게임 목록 화면에서도 "📖 룰 가이드" 버튼 → 창으로 바로 연다 (openModal).
+ * - 🌟 [2026-12-22] 위젯 2.0(테이블 그림 화면)에 맞춰 창을 넓히고(1120px) 안쪽 여백을 줄임.
  */
 Boako.RuleGuide = (() => {
     const BASE = 'https://jxunyqtfteynvuweafdy.supabase.co/functions/v1';
@@ -98,7 +99,7 @@ Boako.RuleGuide = (() => {
                 </div>
                 <button type="button" data-rg-toggle style="border:0; border-radius:10px; padding:10px 16px; font-weight:800; font-size:14px; cursor:pointer; white-space:nowrap; ${open ? 'background:#ede9fe; color:#5b21b6;' : 'background:#7c3aed; color:#fff;'}">${open ? '접기' : '📖 룰 가이드 펼치기'}</button>
             </div>
-            <div data-rg-body style="border-top:1px solid #ede9fe; padding:12px;" ${open ? '' : 'hidden'}>
+            <div data-rg-body style="border-top:1px solid #ede9fe; padding:8px;" ${open ? '' : 'hidden'}>
                 <div data-rg-widget><div style="color:#94a3b8; font-size:13px; padding:8px;">불러오는 중...</div></div>
                 <div data-rg-note style="font-size:12px; color:#64748b; padding:8px 4px 0;"></div>
             </div>
@@ -130,8 +131,8 @@ Boako.RuleGuide = (() => {
         document.getElementById('rg-modal')?.remove();
         const wrap = document.createElement('div');
         wrap.id = 'rg-modal';
-        wrap.style.cssText = 'position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.55); display:flex; align-items:flex-start; justify-content:center; padding:24px 12px; overflow-y:auto;';
-        wrap.innerHTML = `<div style="width:100%; max-width:860px; position:relative;">
+        wrap.style.cssText = 'position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.55); display:flex; align-items:flex-start; justify-content:center; padding:24px 8px; overflow-y:auto;';
+        wrap.innerHTML = `<div style="width:100%; max-width:1120px; position:relative;">
             <button type="button" data-rg-close aria-label="닫기" style="position:absolute; top:-14px; right:-6px; z-index:1; width:34px; height:34px; border-radius:999px; border:0; background:#fff; color:#334155; font-size:20px; font-weight:900; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2);">×</button>
             <div data-rg-slot></div>
         </div>`;

@@ -483,7 +483,7 @@ Boako.Board = {
     // 🌟 [신규 2026-11-28] 룰 가이드(깃뿔) 모듈 — 실패해도 게시판은 그대로 동작
     loadRuleGuide: async () => {
         try {
-            if (!Boako.RuleGuide) await Boako.Util.loadScript('/js/rule_guide.js?v=20261220');
+            if (!Boako.RuleGuide) await Boako.Util.loadScript('/js/rule_guide.js?v=20261222');
             return Boako.RuleGuide || null;
         } catch (e) { return null; }
     },
