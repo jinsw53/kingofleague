@@ -49,7 +49,7 @@
       all: "전체", askPh: "이럴 땐 어떻게 돼요? 예) ", prev: "이전", next: "다음", close: "닫기", bigger: "크게", smaller: "작게",
       players: "인원수", nPlayers: "인", whole: "전체 보기", start: "게임 시작", tableAlt: "준비가 끝난 테이블", pinHint: "내 테이블과 맞춰 보고, 번호를 눌러 보세요.",
       pinSome: "{a}곳 중 {n}곳을 확인했어요.", pinAll: "모두 확인했어요.", howto: "준비 방법 자세히", howtoRule: "규칙 자세히", parts: "구성물 크게 보기", part: "구성물", rulesQa: "연관 규칙·Q&A", spec: "구성물 스펙", srcTab: "출처", ruleCh: "연관 규칙", qna: "헷갈리는 질문", tagsT: "태그", full: "전체 화면", nParts: "구성물 {n}개", nRules: "규칙 {n}", srcOf: "이 구성물의 규칙과 답을 확인한 자료예요.",
-      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", tapSpot: "빛나는 곳을 누르거나, 말을 끌어다 놓으세요.", tapNext: "빛나는 곳을 누르면 바로 합니다.", short: "{k} {n} 모자람", confusing: "헷갈리는 상황",
+      kCard: "카드", kBoard: "보드", kToken: "토큰·타일", myTurn: "내 차례 해 보기", gameEnd: "게임 끝과 점수", allRules: "규칙 하나씩", reset: "처음 배열로", again: "처음부터", other: "다른 행동 고르기", next: "다음", doIt: "이 행동 하기", tapSpot: "빛나는 곳을 누르거나, 말을 끌어다 놓으세요.", tapNext: "빛나는 곳을 누르면 바로 합니다.", short: "{k} {n} 모자람", cantNow: "지금은 할 수 없음", confusing: "헷갈리는 상황",
       noMatch: "맞는 답이 아직 없어요.", noMatch2: "질문하기를 누르면 규칙을 찾아 바로 답해 드려요.",
       ask: "질문하기", placeholder: "지금 상황을 적어 물어보세요. 예) 온도가 최대인데 온도 카드를 낼 수 있나요?",
       empty: "아직 정리된 내용이 없습니다.", loading: "불러오는 중…", thinking: "규칙을 찾아보는 중…",
@@ -279,7 +279,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
     ".say{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:1000px;min-height:84px;margin:0 auto 14px;color:#fff}.say>div:first-child{flex:1 1 300px}.say h4{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0}.say p{margin:3px 0 0;color:#ffffffd9;line-height:1.5}.say .tap{color:#ffd23f;font-weight:650}.say.bad h4{color:#ffb9ae}.say .ctl{margin:0;gap:8px 14px}.say .lk{color:#fff;text-decoration:underline;text-underline-offset:4px}.say .go{box-shadow:0 0 0 2px #ffffff40}.say .go:disabled{opacity:.5}",
     // 판 위에서 누를 수 있는 자리. 판이 확대(--z)돼도 테두리와 글자 크기는 그대로
     ".eye>div>img:first-child{transition:filter .3s}.dim>div>img:first-child{filter:brightness(.6)}.spot{--g:#ffd23f;position:absolute;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 0 calc(3px/var(--z)) var(--g),0 0 calc(20px/var(--z)) calc(5px/var(--z)) #ffd23f99;animation:glow 1.3s infinite alternate}.dim .spot:not(.no){backdrop-filter:brightness(1.7)}@keyframes glow{to{box-shadow:0 0 0 calc(4px/var(--z)) var(--g),0 0 calc(30px/var(--z)) calc(11px/var(--z)) #ffd23fbb}}.spot:hover,.spot.on,.spot:focus-visible{--g:#fff;z-index:4;outline:0}.spot img{width:84%;opacity:0;pointer-events:none;transition:opacity .15s}.spot:hover img,.spot.on img{opacity:.85}",
-    ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.show img{opacity:.8;width:96%}.spot.mum em{opacity:0}.spot.mum:hover em,.spot.mum.on em{opacity:1}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
+    ".spot em{position:absolute;top:calc(100% + 6px/var(--z));background:#ffd23f;color:#221a00;font-style:normal;font-weight:700;font-size:calc(13px/var(--z));line-height:1.1;padding:calc(4px/var(--z)) calc(7px/var(--z));border-radius:calc(6px/var(--z));white-space:nowrap;pointer-events:none;z-index:2}.spot.up em{top:auto;bottom:calc(100% + 6px/var(--z))}.spot.up2 em{bottom:calc(100% + 32px/var(--z))}.spot.rt em{top:50%;left:calc(100% + 6px/var(--z));transform:translateY(-50%)}.spot.show img{opacity:.8;width:96%}.spot.mum em{opacity:0}.spot.mum:hover em,.spot.mum.on em{opacity:1}.spot.no{box-shadow:none;animation:none}.spot.no:hover,.spot.no.on,.spot.no:focus-visible{box-shadow:0 0 0 calc(3px/var(--z)) #ff8f7d}",
     "@container (max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}.pcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}.pcs.busy{display:none}.pc img{height:58px}.pc{font-size:13px}.tray li{padding:4px 9px 4px 5px;font-size:13px}.tray b{font-size:16px}}@media (prefers-reduced-motion:reduce){.eye *,.eye .spot,.tray *{animation:none!important;transition:none!important}}",
     "@container (max-width:640px){.head{padding:6px 16px 0}.phd .trk{order:3}.pst,.prm{padding-inline:16px}.pst{padding-top:14px}.po img{width:84px;height:64px}.tabs{width:100%;gap:0;justify-content:space-between}.tab{font-size:15.5px}.bar .lk{white-space:nowrap}.tip .lk{min-height:36px}.tip{left:10px;right:10px;width:auto;top:auto;bottom:10px;transform:none;max-height:60%;padding:16px 16px 6px}.tip h4{font-size:18px}.foot{padding:12px 16px 16px}.rd{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px}.rl{grid-row:2;max-height:none;margin-top:22px;border-top:1px solid var(--rm-line);padding:10px 0 0}.res,.meet{grid-template-columns:minmax(0,1fr)}.res,.endv{padding-inline:16px}.rail,.brk{width:620px}.loop{padding-inline:4px}.loop li{font-size:13px}.bar{padding-inline:16px}.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--rm-fg);margin-left:7px}.path li{padding:0 0 16px 20px}.path li::before{top:6px;left:-9px}.six ol{columns:1}.ask.top{padding:16px 16px 0}.fq{padding:12px 16px 24px}.q>button{grid-template-columns:minmax(0,1fr) 20px}.q .w{grid-column:1/-1}.q .ar{grid-row:1;grid-column:2}.q .acard{margin-left:0}.gal .big{height:270px;padding:14px}.rb h4{font-size:21px}.exp,.exp.pick{padding-inline:16px}}",
     "@media (max-width:760px){.ov{padding:10px}.dlg{height:min(780px,100%);padding:0 10px 10px;gap:8px;grid-template:auto minmax(0,1fr) minmax(0,1.05fr) auto/minmax(0,1fr)}.dtop{flex-wrap:wrap;margin:0 -10px;padding:4px 4px 8px 14px;gap:0 8px}.dtop .sx{order:3;width:calc(100% - 10px)}.vbox h4{font-size:17px;padding:9px 12px}.vnav button{min-height:40px}.dtabs button{min-height:44px;font-size:14px;padding:0 4px}.sdb{padding:12px}.film p{display:none}.reel button{width:112px;font-size:13px;grid-template-rows:54px 1fr}.reel button>span{padding:5px}.reel img{max-height:44px}.reel em{padding:5px 8px}.reel small{display:none}.ov.big .dlg{padding:0}}",
@@ -1215,8 +1215,8 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       ui().play.counts.forEach(function (c) { v[c.k] = c.v; });
       state.play = { v: v, diff: {}, act: null, out: null, path: [], i: 0, puts: (ui().play.puts || []).slice(), fresh: 0 };
     }
-    // 수치 하나가 얼마나 바뀌나: 숫자이거나 "tr+mp" 처럼 다른 수치의 합
-    function amount(d, v) { return typeof d === "number" ? d : String(d).split("+").reduce(function (n, k) { return n + (k in v ? v[k] : +k || 0); }, 0); }
+    // 수치 하나가 얼마나 바뀌나: 숫자이거나 "tr+mp" 처럼 다른 수치의 합. "a?b" 는 a 가 있을 때만 b
+    function amount(d, v) { return typeof d === "number" ? d : String(d).split("+").reduce(function (n, k) { var q = k.split("?"), x = q[1] || k; return n + (q[1] && !v[q[0]] ? 0 : x in v ? v[x] : +x || 0); }, 0); }
     function applyStep(st, v) {
       var o = {}, k; for (k in v) o[k] = v[k];
       for (k in st.d || {}) o[k] = v[k] + amount(st.d[k], v);
@@ -1224,19 +1224,22 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       ui().play.counts.forEach(function (c) { if (c.max !== undefined && o[c.k] > c.max) o[c.k] = c.max; });
       return o;
     }
+    function low(k) { return ui().play.counts.filter(function (c) { return c.k === k; })[0].min || 0; }
     // 이 단계들을 끝까지 할 수 있나. 못 하면 모자란 것 { k, n }. 고르는 단계는 하나라도 되면 된다
     function lacking(steps, v) {
       for (var i = 0; i < steps.length; i++) {
         var was = v; v = applyStep(steps[i], v);
-        for (var k in v) if (v[k] < 0 && v[k] < was[k]) return { k: k, n: -v[k] };
+        for (var k in v) if (v[k] < low(k) && v[k] < was[k]) return { k: k, n: low(k) - v[k] };
         if (steps[i].pick) {
-          var all = steps[i].pick.map(function (o) { return lacking([o], v); });
-          if (all.every(Boolean)) return all[0];
+          var all = steps[i].pick.filter(function (o) { return fits(o, v); }).map(function (o) { return lacking([o], v); });
+          if (all.every(Boolean)) return all[0] || { say: steps[i].none || T.cantNow };
         }
       }
       return null;
     }
-    function lackText(l) { var c = ui().play.counts.filter(function (x) { return x.k === l.k; })[0]; return c.spent ? c.spent : l.k === ui().play.per ? ui().play.spent : T.short.replace("{k}", c.name).replace("{n}", l.n); }
+    // when: { 수치: 값 } 이 지금과 맞는 선택만 나온다 (말이 있는 곳에 따라 갈 수 있는 곳이 다를 때)
+    function fits(o, v) { for (var k in o.when || {}) if ([].concat(o.when[k]).indexOf(v[k]) < 0) return false; return true; }
+    function lackText(l) { if (l.say) return l.say; var c = ui().play.counts.filter(function (x) { return x.k === l.k; })[0]; return c.spent ? c.spent : l.k === ui().play.per ? ui().play.spent : T.short.replace("{k}", c.name).replace("{n}", l.n); }
     function costText(steps) { // 고르기 전에 보이는 비용
       var u = ui().play, out = [];
       steps.forEach(function (st) { for (var k in st.d || {}) if (st.d[k] < 0 && k !== u.per && !u.counts.filter(function (c) { return c.k === k; })[0].spent) out.push(u.counts.filter(function (c) { return c.k === k; })[0].name + " " + -st.d[k]); });
@@ -1246,8 +1249,13 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       var s = state.play, st = s.path[s.i], was = s.v;
       s.v = applyStep(st, was); s.diff = {}; s.fresh = 0; s.spot = null;
       for (var k in s.v) if (s.v[k] !== was[k]) s.diff[k] = s.v[k] - was[k];
+      if (st.wipe) s.puts = (ui().play.puts || []).slice(); // 말을 모두 거둔다
+      (st.off || []).forEach(function (p) { // 그 자리의 말을 치운다
+        for (var i = s.puts.length - 1, n = p.n || 1; i >= 0 && n; i--) if (s.puts[i].img === p.img && Math.abs(s.puts[i].at[0] - p.at[0]) + Math.abs(s.puts[i].at[1] - p.at[1]) < (p.r || 5)) { s.puts.splice(i, 1); n--; }
+      });
       (st.put || []).forEach(function (p) { // 같은 말을 또 놓으면 다음 자리(ats)에
         var at = s.chose || freeAts(p)[0];
+        if (p.move) s.puts = s.puts.filter(function (x) { return x.img !== p.img; }); // 하나뿐인 말은 옮긴다
         s.puts.push({ img: p.img, on: p.on || st.img, w: p.w, at: at }); s.fresh++; s.spot = at;
       });
       s.chose = s.bad = null;
@@ -1269,7 +1277,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         else if (o.at && (o.img || u.board) === on && o.ring !== 0) out.push({ at: o.at, w: o.sw || Math.min(o.ring || 6, 9), tag: tag, pick: pick, no: no });
       };
       if (st.pick) {
-        st.pick.forEach(function (o, i) { var l = lacking([o], s.v), c = costText([o]); from(o, i, o.tag || o.name, l ? [lackText(l), o.name + (c ? ": " + c : "")] : null); });
+        st.pick.forEach(function (o, i) { if (!fits(o, s.v)) return; var l = lacking([o], s.v), c = costText([o]); from(o, i, o.tag || o.name, l ? [lackText(l), o.name + (c ? ": " + c : "")] : null); });
         // 두 선택이 같은 자리면 판에서는 가를 수 없으니 단추로 고른다
         if (out.some(function (a, i) { return out.some(function (b, j) { return i !== j && a.pick !== b.pick && a.at[0] === b.at[0] && a.at[1] === b.at[1]; }); })) out = [];
         (st.no || []).forEach(function (n) { n.ats.forEach(function (at) { out.push({ at: at, w: n.w || (out[0] || {}).w || 6, no: [n.h, n.p], name: n.name }); }); });
@@ -1368,13 +1376,13 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         var pos = function (V, size, c) { return size * z <= V ? (V - size * z) / 2 : Math.min(0, Math.max(V - size * z, V / 2 - size * z * c / 100)); };
         box.style.width = w + "px"; box.style.height = h + "px";
         box.style.transform = "translate(" + pos(W, w, at[0]) + "px," + pos(H, h, at[1]) + "px) scale(" + z + ")";
-        box.style.setProperty("--z", z); tagSpots(w, h, z, pos(H, h, at[1]), H);
+        box.style.setProperty("--z", z); tagSpots(w, h, z, pos(H, h, at[1]), H, W, pos(W, w, at[0]));
         requestAnimationFrame(function () { box.style.transition = ""; });
       };
       if (im.complete) place(); else im.onload = place;
     }
-    // 자리 크기는 손가락에 맞추되 옆자리와 겹치지 않게 하고, 이름표는 빈 쪽(아래, 위, 한 줄 더 위)에 단다. 다 막히면 올렸을 때만 보인다
-    function tagSpots(w, h, z, top, H) {
+    // 자리 크기는 손가락에 맞추되 옆자리와 겹치지 않게 하고, 이름표는 빈 쪽(아래, 위, 오른쪽, 한 줄 더 위. 자리가 세로로 늘어서면 오른쪽부터)에 단다. 다 막히면 올렸을 때만 보인다
+    function tagSpots(w, h, z, top, H, W, left) {
       var put = [], hit = function (a, c) { return a[0] < c[2] && a[2] > c[0] && a[1] < c[3] && a[3] > c[1]; };
       var L = $$(".spot").map(function (b) { return { b: b, no: b.classList.contains("no"), x: parseFloat(b.style.left) / 100 * w * z, y: top + parseFloat(b.style.top) / 100 * h * z }; });
       L.forEach(function (o) {
@@ -1383,16 +1391,19 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
         d = o.no ? d : Math.max(22, Math.min(Math.max(d, 38), gap - 5));
         o.b.style.width = d / z + "px"; o.r = d / 2; o.box = [o.x - d * 0.4, o.y - d * 0.4, o.x + d * 0.4, o.y + d * 0.4];
       });
+      var good = L.filter(function (o) { return !o.no; }), column = good.length > 2 && good.every(function (o) { return Math.abs(o.x - good[0].x) < 30; });
       L.forEach(function (o) {
         var em = o.b.querySelector("em"), side = 0;
         if (!em) return;
         var t = em.offsetWidth * z / 2 + 1;
-        [[1, o.y + o.r + 5], [-1, o.y - o.r - 28], [-2, o.y - o.r - 54]].forEach(function (c) {
-          var box = [o.x - t, c[1], o.x + t, c[1] + 23];
-          if (side || box[1] < 2 || box[3] > H - 2 || put.some(function (q) { return hit(box, q); }) || L.some(function (q) { return q !== o && !q.no && hit(box, q.box); })) return;
+        var ways = [[1, o.y + o.r + 5], [-1, o.y - o.r - 28], [3, o.y - 12, o.x + o.r + 6 + t], [-2, o.y - o.r - 54]];
+        if (column) ways.unshift(ways.splice(2, 1)[0]);
+        ways.forEach(function (c) {
+          var x = c[2] || o.x, box = [x - t, c[1], x + t, c[1] + 23];
+          if (side || box[1] < 2 || box[3] > H - 2 || (c[2] && box[2] + left > W - 2) || put.some(function (q) { return hit(box, q); }) || L.some(function (q) { return q !== o && !q.no && hit(box, q.box); })) return;
           put.push(box); side = c[0];
         });
-        o.b.classList.toggle("up", side < 0); o.b.classList.toggle("up2", side === -2); o.b.classList.toggle("mum", !side);
+        o.b.classList.toggle("up", side < 0); o.b.classList.toggle("up2", side === -2); o.b.classList.toggle("rt", side === 3); o.b.classList.toggle("mum", !side);
       });
     }
     function drawTry(first) {
@@ -1418,7 +1429,7 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
       }
       var owner = cur || u.outs[s.out], lack = cur && !s.i ? lacking(s.path, s.v) : null, sp = playSpots(), good = sp.filter(function (q) { return !q.no; });
       // 판 위에 자리가 없는 선택만 단추로 보인다
-      var rest = (st.pick || []).map(function (o, i) { return sp.some(function (q) { return q.pick === i; }) ? "" : pickBtn(o, i); }).join("");
+      var rest = (st.pick || []).map(function (o, i) { return !fits(o, s.v) || sp.some(function (q) { return q.pick === i; }) ? "" : pickBtn(o, i); }).join("");
       say.innerHTML = '<div aria-live="polite"><h4>' + esc(s.bad ? s.bad[0] : st.h) + "</h4>" + (s.bad || st.p ? "<p>" + esc(s.bad ? s.bad[1] : st.p) + "</p>" : "") + (good.length && !s.bad ? '<p class="tap">' + esc(st.pick ? T.tapSpot : T.tapNext) + "</p>" : "") + "</div>" +
         '<div class="ctl">' + (cur && !s.i ? '<button type="button" class="lk" data-pback>' + esc(T.other) + "</button>" : "") +
         (st.pick ? "" : '<button type="button" class="go" data-pnext' + (lack ? " disabled" : "") + ">" + esc(lack ? lackText(lack) : st.btn || (cur && !s.i ? T.doIt : last ? u.back : T.next)) + "</button>") + "</div>" +
@@ -2081,5 +2092,5 @@ popular: "Popular", ruleSee: "Rule: {x}", board: "Guides", write: "Write a guide
   function previewCard(target, card, content, o) {
     return mount(target, Object.assign({ api: "about:blank", widgetKey: "preview" }, o || {}, { preview: { card: card, content: content, question: (o && o.question) || null } }));
   }
-  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.3.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
+  global.RuleMaster = { mount: mount, previewCard: previewCard, version: "2.4.0", renderScene: renderScene, sceneBlock: sceneBlock, isScene: isScene, forExpansions: forExpansions, css: CSS };
 })(typeof window !== "undefined" ? window : this);
