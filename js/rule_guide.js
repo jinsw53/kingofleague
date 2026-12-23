@@ -175,7 +175,7 @@ Boako.RuleGuide = (() => {
         wrap.style.cssText = `position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.62); display:flex; justify-content:center; padding:${small ? '0' : '20px 24px'};`;
         wrap.innerHTML = `<div style="width:100%; max-width:1480px; height:100%; position:relative; background:#fff; border-radius:${small ? '0' : '16px'}; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.35);">
             <div style="height:100%; overflow-y:auto; overscroll-behavior:contain;">
-                <div data-rg-widget><div style="color:#64748b; font-size:14px; padding:24px;">불러오는 중...</div></div>
+                <div data-rg-widget style="--rm-head-end:44px"><div style="color:#64748b; font-size:14px; padding:24px;">불러오는 중...</div></div>
                 <div data-rg-note style="font-size:12px; color:#64748b; padding:8px 20px 20px;"></div>
             </div>
             <button type="button" data-rg-close aria-label="닫기" style="position:absolute; top:6px; right:14px; z-index:1; width:40px; height:40px; border-radius:999px; border:0; background:#f1f5f9; color:#334155; font-size:22px; font-weight:800; line-height:1; cursor:pointer;">×</button>
